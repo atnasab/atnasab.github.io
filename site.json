@@ -1,0 +1,26 @@
+{
+  "name": "Basanta Singh",
+  "lines": [
+    "Adjunct Faculty, Department of Computer Science & AI",
+    "PUSAT, Purbanchal University, Biratnagar, Nepal",
+    "Cofounder and Principal Investigator, Danphe Intelligence Lab"
+  ],
+  "nav": [
+    {
+      "label": "Home",
+      "href": "index.html"
+    },
+    {
+      "label": "Teaching",
+      "href": "index.html"
+    },
+    {
+      "label": "Research",
+      "href": "https://danphelab.com"
+    },
+    {
+      "label": "Contact",
+      "href": "mailto:mailbasantasingh@gmail.com"
+    }
+  ]
+}

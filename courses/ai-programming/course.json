@@ -1,0 +1,21 @@
+{
+  "code": "PUSAT",
+  "title": "AI Programming",
+  "term": "Purbanchal University",
+  "description": "Add a short course description here.",
+  "prerequisites": [],
+  "textbooks": [],
+  "weeks": [
+    {
+      "topic": "Introduction",
+      "items": [
+        {
+          "title": "Course overview",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    }
+  ]
+}

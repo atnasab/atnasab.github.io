@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "ai-programming",
+    "code": "PUSAT",
+    "title": "AI Programming",
+    "term": "Purbanchal University",
+    "status": "past"
+  },
+  {
+    "slug": "machine-learning",
+    "code": "PUSAT",
+    "title": "Machine Learning",
+    "term": "Purbanchal University",
+    "status": "past"
+  },
+  {
+    "slug": "natural-language-processing",
+    "code": "PUSAT",
+    "title": "Natural Language Processing",
+    "term": "Purbanchal University",
+    "status": "past"
+  },
+  {
+    "slug": "optimisation",
+    "code": "PUSAT",
+    "title": "Optimisation",
+    "term": "Purbanchal University",
+    "status": "past"
+  },
+  {
+    "slug": "discrete-mathematics",
+    "code": "PUSAT",
+    "title": "Discrete Mathematics",
+    "term": "Purbanchal University",
+    "status": "past"
+  },
+  {
+    "slug": "software-engineering",
+    "code": "PUSAT",
+    "title": "Software Engineering",
+    "term": "Purbanchal University",
+    "status": "past"
+  }
+]
