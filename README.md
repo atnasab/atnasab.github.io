@@ -36,5 +36,5 @@ The pages load JSON with `fetch`, so open them through a local server rather tha
 
 
 ## Deployment
-
+.
 GitHub Pages publishes the `main` branch from the repository root (Settings > Pages > Build and deployment > Source: Deploy from a branch, `main`, `/ (root)`). Every push to `main` goes live within a minute or two.
