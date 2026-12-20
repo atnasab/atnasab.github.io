@@ -31,11 +31,9 @@ It is a plain static site with no build step. The pages are drawn in the browser
 
 The pages load JSON with `fetch`, so open them through a local server rather than as files:
 
-```sh
-python3 -m http.server 8000
-```
 
-Then visit <http://localhost:8000/>.
+
+
 
 ## Deployment
 
