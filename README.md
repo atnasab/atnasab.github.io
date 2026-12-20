@@ -34,6 +34,8 @@ It is a plain static site with no build step. Every page is drawn in the browser
 
 ## Preview locally
 
+
+
 The pages load JSON with `fetch`, so open them through a local web server rather than as files.
 
 ## Deployment
