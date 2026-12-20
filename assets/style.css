@@ -187,3 +187,20 @@ h3 { font-size: 17px; font-weight: 600; }
   #head, #foot, .seek { display: none; }
   .sec { border: 0; padding: 16px 0; }
 }
+
+/* home: themes as questions, papers in brief, teaching stat */
+.themes .num { font: 500 12px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--acc); margin: 0 0 8px; }
+.themes h3 { font-size: 19px; }
+.brief { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.brief li { border-left: 3px solid var(--acc); padding: 2px 0 2px 18px; display: flex; flex-direction: column; gap: 8px; }
+.brief .yr { font: 12.5px var(--mono); color: var(--mut); }
+.brief p { margin: 0; font-size: 16.5px; line-height: 1.5; }
+.brief a { font-size: 14px; margin-top: auto; }
+.tsplit { display: grid; grid-template-columns: 1fr 280px; gap: 48px; align-items: center; }
+.tsplit .lead { font-size: 18px; color: var(--ink); }
+.stat { border: 1px solid var(--line); border-radius: 6px; padding: 20px; background: var(--bg); display: flex; flex-direction: column; gap: 4px; }
+.stat b { font-size: 44px; line-height: 1; }
+.stat span { color: var(--mut); font-size: 14.5px; margin-bottom: 10px; }
+.stat a { font-size: 14.5px; }
+.mail { font-size: 22px; font-weight: 600; margin: 8px 0 0; }
+@media (max-width: 860px) { .brief, .tsplit { grid-template-columns: 1fr; gap: 24px; } }

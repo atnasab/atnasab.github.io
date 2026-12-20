@@ -14,7 +14,8 @@
         "label": "paper",
         "href": "https://doi.org/10.5281/zenodo.24434430"
       }
-    ]
+    ],
+    "takeaway": "Can a different kind of neural layer help a language model learn Nepali from less text? A controlled, head-to-head test."
   },
   {
     "id": "singh2026medeval",
@@ -31,7 +32,8 @@
         "label": "paper",
         "href": "https://doi.org/10.5281/zenodo.2443515"
       }
-    ]
+    ],
+    "takeaway": "Most medical LLM benchmarks test what a model knows, not whether it is safe to use. This review maps 17 of them, names three recurring gaps, and proposes a six-stage way to close them."
   },
   {
     "id": "abulaish2019rumor",
@@ -48,7 +50,8 @@
         "label": "paper",
         "href": "https://doi.org/10.1145/3350546.3352569"
       }
-    ]
+    ],
+    "takeaway": "Telling rumours apart from facts on Twitter with graph-theoretic embeddings, presented at Web Intelligence 2019."
   },
   {
     "id": "singh-kat-wip",

@@ -5,23 +5,18 @@
   "location": "Biratnagar, Nepal",
   "email": "mailbasantasingh@gmail.com",
   "bio": [
-    "I am an AI researcher and adjunct faculty member in the Department of Computer Science & AI at PUSAT, Purbanchal University, Nepal. My research asks a simple question: <em>when can we trust what a language model says?</em> I work on evaluating large language models, with a focus on calibration, uncertainty and abstention: knowing when a model should answer, and when it should say it does not know.",
-    "Alongside trustworthy evaluation, I study data-efficient language modelling for low-resource languages such as Nepali, and how medical LLMs should be evaluated before anyone makes clinical claims about them. Earlier, at the Data Science &amp; Analytics Lab at South Asian University, I worked on rumour detection on social media, and I have spent several years building applied machine learning systems in energy, healthcare and finance.",
-    "I teach AI programming, machine learning, NLP, optimisation and discrete mathematics, and I supervise undergraduate and postgraduate research projects. I am now applying to PhD programmes, hoping to join a research group where I can work on these questions full-time under a faculty advisor."
+    "Language models now answer questions about medicine, law and science in the same confident voice whether they are right or wrong. I want to find out <em>when an answer can actually be trusted</em>, and how to build models that know when to say “I don't know”.",
+    "My route here was not a straight line. I trained in AI at South Asian University in New Delhi, where my first research project hunted for rumours on Twitter. I then spent three years as an engineer on a hydropower project in the Himalayas, teaching models to predict when equipment would fail. Today I teach AI to undergraduate and master's students in eastern Nepal, and I spend the rest of my time on the research questions below."
   ],
-  "seeking": "I am applying for a PhD and looking to join a lab working on trustworthy AI, LLM evaluation or natural language processing. If you are a faculty member recruiting students in these areas, I would be glad to hear from you.",
+  "seeking": "I am looking for a PhD lab working on trustworthy AI, LLM evaluation or NLP. If you are recruiting students, I would love to talk.",
   "roles": [
     [
-      "Prospective PhD student",
-      "Trustworthy AI and NLP"
+      "Based in",
+      "Biratnagar, Nepal"
     ],
     [
-      "Adjunct Faculty",
-      "PUSAT, Purbanchal University"
-    ],
-    [
-      "M.Sc. Computer Science (AI)",
-      "South Asian University"
+      "Toolkit",
+      "Python, PyTorch, Hugging Face, scikit-learn"
     ]
   ],
   "links": [
@@ -76,38 +71,21 @@
       "href": "index.html#contact"
     }
   ],
-  "news": [
-    {
-      "date": "2026",
-      "text": "Released a preprint on Kolmogorov–Arnold feed-forward blocks for low-resource Nepali language modelling on Zenodo."
-    },
-    {
-      "date": "2026",
-      "text": "Released a comparative review of evaluation frameworks and benchmarks for health and medical LLMs on Zenodo."
-    },
-    {
-      "date": "Feb 2026",
-      "text": "Joined the Department of Computer Science &amp; AI at PUSAT, Purbanchal University, as faculty."
-    },
-    {
-      "date": "2025",
-      "text": "Appointed Assistant Program Leader for the BSc (Hons) Computer Science programme at Biratnagar International College (University of Wolverhampton partnership)."
-    }
-  ],
   "themes": [
     {
+      "q": "Does the model know when it is wrong?",
       "title": "Trustworthy LLM evaluation",
-      "text": "Accuracy alone does not tell you when a model's answer can be relied on. I study calibration, uncertainty and abstention, and how to check model claims against source documents, so that evaluations report not only how often a model is right but whether it knows when it is wrong.",
+      "text": "Two models with the same benchmark score can be very different to rely on: one is confidently wrong, the other hesitates exactly when it should. I study calibration, uncertainty and abstention, and how checking claims against sources can catch errors that a single score hides.",
       "tags": [
         "Calibration",
         "Abstention",
-        "Uncertainty",
         "Source-grounded verification"
       ]
     },
     {
+      "q": "Can a model learn more from less?",
       "title": "Low-resource language modelling",
-      "text": "Most languages have little training data. I test whether architectural changes such as Kolmogorov–Arnold layers make language models more data-efficient, using controlled, paired comparisons on Nepali.",
+      "text": "Nepali has a tiny fraction of the text that English models learn from. Rather than waiting for more data, I test whether changing the architecture itself, for example swapping in Kolmogorov–Arnold layers, lets a model get further on the data that exists.",
       "tags": [
         "Nepali NLP",
         "Kolmogorov–Arnold networks",
@@ -115,15 +93,17 @@
       ]
     },
     {
+      "q": "What should count as evidence that a medical AI is safe?",
       "title": "Evaluation for high-stakes domains",
-      "text": "Benchmarks for medical LLMs often measure knowledge rather than clinical usefulness or safety. I review how these models are evaluated and propose risk-gated protocols with clear reporting for use-case-specific claims.",
+      "text": "Passing a medical exam is not the same as being useful, or safe, at a bedside. I look at what today's medical LLM benchmarks actually measure, where they fall short, and what a risk-based evaluation should demand before anyone makes a clinical claim.",
       "tags": [
         "Medical LLMs",
         "Benchmarks",
-        "Safety",
-        "Misinformation"
+        "Safety"
       ]
     }
   ],
-  "footer": "Materials on this site may be reused for teaching with attribution."
+  "footer": "",
+  "teaching_blurb": "I teach the way I learned best: an idea on the board, then straight into Python to see it work, or break. My students build and test models every week, and the best of their questions turn into supervised research projects.",
+  "contact_blurb": "Email is the best way to reach me. I am happy to share my CV, transcripts or writing samples, and to talk about research ideas."
 }
