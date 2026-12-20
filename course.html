@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d10a2a">
 <title>Course | Basanta Singh</title>
 <meta name="description" content="Course materials from Basanta Singh, Adjunct Faculty in Computer Science &amp; AI at PUSAT, Purbanchal University: slides, tutorials and workshops.">
 <meta name="author" content="Basanta Singh">
@@ -10,14 +11,15 @@
 <meta property="og:title" content="Course | Basanta Singh">
 <meta property="og:description" content="Course materials from Basanta Singh, Adjunct Faculty in Computer Science &amp; AI at PUSAT, Purbanchal University: slides, tutorials and workshops.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div id="head"></div>
-<main id="main"></main>
-<footer>Materials are released weekly.</footer>
+<a class="skip" href="#main">Skip to content</a>
+<header id="head"></header>
+<main id="main"><noscript><div class="wrap msg"><p>This site needs JavaScript to show the course materials.</p></div></noscript></main>
+<footer id="foot"></footer>
 <script src="assets/site.js"></script>
-<script>renderCourse().catch(() => { document.getElementById('main').innerHTML = '<p>Page not found.</p>'; });</script>
+<script>renderCourse().catch(() => showError("This course doesn't exist or isn't available yet."));</script>
 </body>
 </html>
