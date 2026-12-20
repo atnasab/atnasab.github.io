@@ -1,16 +1,170 @@
 {
-  "code": "PUSAT",
+  "_draft": "GUESSES to confirm before publishing: code, term, prerequisites, textbooks and weekly topics are drafted by Claude, not from the official syllabus. Delete this line once checked.",
+  "code": "TBC",
   "title": "Discrete Mathematics",
-  "term": "Purbanchal University",
-  "description": "Add a short course description here.",
-  "prerequisites": [],
-  "textbooks": [],
+  "term": "Term TBC",
+  "description": "The mathematical foundations of computer science: logic and proof, sets, functions and relations, counting, recurrences, graphs and trees, and an introduction to algebraic structures and formal languages.",
+  "prerequisites": [
+    "High-school mathematics"
+  ],
+  "textbooks": [
+    "Kenneth H. Rosen, Discrete Mathematics and Its Applications, 8th ed., McGraw-Hill, 2019",
+    "Ralph P. Grimaldi, Discrete and Combinatorial Mathematics, 5th ed., Pearson, 2004",
+    "Eric Lehman, F. Thomson Leighton and Albert R. Meyer, Mathematics for Computer Science, MIT, 2017"
+  ],
   "weeks": [
     {
-      "topic": "Introduction",
+      "topic": "Introduction and propositional logic",
       "items": [
         {
           "title": "Course overview",
+          "slides": ""
+        },
+        {
+          "title": "Propositions, connectives and truth tables",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Predicate logic",
+      "items": [
+        {
+          "title": "Quantifiers and rules of inference",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Proof techniques",
+      "items": [
+        {
+          "title": "Direct proof, contradiction and contrapositive",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Sets and functions",
+      "items": [
+        {
+          "title": "Set operations, functions and cardinality",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Induction and recursion",
+      "items": [
+        {
+          "title": "Mathematical and strong induction",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Number theory",
+      "items": [
+        {
+          "title": "Divisibility, modular arithmetic and primes",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Counting",
+      "items": [
+        {
+          "title": "Permutations, combinations and pigeonhole principle",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Advanced counting",
+      "items": [
+        {
+          "title": "Inclusion–exclusion and recurrence relations",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Relations",
+      "items": [
+        {
+          "title": "Equivalence relations and partial orders",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Graphs",
+      "items": [
+        {
+          "title": "Graph types, representations and connectivity",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Graph algorithms",
+      "items": [
+        {
+          "title": "Euler and Hamilton paths, shortest paths",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Trees",
+      "items": [
+        {
+          "title": "Spanning trees and tree traversal",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Boolean algebra and automata",
+      "items": [
+        {
+          "title": "Boolean functions, finite automata and languages",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Review",
+      "items": [
+        {
+          "title": "Revision",
           "slides": ""
         }
       ],

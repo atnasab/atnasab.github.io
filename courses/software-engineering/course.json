@@ -1,16 +1,182 @@
 {
-  "code": "PUSAT",
+  "_draft": "GUESSES to confirm before publishing: code, term, prerequisites, textbooks and weekly topics are drafted by Claude, not from the official syllabus. Delete this line once checked.",
+  "code": "BT351CO",
   "title": "Software Engineering",
-  "term": "Purbanchal University",
-  "description": "Add a short course description here.",
-  "prerequisites": [],
-  "textbooks": [],
+  "term": "BTech in AI · Semester VI",
+  "description": "How software is planned, designed, built and maintained in teams. The course covers process models, requirements, object-oriented analysis and design with UML, testing, quality and project management, with a team project that runs through the term.",
+  "prerequisites": [
+    "Object Oriented Programming",
+    "Database Management System"
+  ],
+  "textbooks": [
+    "Ian Sommerville, Software Engineering, 10th ed., Pearson, 2015",
+    "Roger S. Pressman and Bruce R. Maxim, Software Engineering: A Practitioner's Approach, 9th ed., McGraw-Hill, 2019",
+    "Bernd Bruegge and Allen H. Dutoit, Object-Oriented Software Engineering Using UML, Patterns, and Java, 3rd ed., Pearson, 2010"
+  ],
   "weeks": [
     {
       "topic": "Introduction",
       "items": [
         {
           "title": "Course overview",
+          "slides": ""
+        },
+        {
+          "title": "Software and software engineering",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Process models",
+      "items": [
+        {
+          "title": "Waterfall, incremental and spiral",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Agile development",
+      "items": [
+        {
+          "title": "Scrum, Kanban and XP",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Requirements engineering",
+      "items": [
+        {
+          "title": "Elicitation, specification and validation",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "System modelling",
+      "items": [
+        {
+          "title": "Use cases and UML diagrams",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Object-oriented analysis",
+      "items": [
+        {
+          "title": "Domain and class models",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Architectural design",
+      "items": [
+        {
+          "title": "Architectural styles and patterns",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Object-oriented design",
+      "items": [
+        {
+          "title": "Design principles and design patterns",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Implementation",
+      "items": [
+        {
+          "title": "Version control, code review and CI",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Software testing",
+      "items": [
+        {
+          "title": "Unit, integration and system testing",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Quality and metrics",
+      "items": [
+        {
+          "title": "Software quality and measurement",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Project management",
+      "items": [
+        {
+          "title": "Estimation, scheduling and risk",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Maintenance and evolution",
+      "items": [
+        {
+          "title": "Refactoring and configuration management",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Software engineering for AI systems",
+      "items": [
+        {
+          "title": "Data, models and MLOps",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Project presentations",
+      "items": [
+        {
+          "title": "Team project demos",
           "slides": ""
         }
       ],

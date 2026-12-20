@@ -1,16 +1,172 @@
 {
-  "code": "PUSAT",
+  "_draft": "GUESSES to confirm before publishing: code, term, prerequisites, textbooks and weekly topics are drafted by Claude, not from the official syllabus. Delete this line once checked.",
+  "code": "BT354CO",
   "title": "Natural Language Processing",
-  "term": "Purbanchal University",
-  "description": "Add a short course description here.",
-  "prerequisites": [],
-  "textbooks": [],
+  "term": "BTech in AI · Semester VI",
+  "description": "How computers process human language, from text preprocessing and statistical language models to word embeddings, sequence models and transformers, with applications such as classification, tagging, translation and speech, including work on Nepali text.",
+  "prerequisites": [
+    "Machine Learning",
+    "Probability and Statistics",
+    "Programming for AI"
+  ],
+  "textbooks": [
+    "Daniel Jurafsky and James H. Martin, Speech and Language Processing, 3rd ed. draft, 2025",
+    "Jacob Eisenstein, Introduction to Natural Language Processing, MIT Press, 2019",
+    "Lewis Tunstall et al., Natural Language Processing with Transformers, O'Reilly, 2022"
+  ],
   "weeks": [
     {
       "topic": "Introduction",
       "items": [
         {
           "title": "Course overview",
+          "slides": ""
+        },
+        {
+          "title": "Language, ambiguity and NLP tasks",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Text processing",
+      "items": [
+        {
+          "title": "Tokenisation, normalisation and regular expressions",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "N-gram language models",
+      "items": [
+        {
+          "title": "Smoothing and perplexity",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Text classification",
+      "items": [
+        {
+          "title": "Naive Bayes and logistic regression",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Word embeddings",
+      "items": [
+        {
+          "title": "Vector semantics, word2vec and GloVe",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Sequence labelling",
+      "items": [
+        {
+          "title": "POS tagging, NER, HMMs and CRFs",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Parsing",
+      "items": [
+        {
+          "title": "Constituency and dependency parsing",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Neural sequence models",
+      "items": [
+        {
+          "title": "RNNs and LSTMs",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Attention and transformers",
+      "items": [
+        {
+          "title": "Self-attention and the transformer",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Pretrained language models",
+      "items": [
+        {
+          "title": "BERT, GPT and fine-tuning",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Machine translation",
+      "items": [
+        {
+          "title": "Encoder–decoder models and evaluation",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Speech",
+      "items": [
+        {
+          "title": "Speech recognition and synthesis basics",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "NLP for Nepali and low-resource languages",
+      "items": [
+        {
+          "title": "Data, tokenisation and evaluation",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Ethics and review",
+      "items": [
+        {
+          "title": "Bias, safety and project presentations",
           "slides": ""
         }
       ],

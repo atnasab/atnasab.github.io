@@ -1,16 +1,162 @@
 {
-  "code": "PUSAT",
+  "_draft": "GUESSES to confirm before publishing: code, term, prerequisites, textbooks and weekly topics are drafted by Claude, not from the official syllabus. Delete this line once checked.",
+  "code": "BT254CO",
   "title": "AI Programming",
-  "term": "Purbanchal University",
-  "description": "Add a short course description here.",
-  "prerequisites": [],
-  "textbooks": [],
+  "term": "BTech in AI · Semester IV",
+  "description": "A hands-on course in the tools of modern AI work. Students write Python for numerical computing, data handling and visualisation, then build, train and evaluate models with scikit-learn and PyTorch, finishing with a small end-to-end project.",
+  "prerequisites": [
+    "Introduction to Programming",
+    "Object Oriented Programming",
+    "Linear Algebra",
+    "Probability and Statistics"
+  ],
+  "textbooks": [
+    "Jake VanderPlas, Python Data Science Handbook, 2nd ed., O'Reilly, 2022",
+    "Wes McKinney, Python for Data Analysis, 3rd ed., O'Reilly, 2022",
+    "Sebastian Raschka et al., Machine Learning with PyTorch and Scikit-Learn, Packt, 2022"
+  ],
   "weeks": [
     {
-      "topic": "Introduction",
+      "topic": "Python for AI",
       "items": [
         {
           "title": "Course overview",
+          "slides": ""
+        },
+        {
+          "title": "Environments, notebooks and Git",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Numerical computing with NumPy",
+      "items": [
+        {
+          "title": "Arrays, broadcasting and vectorisation",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Data handling with pandas",
+      "items": [
+        {
+          "title": "Loading, cleaning and reshaping data",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Visualisation",
+      "items": [
+        {
+          "title": "Matplotlib and seaborn",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "The scikit-learn workflow",
+      "items": [
+        {
+          "title": "Estimators, pipelines and preprocessing",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Model evaluation",
+      "items": [
+        {
+          "title": "Train/test splits, cross-validation and metrics",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Tensors and autograd",
+      "items": [
+        {
+          "title": "Introduction to PyTorch",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Training neural networks",
+      "items": [
+        {
+          "title": "Datasets, data loaders and training loops",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Working with images",
+      "items": [
+        {
+          "title": "Convolutional networks and pretrained models",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Working with text",
+      "items": [
+        {
+          "title": "Tokenisation and pretrained language models",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Experiment tracking and reproducibility",
+      "items": [
+        {
+          "title": "Seeds, configs and logging",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Deploying a model",
+      "items": [
+        {
+          "title": "Saving models and serving a simple API",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Project presentations",
+      "items": [
+        {
+          "title": "Student project demos",
           "slides": ""
         }
       ],
