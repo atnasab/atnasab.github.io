@@ -1,16 +1,171 @@
 {
-  "code": "PUSAT",
+  "code": "BT302CO",
   "title": "Optimisation",
-  "term": "Purbanchal University",
-  "description": "Add a short course description here.",
-  "prerequisites": [],
-  "textbooks": [],
+  "term": "BTech in AI · Semester V",
+  "description": "The mathematics and algorithms of optimisation used across engineering and AI: linear and integer programming, unconstrained and constrained nonlinear optimisation, convexity, and the gradient-based and heuristic methods that train modern models.",
+  "prerequisites": [
+    "Calculus",
+    "Linear Algebra",
+    "Numerical Methods"
+  ],
+  "textbooks": [
+    "Stephen Boyd and Lieven Vandenberghe, Convex Optimization, Cambridge University Press, 2004",
+    "Jorge Nocedal and Stephen J. Wright, Numerical Optimization, 2nd ed., Springer, 2006",
+    "Hamdy A. Taha, Operations Research: An Introduction, 10th ed., Pearson, 2017"
+  ],
   "weeks": [
     {
       "topic": "Introduction",
       "items": [
         {
           "title": "Course overview",
+          "slides": ""
+        },
+        {
+          "title": "Formulating optimisation problems",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Linear programming",
+      "items": [
+        {
+          "title": "Graphical method and standard form",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "The simplex method",
+      "items": [
+        {
+          "title": "Simplex and two-phase method",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Duality and sensitivity",
+      "items": [
+        {
+          "title": "LP duality and sensitivity analysis",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Transportation and assignment problems",
+      "items": [
+        {
+          "title": "Special LP structures",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Integer programming",
+      "items": [
+        {
+          "title": "Branch and bound",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Unconstrained optimisation",
+      "items": [
+        {
+          "title": "Optimality conditions",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Gradient methods",
+      "items": [
+        {
+          "title": "Gradient descent and line search",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Newton and quasi-Newton methods",
+      "items": [
+        {
+          "title": "Newton's method and BFGS",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Constrained optimisation",
+      "items": [
+        {
+          "title": "Lagrange multipliers and KKT conditions",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Convex optimisation",
+      "items": [
+        {
+          "title": "Convex sets, functions and problems",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Optimisation for machine learning",
+      "items": [
+        {
+          "title": "Stochastic gradient descent, momentum and Adam",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Heuristic and evolutionary methods",
+      "items": [
+        {
+          "title": "Simulated annealing and genetic algorithms",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Review",
+      "items": [
+        {
+          "title": "Revision",
           "slides": ""
         }
       ],

@@ -1,16 +1,172 @@
 {
-  "code": "PUSAT",
+  "code": "BT301CO",
   "title": "Machine Learning",
-  "term": "Purbanchal University",
-  "description": "Add a short course description here.",
-  "prerequisites": [],
-  "textbooks": [],
+  "term": "BTech in AI · Semester V",
+  "description": "An introduction to the principles and practice of machine learning: supervised and unsupervised learning, model selection and generalisation, and the probabilistic view of learning, with implementations from scratch and with standard libraries.",
+  "prerequisites": [
+    "Linear Algebra",
+    "Probability and Statistics",
+    "Calculus",
+    "Programming for AI"
+  ],
+  "textbooks": [
+    "Christopher M. Bishop, Pattern Recognition and Machine Learning, Springer, 2006",
+    "Kevin P. Murphy, Probabilistic Machine Learning: An Introduction, MIT Press, 2022",
+    "Gareth James et al., An Introduction to Statistical Learning (Python ed.), Springer, 2023"
+  ],
   "weeks": [
     {
       "topic": "Introduction",
       "items": [
         {
           "title": "Course overview",
+          "slides": ""
+        },
+        {
+          "title": "What is learning? Types of ML",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Linear regression",
+      "items": [
+        {
+          "title": "Least squares and gradient descent",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Regularisation and generalisation",
+      "items": [
+        {
+          "title": "Overfitting, bias–variance, ridge and lasso",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Classification",
+      "items": [
+        {
+          "title": "Logistic regression",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Probabilistic models",
+      "items": [
+        {
+          "title": "Maximum likelihood, MAP and naive Bayes",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Instance-based learning",
+      "items": [
+        {
+          "title": "k-nearest neighbours",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Decision trees and ensembles",
+      "items": [
+        {
+          "title": "Trees, bagging, random forests and boosting",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Support vector machines",
+      "items": [
+        {
+          "title": "Margins, kernels and the kernel trick",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Neural networks",
+      "items": [
+        {
+          "title": "Perceptron, MLPs and backpropagation",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Model selection",
+      "items": [
+        {
+          "title": "Cross-validation, metrics and hyperparameter search",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Clustering",
+      "items": [
+        {
+          "title": "k-means and Gaussian mixture models",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Dimensionality reduction",
+      "items": [
+        {
+          "title": "PCA",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "ML in practice",
+      "items": [
+        {
+          "title": "Feature engineering, imbalance and fairness",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Review",
+      "items": [
+        {
+          "title": "Revision and project presentations",
           "slides": ""
         }
       ],

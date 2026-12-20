@@ -1,44 +1,44 @@
 [
   {
     "slug": "ai-programming",
-    "code": "PUSAT",
+    "code": "BT254CO",
     "title": "AI Programming",
-    "term": "Purbanchal University",
+    "term": "BTech in AI · Year II, Semester II",
     "status": "past"
   },
   {
     "slug": "machine-learning",
-    "code": "PUSAT",
+    "code": "BT301CO",
     "title": "Machine Learning",
-    "term": "Purbanchal University",
+    "term": "BTech in AI · Semester V",
     "status": "past"
   },
   {
     "slug": "natural-language-processing",
-    "code": "PUSAT",
+    "code": "BT354CO",
     "title": "Natural Language Processing",
-    "term": "Purbanchal University",
+    "term": "BTech in AI · Semester VI",
     "status": "past"
   },
   {
     "slug": "optimisation",
-    "code": "PUSAT",
+    "code": "BT302CO",
     "title": "Optimisation",
-    "term": "Purbanchal University",
+    "term": "BTech in AI · Semester V",
     "status": "past"
   },
   {
     "slug": "discrete-mathematics",
-    "code": "PUSAT",
+    "code": "TBC",
     "title": "Discrete Mathematics",
-    "term": "Purbanchal University",
+    "term": "Term TBC",
     "status": "past"
   },
   {
     "slug": "software-engineering",
-    "code": "PUSAT",
+    "code": "BT351CO",
     "title": "Software Engineering",
-    "term": "Purbanchal University",
+    "term": "BTech in AI · Semester VI",
     "status": "past"
   }
 ]

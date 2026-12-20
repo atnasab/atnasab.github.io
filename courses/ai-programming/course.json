@@ -1,16 +1,243 @@
 {
-  "code": "PUSAT",
+  "code": "BT254CO",
   "title": "AI Programming",
-  "term": "Purbanchal University",
-  "description": "Add a short course description here.",
-  "prerequisites": [],
-  "textbooks": [],
+  "term": "BTech in AI · Year II, Semester II",
+  "description": "The fundamental concepts and practical skills for building AI applications. Students work with the main programming languages, libraries and tools for AI and gain hands-on practice in data collection and preprocessing, machine learning, deep learning, natural language processing, computer vision and reinforcement learning, with weekly lab sessions that apply each technique to real-world problems.",
+  "prerequisites": [
+    "Introduction to Programming",
+    "Object Oriented Programming",
+    "Linear Algebra",
+    "Probability and Statistics"
+  ],
+  "textbooks": [
+    "Jake VanderPlas, Python Data Science Handbook, 2nd ed., O'Reilly, 2022",
+    "Wes McKinney, Python for Data Analysis, 3rd ed., O'Reilly, 2022",
+    "Sebastian Raschka et al., Machine Learning with PyTorch and Scikit-Learn, Packt, 2022"
+  ],
   "weeks": [
     {
-      "topic": "Introduction",
+      "topic": "Introduction to Programming for AI",
       "items": [
         {
           "title": "Course overview",
+          "slides": ""
+        },
+        {
+          "title": "Overview of AI and its applications",
+          "slides": ""
+        },
+        {
+          "title": "Programming languages for AI (Python, R)",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Development environment and data collection",
+      "items": [
+        {
+          "title": "Setting up the development environment",
+          "slides": ""
+        },
+        {
+          "title": "Data collection methods",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Data preprocessing",
+      "items": [
+        {
+          "title": "Data cleaning and preprocessing techniques",
+          "slides": ""
+        },
+        {
+          "title": "Handling missing data",
+          "slides": ""
+        },
+        {
+          "title": "Feature scaling and normalization",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Machine learning with scikit-learn",
+      "items": [
+        {
+          "title": "Introduction to machine learning",
+          "slides": ""
+        },
+        {
+          "title": "Supervised learning: regression",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Supervised learning",
+      "items": [
+        {
+          "title": "Supervised learning: classification",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Unsupervised learning and evaluation",
+      "items": [
+        {
+          "title": "Clustering and dimensionality reduction",
+          "slides": ""
+        },
+        {
+          "title": "Model evaluation and validation",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Deep learning with TensorFlow and Keras",
+      "items": [
+        {
+          "title": "Introduction to deep learning",
+          "slides": ""
+        },
+        {
+          "title": "Building neural networks with TensorFlow and Keras",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "CNNs and RNNs",
+      "items": [
+        {
+          "title": "Convolutional Neural Networks (CNNs)",
+          "slides": ""
+        },
+        {
+          "title": "Recurrent Neural Networks (RNNs)",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Training and deploying models",
+      "items": [
+        {
+          "title": "Model training, evaluation and deployment",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "NLP with NLTK and spaCy",
+      "items": [
+        {
+          "title": "Introduction to natural language processing",
+          "slides": ""
+        },
+        {
+          "title": "Text preprocessing techniques",
+          "slides": ""
+        },
+        {
+          "title": "Named Entity Recognition (NER)",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "NLP applications",
+      "items": [
+        {
+          "title": "Sentiment analysis",
+          "slides": ""
+        },
+        {
+          "title": "Text classification",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Computer vision with OpenCV and TensorFlow",
+      "items": [
+        {
+          "title": "Introduction to computer vision",
+          "slides": ""
+        },
+        {
+          "title": "Image processing techniques",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Object detection and image classification",
+      "items": [
+        {
+          "title": "Object detection and recognition",
+          "slides": ""
+        },
+        {
+          "title": "Image classification with deep learning",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Reinforcement learning",
+      "items": [
+        {
+          "title": "Introduction to reinforcement learning",
+          "slides": ""
+        },
+        {
+          "title": "Key concepts: agents, environments, rewards, policies",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Deep reinforcement learning",
+      "items": [
+        {
+          "title": "Q-learning and Deep Q-Networks (DQN)",
+          "slides": ""
+        },
+        {
+          "title": "Applications of reinforcement learning",
           "slides": ""
         }
       ],
