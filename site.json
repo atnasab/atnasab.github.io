@@ -7,51 +7,122 @@
   "bio": [
     "I am an AI researcher and adjunct faculty member in the Department of Computer Science & AI at PUSAT, Purbanchal University, Nepal. My research asks a simple question: <em>when can we trust what a language model says?</em> I work on evaluating large language models, with a focus on calibration, uncertainty and abstention: knowing when a model should answer, and when it should say it does not know.",
     "Alongside trustworthy evaluation, I study data-efficient language modelling for low-resource languages such as Nepali, and how medical LLMs should be evaluated before anyone makes clinical claims about them. Earlier, at the Data Science &amp; Analytics Lab at South Asian University, I worked on rumour detection on social media, and I have spent several years building applied machine learning systems in energy, healthcare and finance.",
-    "I teach AI programming, machine learning, NLP, optimisation and discrete mathematics, and I supervise undergraduate and postgraduate research projects."
+    "I teach AI programming, machine learning, NLP, optimisation and discrete mathematics, and I supervise undergraduate and postgraduate research projects. I am now applying to PhD programmes, hoping to join a research group where I can work on these questions full-time under a faculty advisor."
   ],
-  "seeking": "I am looking for PhD positions in trustworthy AI, LLM evaluation and natural language processing. If our interests overlap, I would be glad to hear from you.",
+  "seeking": "I am applying for a PhD and looking to join a lab working on trustworthy AI, LLM evaluation or natural language processing. If you are a faculty member recruiting students in these areas, I would be glad to hear from you.",
   "roles": [
-    ["Adjunct Faculty", "PUSAT, Purbanchal University"],
-    ["Research interests", "LLM evaluation, calibration, abstention"],
-    ["M.Sc. Computer Science (AI)", "South Asian University"]
+    [
+      "Prospective PhD student",
+      "Trustworthy AI and NLP"
+    ],
+    [
+      "Adjunct Faculty",
+      "PUSAT, Purbanchal University"
+    ],
+    [
+      "M.Sc. Computer Science (AI)",
+      "South Asian University"
+    ]
   ],
   "links": [
-    { "label": "CV", "href": "cv.html" },
-    { "label": "Google Scholar", "href": "" },
-    { "label": "GitHub", "href": "https://github.com/atnasab" },
-    { "label": "LinkedIn", "href": "https://www.linkedin.com/in/basantasingh" },
-    { "label": "ORCID", "href": "" }
+    {
+      "label": "CV",
+      "href": "cv.html"
+    },
+    {
+      "label": "Google Scholar",
+      "href": ""
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/atnasab"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/basantasingh"
+    },
+    {
+      "label": "ORCID",
+      "href": ""
+    }
   ],
   "nav": [
-    { "label": "Research", "href": "index.html#research" },
-    { "label": "Publications", "href": "publications.html" },
-    { "label": "Projects", "href": "projects.html" },
-    { "label": "Teaching", "href": "teaching.html" },
-    { "label": "Blog", "href": "blog.html" },
-    { "label": "CV", "href": "cv.html" },
-    { "label": "Contact", "href": "index.html#contact" }
+    {
+      "label": "Research",
+      "href": "index.html#research"
+    },
+    {
+      "label": "Publications",
+      "href": "publications.html"
+    },
+    {
+      "label": "Projects",
+      "href": "projects.html"
+    },
+    {
+      "label": "Teaching",
+      "href": "teaching.html"
+    },
+    {
+      "label": "Blog",
+      "href": "blog.html"
+    },
+    {
+      "label": "CV",
+      "href": "cv.html"
+    },
+    {
+      "label": "Contact",
+      "href": "index.html#contact"
+    }
   ],
   "news": [
-    { "date": "2026", "text": "Released a preprint on Kolmogorov–Arnold feed-forward blocks for low-resource Nepali language modelling on Zenodo." },
-    { "date": "2026", "text": "Released a comparative review of evaluation frameworks and benchmarks for health and medical LLMs on Zenodo." },
-    { "date": "Feb 2026", "text": "Joined the Department of Computer Science &amp; AI at PUSAT, Purbanchal University, as faculty." },
-    { "date": "2025", "text": "Appointed Assistant Program Leader for the BSc (Hons) Computer Science programme at Biratnagar International College (University of Wolverhampton partnership)." }
+    {
+      "date": "2026",
+      "text": "Released a preprint on Kolmogorov–Arnold feed-forward blocks for low-resource Nepali language modelling on Zenodo."
+    },
+    {
+      "date": "2026",
+      "text": "Released a comparative review of evaluation frameworks and benchmarks for health and medical LLMs on Zenodo."
+    },
+    {
+      "date": "Feb 2026",
+      "text": "Joined the Department of Computer Science &amp; AI at PUSAT, Purbanchal University, as faculty."
+    },
+    {
+      "date": "2025",
+      "text": "Appointed Assistant Program Leader for the BSc (Hons) Computer Science programme at Biratnagar International College (University of Wolverhampton partnership)."
+    }
   ],
   "themes": [
     {
       "title": "Trustworthy LLM evaluation",
       "text": "Accuracy alone does not tell you when a model's answer can be relied on. I study calibration, uncertainty and abstention, and how to check model claims against source documents, so that evaluations report not only how often a model is right but whether it knows when it is wrong.",
-      "tags": ["Calibration", "Abstention", "Uncertainty", "Source-grounded verification"]
+      "tags": [
+        "Calibration",
+        "Abstention",
+        "Uncertainty",
+        "Source-grounded verification"
+      ]
     },
     {
       "title": "Low-resource language modelling",
       "text": "Most languages have little training data. I test whether architectural changes such as Kolmogorov–Arnold layers make language models more data-efficient, using controlled, paired comparisons on Nepali.",
-      "tags": ["Nepali NLP", "Kolmogorov–Arnold networks", "Data efficiency"]
+      "tags": [
+        "Nepali NLP",
+        "Kolmogorov–Arnold networks",
+        "Data efficiency"
+      ]
     },
     {
       "title": "Evaluation for high-stakes domains",
       "text": "Benchmarks for medical LLMs often measure knowledge rather than clinical usefulness or safety. I review how these models are evaluated and propose risk-gated protocols with clear reporting for use-case-specific claims.",
-      "tags": ["Medical LLMs", "Benchmarks", "Safety", "Misinformation"]
+      "tags": [
+        "Medical LLMs",
+        "Benchmarks",
+        "Safety",
+        "Misinformation"
+      ]
     }
   ],
   "footer": "Materials on this site may be reused for teaching with attribution."

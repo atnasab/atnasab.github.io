@@ -64,7 +64,7 @@ async function renderHome() {
         <dl>${site.roles.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
       </aside>
     </div></section>
-    ${site.seeking ? `<div class="seek"><div class="wrap"><p><b>Prospective PhD student.</b> ${esc(site.seeking)} <a href="#contact">Get in touch →</a></p></div></div>` : ''}
+    ${site.seeking ? `<div class="seek"><div class="wrap"><p><b>Seeking a PhD position.</b> ${esc(site.seeking)} <a href="#contact">Get in touch →</a></p></div></div>` : ''}
     ${section('news', 'News', 'Recent updates.', `<ul class="news">${site.news.map(n => `<li><time>${esc(n.date)}</time><span>${n.text}</span></li>`).join('')}</ul>`)}
     ${section('research', 'Research', 'Research themes.', `<div class="themes">${site.themes.map(t => `<article>
         <h3>${esc(t.title)}</h3><p>${esc(t.text)}</p><ul class="chips">${t.tags.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div>`, 'alt')}
@@ -75,7 +75,7 @@ async function renderHome() {
     ${section('teaching', 'Teaching', `Courses taught. <small>See <a href="teaching.html">course materials</a>.</small>`,
       `<ul class="courses">${shown.map(courseItem).join('')}</ul>`, published.length ? '' : 'alt')}
     ${section('contact', 'Contact', 'Get in touch.', `<p class="lead">The best way to reach me is by email at <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>.
-      I am happy to talk about research collaborations, PhD opportunities and student projects.</p>${linkList(site.links)}`)}`;
+      I am especially keen to hear from faculty recruiting PhD students in trustworthy AI, LLM evaluation and NLP, and I can share my CV, transcripts and writing samples on request.</p>${linkList(site.links)}`)}`;
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 }
 
