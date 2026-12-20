@@ -1,0 +1,53 @@
+[
+  {
+    "group": "Research projects",
+    "items": [
+      {
+        "title": "KAN feed-forward blocks for Nepali",
+        "text": "Paired MLP vs Kolmogorov–Arnold decoder-only language models on Nepali next-token prediction, to measure data efficiency in a low-resource setting.",
+        "tags": ["PyTorch", "Language modelling", "Nepali"],
+        "links": [{ "label": "zenodo", "href": "https://doi.org/10.5281/zenodo.24434430" }]
+      },
+      {
+        "title": "Medical LLM evaluation review",
+        "text": "Review of 17 medical LLM evaluation studies and resources, with a six-stage risk-gated protocol and reporting checklist for clinical utility claims.",
+        "tags": ["LLM evaluation", "Healthcare", "Safety"],
+        "links": [{ "label": "zenodo", "href": "https://doi.org/10.5281/zenodo.2443515" }]
+      },
+      {
+        "title": "Rumour detection on Twitter",
+        "text": "Deep learning and graph-embedding models for rumour detection and sentiment analysis on large-scale Twitter data, built at the Data Science & Analytics Lab, South Asian University.",
+        "tags": ["Misinformation", "Graph embeddings", "Deep learning"],
+        "links": [{ "label": "paper", "href": "https://doi.org/10.1145/3350546.3352569" }]
+      }
+    ]
+  },
+  {
+    "group": "Applied machine learning",
+    "items": [
+      {
+        "title": "Transformer NLP for industry clients",
+        "text": "Fine-tuned BERT and RoBERTa models for sentiment analysis, topic modelling and rumour detection for clients in healthcare, energy, finance and social media, averaging 92% accuracy.",
+        "tags": ["BERT", "RoBERTa", "Hugging Face"],
+        "links": []
+      },
+      {
+        "title": "Predictive maintenance for a hydropower project",
+        "text": "Anomaly detection and predictive maintenance models for plant equipment, cutting downtime by 18%, with automated smart-meter data pipelines that cut manual reporting by 20%.",
+        "tags": ["Anomaly detection", "Scikit-learn", "TensorFlow"],
+        "links": []
+      }
+    ]
+  },
+  {
+    "group": "Teaching materials",
+    "items": [
+      {
+        "title": "Hands-on Python for AI",
+        "text": "Lecture slides, tutorials and Python workshops for six undergraduate and postgraduate courses, posted week by week.",
+        "tags": ["Python", "Teaching"],
+        "links": [{ "label": "courses", "href": "teaching.html" }]
+      }
+    ]
+  }
+]

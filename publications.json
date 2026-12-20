@@ -1,0 +1,71 @@
+[
+  {
+    "id": "singh2026kan",
+    "type": "preprint",
+    "selected": true,
+    "year": 2026,
+    "title": "Kolmogorov–Arnold Feed-Forward Blocks for Low-Resource Nepali Language Modelling",
+    "authors": "Singh, B.",
+    "venue": "Zenodo preprint (version KAT1.1)",
+    "doi": "10.5281/zenodo.24434430",
+    "abstract": "A controlled, paired comparison of decoder-only transformers with standard MLP and Kolmogorov–Arnold (KAN) feed-forward blocks on next-token prediction, testing whether KAN layers improve data efficiency for low-resource Nepali language modelling.",
+    "links": [
+      {
+        "label": "paper",
+        "href": "https://doi.org/10.5281/zenodo.24434430"
+      }
+    ]
+  },
+  {
+    "id": "singh2026medeval",
+    "type": "preprint",
+    "selected": true,
+    "year": 2026,
+    "title": "Evaluation Frameworks and Benchmarks for Health and Medical Large Language Models: A Comparative Review",
+    "authors": "Singh, B., Dhakal, S., and Mandal, N.",
+    "venue": "Zenodo preprint",
+    "doi": "10.5281/zenodo.2443515",
+    "abstract": "A structured narrative review of 17 medical LLM evaluation studies and resources covering knowledge, communication and safety benchmarks. It identifies three recurring evaluation gaps and proposes a six-stage, risk-gated protocol with operational metrics and a reporting checklist for use-case-specific clinical utility claims.",
+    "links": [
+      {
+        "label": "paper",
+        "href": "https://doi.org/10.5281/zenodo.2443515"
+      }
+    ]
+  },
+  {
+    "id": "abulaish2019rumor",
+    "type": "conference",
+    "selected": true,
+    "year": 2019,
+    "title": "A Graph-Theoretic Embedding-Based Approach for Rumor Detection in Twitter",
+    "authors": "Abulaish, M., Kumari, N., Fazil, M., and Singh, B.",
+    "venue": "IEEE/WIC/ACM International Conference on Web Intelligence (WI '19), Thessaloniki, Greece, pp. 455–460",
+    "doi": "10.1145/3350546.3352569",
+    "abstract": "",
+    "links": [
+      {
+        "label": "paper",
+        "href": "https://doi.org/10.1145/3350546.3352569"
+      }
+    ]
+  },
+  {
+    "id": "singh-kat-wip",
+    "type": "progress",
+    "year": 2026,
+    "title": "Kolmogorov–Arnold Transformers for Data-Efficient Language Modelling in Low-Resource Nepali",
+    "authors": "Singh, B., Dhakal, S., and Mandal, N.",
+    "venue": "Manuscript in preparation",
+    "abstract": "A controlled, paired comparison of decoder-only MLP and Kolmogorov–Arnold (KAN) models on next-token prediction, testing whether KAN layers improve data efficiency in low-resource language modelling. Preliminary results are ready."
+  },
+  {
+    "id": "singh-medeval-wip",
+    "type": "progress",
+    "year": 2026,
+    "title": "Establishing the Scope of a Medical LLM Evaluation Framework",
+    "authors": "Singh, B., Dhakal, S., and Mandal, N.",
+    "venue": "Manuscript in preparation",
+    "abstract": "Defines the scope of a use-case-specific evaluation framework for medical LLMs, building on a review of knowledge, communication and safety benchmarks."
+  }
+]

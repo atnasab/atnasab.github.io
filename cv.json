@@ -1,0 +1,67 @@
+{
+  "pdf": "",
+  "education": [
+    { "when": "2019", "what": "M.Sc. Computer Science, specialisation in Artificial Intelligence", "where": "South Asian University, New Delhi, India" },
+    { "when": "2017", "what": "B.C.A. (Bachelor in Computer Application)", "where": "Bapuji Institute of Hi-Tech Education, Davangere, India" }
+  ],
+  "experience": [
+    {
+      "when": "Feb 2026 – present",
+      "what": "Adjunct Faculty, Department of Computer Science & AI",
+      "where": "PUSAT, Purbanchal University, Biratnagar, Nepal",
+      "points": [
+        "Teach and assess six subjects across Bachelor's and Master's programmes: AI programming, machine learning, NLP, optimisation, discrete mathematics and software engineering.",
+        "Supervise undergraduate and postgraduate projects and theses, from research question to written results.",
+        "Create hands-on Python course materials; collaborate on research at the PUSAT Research Management Cell."
+      ]
+    },
+    {
+      "when": "Oct 2024 – Feb 2026",
+      "what": "Assistant Program Leader (from Feb 2025), Module Lecturer and Personal Academic Tutor",
+      "where": "Biratnagar International College, Nepal (partner: University of Wolverhampton)",
+      "points": [
+        "Led academic operations for the BSc (Hons) Computer Science programme: curriculum, timetables, assessment schedules and liaison with external examiners.",
+        "Led curriculum review and programme validation; mentored and onboarded academic staff.",
+        "Taught Computational Mathematics and Introductory Programming; supervised final-year projects in applied machine learning."
+      ]
+    },
+    {
+      "when": "Feb 2024 – Nov 2024",
+      "what": "Module Lecturer, Computational Mathematics",
+      "where": "Herald College Kathmandu, Nepal (partner: University of Wolverhampton)",
+      "points": ["Created and taught the module with Python-based practicals."]
+    },
+    {
+      "when": "Jul 2020 – present",
+      "what": "Freelance Data Scientist",
+      "where": "Upwork, global clients",
+      "points": ["NLP and machine learning solutions for clients in healthcare, energy, finance and social media, in Python, PyTorch and TensorFlow; transformer models (BERT, RoBERTa) for sentiment analysis, topic modelling and rumour detection."]
+    },
+    {
+      "when": "Apr 2021 – Feb 2024",
+      "what": "Engineer (IT), previously Engineer Trainee and Apprenticeship Trainee",
+      "where": "SJVN Arun-3 Power Development Company, Nepal",
+      "points": [
+        "Built predictive maintenance and anomaly detection models, reducing downtime by 18%.",
+        "Engineered automated smart-meter data pipelines, reducing manual reporting by 20%.",
+        "Developed and tested ERP code across finance, procurement, project management and HR modules."
+      ]
+    },
+    {
+      "when": "May 2018 – Jun 2019",
+      "what": "Research Assistant, Data Science & Analytics Lab",
+      "where": "South Asian University, New Delhi, India",
+      "points": ["Implemented deep learning models for rumour detection and sentiment analysis on large-scale Twitter data; co-authored a peer-reviewed paper (WI '19)."]
+    }
+  ],
+  "awards": [
+    { "when": "2017 – 2019", "what": "SAARC Silver Jubilee Scholarship" },
+    { "when": "2014 – 2017", "what": "General Cultural Scholarship Award" }
+  ],
+  "skills": [
+    ["Research", "LLM evaluation, calibration and uncertainty, abstention, NLP, misinformation detection, research supervision"],
+    ["Programming", "Python, C/C++, SQL, JavaScript"],
+    ["ML libraries", "PyTorch, TensorFlow, Scikit-learn, Hugging Face Transformers, spaCy"],
+    ["Data and tools", "Pandas, NumPy, Matplotlib, Jupyter, Git, Docker, AWS, Google Cloud Platform"]
+  ]
+}

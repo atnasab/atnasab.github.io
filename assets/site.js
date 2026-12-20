@@ -1,126 +1,152 @@
-// Renders the site from site.json, courses.json and courses/<slug>/course.json.
+// Renders every page from the JSON files at the site root. Each page calls one render function.
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
-const statusOf = c => c.status || 'current';   // current | past | hidden
+const getText = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.text(); });
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, '0');
-const hasFiles = w => w.items.some(i => i.slides) || w.tutorial || w.workshop;
-let site, courses;
+const statusOf = c => c.status || 'current';            // current | past | hidden
+const live = l => l && l.href;                          // links with an empty href are hidden
+const linkList = (ls, cls = 'links') => ls.filter(live).length
+  ? `<ul class="${cls}">${ls.filter(live).map(l => `<li><a href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)}</a></li>`).join('')}</ul>` : '';
+const fmtDate = d => { const t = new Date(d + 'T00:00:00'); return isNaN(t) ? esc(d) : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+const section = (id, label, title, body, cls = '') =>
+  `<section class="sec ${cls}"${id ? ` id="${id}"` : ''} aria-labelledby="${id || label}-h"><div class="wrap">
+    <p class="label">${esc(label)}</p><h2 id="${id || label}-h">${title}</h2>${body}</div></section>`;
+let site;
 
-const mark = `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#2d7737"/><path d="M9 29c6-1 10-5 12-11s6-9 10-9c-2 3-3 6-4 10-2 7-8 11-18 10Z" fill="#fff" opacity=".95"/><circle cx="29" cy="11.5" r="1.4" fill="#2d7737"/></svg>`;
-
-// Faint network of nodes behind the hero, a nod to the lab site.
-const net = (() => {
-  const p = [[4,22],[11,8],[19,30],[27,14],[33,40],[44,9],[52,26],[58,6],[66,34],[73,16],[81,42],[88,10],[95,28],[8,62],[22,78],[38,66],[61,84],[77,70],[92,88],[48,94]];
-  const e = [[0,1],[1,3],[0,2],[2,3],[3,5],[2,4],[4,6],[5,6],[5,7],[6,8],[7,9],[8,9],[9,11],[8,10],[10,12],[11,12],[0,13],[13,14],[14,15],[15,4],[15,19],[16,19],[16,17],[17,10],[17,18],[18,12]];
-  return `<svg class="net" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-    ${e.map(([a, b]) => `<line x1="${p[a][0]}" y1="${p[a][1]}" x2="${p[b][0]}" y2="${p[b][1]}" vector-effect="non-scaling-stroke"/>`).join('')}
-    ${p.map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".35"/>`).join('')}</svg>`;
-})();
-
-const ecg = (() => {
-  let d = 'M0 22', x = 0;
-  while (x < 1200) { d += ` L${x + 120} 22 l6 -4 l6 4 l8 0 l4 10 l6 -28 l6 22 l6 -4 l8 0`; x += 170; }
-  return `<svg class="ecg" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`;
-})();
-
-async function renderChrome() {
-  [site, courses] = await Promise.all([getJSON('site.json'), getJSON('courses.json')]);
-  courses = courses.filter(c => statusOf(c) !== 'hidden');
-  const page = location.pathname.split('/').pop() || 'index.html';
-  // Home is index.html; Teaching is index.html#teaching and every course page.
-  const cur = page === 'course.html' || (page === 'index.html' && location.hash === '#teaching')
-    ? 'index.html#teaching' : page;
-  const nav = site.nav.map(n => `<a href="${esc(n.href)}"${n.href === cur ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('');
-  $('head').innerHTML = `<div class="wrap bar"><a class="brand" href="index.html">${mark}<span><b>${esc(site.name)}</b><small>Teaching · course materials</small></span></a><nav aria-label="Main">${nav}</nav></div>`;
-  const contact = site.nav.find(n => n.href.startsWith('mailto:'));
-  const links = site.nav.filter(n => n.href !== 'index.html');
-  $('foot').innerHTML = `${ecg}<div class="wrap">
-      <div><p class="fb">${esc(site.name)}</p>${site.lines.map(l => `<p>${esc(l)}</p>`).join('')}</div>
-      <div><h4>Courses</h4><ul>${courses.map(c => `<li><a href="course.html?c=${encodeURIComponent(c.slug)}">${esc(c.title)}</a></li>`).join('')}</ul></div>
-      <div><h4>Links</h4><ul>${links.map(n => `<li><a href="${esc(n.href)}">${esc(n.label)}</a></li>`).join('')}</ul>
-        ${contact ? `<p style="margin-top:14px"><a href="${esc(contact.href)}">${esc(contact.href.slice(7))}</a></p>` : ''}</div>
-      <p class="legal">© ${new Date().getFullYear()} ${esc(site.name)} · Materials are released weekly.</p>
-    </div>`;
+async function renderChrome(current) {
+  site = await getJSON('site.json');
+  document.title = current ? `${current} | ${site.name}` : `${site.name}`;
+  const nav = site.nav.map(n => `<a href="${esc(n.href)}"${n.label === current ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('');
+  $('head').innerHTML = `<div class="wrap bar"><a class="brand" href="index.html">${esc(site.name)}</a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">${nav}</nav></div>`;
+  const btn = $('head').querySelector('.menu');
+  btn.addEventListener('click', () => btn.setAttribute('aria-expanded', btn.getAttribute('aria-expanded') !== 'true'));
+  $('foot').innerHTML = `<div class="wrap"><p>© ${new Date().getFullYear()} ${esc(site.name)} · <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>${site.footer ? ` · ${esc(site.footer)}` : ''}</p></div>`;
 }
 
-const cta = () => {
-  const contact = site.nav.find(n => n.href.startsWith('mailto:'));
-  const research = site.nav.find(n => /^https?:/.test(n.href));
-  return contact ? `<section class="cta"><div class="wrap">
-      <div><p class="eyebrow"><i></i>Questions welcome</p><h2>Stuck on a lecture or a lab?</h2>
-        <p>Write about anything in the slides, tutorials or workshops, or about research projects at the lab.</p></div>
-      <div class="acts"><a class="btn go" href="${esc(contact.href)}">Email me</a>${research ? `<a class="btn ghost" href="${esc(research.href)}">Visit the lab</a>` : ''}</div>
-    </div></section>` : '';
+// ---------- publications ----------
+const bibtex = p => {
+  const kind = p.type === 'conference' ? 'inproceedings' : 'misc';
+  const authors = p.authors.replace(/,? and /, ', ').match(/[^,]+,\s*[^,]+/g).map(a => a.trim()).join(' and ');
+  const f = [['title', p.title], ['author', authors], [p.type === 'conference' ? 'booktitle' : 'howpublished', p.venue], ['year', p.year], ['doi', p.doi]].filter(([, v]) => v);
+  return `@${kind}{${p.id},\n${f.map(([k, v]) => `  ${k} = {${v}}`).join(',\n')}\n}`;
 };
+const pubItem = (p, abstract = false) => `<li class="pub">
+    <h3>${esc(p.title)}</h3>
+    <p class="au">${esc(p.authors).replace(/Singh, B\./, '<b>Singh, B.</b>')}</p>
+    <p class="ve">${esc(p.venue)}${p.year ? `, ${p.year}` : ''}</p>
+    ${abstract && p.abstract ? `<p class="ab">${esc(p.abstract)}</p>` : ''}
+    <div class="pl">${(p.links || []).filter(live).map(l => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
+      ${p.type !== 'progress' ? `<details><summary>bibtex</summary><pre>${esc(bibtex(p))}</pre></details>` : ''}</div>
+  </li>`;
 
+// ---------- home ----------
 async function renderHome() {
-  await renderChrome();
-  const details = await Promise.all(courses.map(c => getJSON(`courses/${encodeURIComponent(c.slug)}/course.json`).catch(() => null)));
-  const weeks = details.map(d => d?.weeks?.length || 0);
-  const topics = details.reduce((t, d) => t + (d?.weeks || []).reduce((s, w) => s + w.items.length, 0), 0);
-  const files = details.flatMap(d => (d?.weeks || []).flatMap(w => [...w.items.map(i => i.slides), w.tutorial, w.workshop]));
-  const [role, place, ...more] = site.lines;
-  const research = site.nav.find(n => /^https?:/.test(n.href));
-  const pi = Math.max(0, courses.findIndex(c => statusOf(c) === 'current'));
-  const pc = details[pi];
-  const fig = pc ? `<figure class="fig" style="margin:0">
-      <div class="fig-h"><span>Weekly schedule · ${esc(pc.code)}</span><span class="key"><span class="on">posted</span><span>soon</span></span></div>
-      <ol>${pc.weeks.slice(0, 7).map((w, n) => `<li><b>W${pad(n + 1)}</b><span>${esc(w.topic)}</span><i class="${hasFiles(w) ? 'on' : ''}"></i></li>`).join('')}</ol>
-      <figcaption class="cap"><b>Fig. 1</b> — The opening weeks of ${esc(pc.title)}. Green marks a week whose slides, tutorial or workshop are already posted.</figcaption>
-    </figure>` : '';
-  const row = c => {
-    const i = courses.indexOf(c), d = details[i];
-    return `<li><a class="crow" href="course.html?c=${encodeURIComponent(c.slug)}">
-      <span class="k"><b>${esc(c.code)}</b>${esc(c.term)}</span>
-      <span><h3>${esc(c.title)}</h3>${d?.description ? `<p>${esc(d.description)}</p>` : ''}<span class="m">${weeks[i] ? `${weeks[i]} weeks` : ''}</span></span>
-      <span class="ar" aria-hidden="true">↗</span></a></li>`;
-  };
-  const both = courses.some(c => statusOf(c) === 'current') && courses.some(c => statusOf(c) === 'past');
-  const group = (st, label) => {
-    const g = courses.filter(c => statusOf(c) === st);
-    return g.length ? `${both ? `<p class="grp">${label}</p>` : ''}<ul class="rows">${g.map(row).join('')}</ul>` : '';
-  };
+  await renderChrome('');
+  const [pubs, posts, courses] = await Promise.all([
+    getJSON('publications.json'), getJSON('posts.json').catch(() => []), getJSON('courses.json').catch(() => [])]);
+  const initials = site.name.split(' ').map(w => w[0]).join('');
+  const photo = site.photo ? `<img src="${esc(site.photo)}" alt="Portrait of ${esc(site.name)}">` : `<div class="mono" aria-hidden="true">${esc(initials)}</div>`;
+  const published = posts.filter(p => !p.draft);
+  const shown = courses.filter(c => statusOf(c) !== 'hidden');
   $('main').innerHTML = `
-    <section class="hero">${net}<div class="wrap">
+    <section class="hero"><div class="wrap">
       <div>
-        <p class="eyebrow"><i></i>${esc(place || 'Teaching')}</p>
-        <h1><em>Teaching</em> AI and computer science, week by week.</h1>
-        <p class="lede">${[role, ...more].filter(Boolean).map(esc).join('. ')}.</p>
-        <div class="acts"><a class="btn pri" href="#teaching">Browse courses</a>${research ? `<a class="btn" href="${esc(research.href)}">Danphe Intelligence Lab</a>` : ''}</div>
-        <ul class="tags">${courses.map(c => `<li><a href="course.html?c=${encodeURIComponent(c.slug)}">${esc(c.title)}</a></li>`).join('')}</ul>
+        <h1>${esc(site.name)}</h1>
+        <p class="sub">${esc(site.title)}</p>
+        ${site.bio.map(p => `<p>${p}</p>`).join('')}
+        <p class="meta"><a href="mailto:${esc(site.email)}">${esc(site.email)}</a> · ${esc(site.location)}</p>
+        ${linkList(site.links)}
       </div>
-      ${fig}
+      <aside class="side">${photo}
+        <dl>${site.roles.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+      </aside>
     </div></section>
-    <section class="stats" aria-label="At a glance">
-      <div><small>Courses</small><b>${courses.length}</b></div>
-      <div><small>Weeks of lectures</small><b>${weeks.reduce((a, b) => a + b, 0)}</b></div>
-      <div><small>Lecture topics</small><b>${topics}</b></div>
-      <div><small>Files posted</small><b>${files.filter(Boolean).length}</b></div>
-    </section>
-    <section class="sec" aria-labelledby="teaching"><div class="wrap">
-      <div class="sh"><div><p class="eyebrow">Teaching</p><h2 id="teaching">Courses</h2></div>
-        <p>Each course follows its official syllabus: a lecture topic every week, with slides, a tutorial and a hands-on workshop.</p></div>
-      ${group('current', 'Current courses')}${group('past', 'Past courses')}
-    </div></section>
-    <section class="sec alt"><div class="wrap split">
-      <div><p class="eyebrow">How it works</p><h2>Every week, three kinds of material</h2>
-        <p>Theory first, then practice. Lectures introduce an idea, tutorials work through it on paper, and workshops put it into code.</p></div>
-      <ul class="checks">
-        <li>Slides for every lecture topic, as a PDF</li>
-        <li>A tutorial sheet that works through the week’s ideas</li>
-        <li>A workshop that applies the technique to a real problem</li>
-        <li>Posted here as each week is taught</li>
-      </ul>
-    </div></section>
-    ${cta()}`;
-  if (location.hash === '#teaching') $('teaching').scrollIntoView();
+    ${site.seeking ? `<div class="seek"><div class="wrap"><p><b>Prospective PhD student.</b> ${esc(site.seeking)} <a href="#contact">Get in touch →</a></p></div></div>` : ''}
+    ${section('news', 'News', 'Recent updates.', `<ul class="news">${site.news.map(n => `<li><time>${esc(n.date)}</time><span>${n.text}</span></li>`).join('')}</ul>`)}
+    ${section('research', 'Research', 'Research themes.', `<div class="themes">${site.themes.map(t => `<article>
+        <h3>${esc(t.title)}</h3><p>${esc(t.text)}</p><ul class="chips">${t.tags.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div>`, 'alt')}
+    ${section('papers', 'Selected papers', `Recent work. <small>See <a href="publications.html">all publications</a>.</small>`,
+      `<ol class="pubs">${pubs.filter(p => p.selected).map(p => pubItem(p)).join('')}</ol>`)}
+    ${published.length ? section('writing', 'Writing', `From the blog. <small>See <a href="blog.html">all posts</a>.</small>`,
+      `<ul class="posts">${published.slice(0, 3).map(postItem).join('')}</ul>`, 'alt') : ''}
+    ${section('teaching', 'Teaching', `Courses taught. <small>See <a href="teaching.html">course materials</a>.</small>`,
+      `<ul class="courses">${shown.map(courseItem).join('')}</ul>`, published.length ? '' : 'alt')}
+    ${section('contact', 'Contact', 'Get in touch.', `<p class="lead">The best way to reach me is by email at <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>.
+      I am happy to talk about research collaborations, PhD opportunities and student projects.</p>${linkList(site.links)}`)}`;
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+}
+
+// ---------- publications page ----------
+async function renderPublications() {
+  await renderChrome('Publications');
+  const pubs = await getJSON('publications.json');
+  const groups = [['conference', 'Peer-reviewed papers'], ['preprint', 'Preprints'], ['progress', 'Work in progress']];
+  $('main').innerHTML = `<section class="sec top"><div class="wrap">
+      <p class="label">Publications</p><h1>Papers and preprints.</h1>
+      <p class="lead">Author names in bold are mine.${site.links.find(l => l.label === 'Google Scholar' && l.href) ? ` An up-to-date list is on <a href="${esc(site.links.find(l => l.label === 'Google Scholar').href)}">Google Scholar</a>.` : ''}</p>
+      ${groups.map(([t, h]) => { const g = pubs.filter(p => p.type === t).sort((a, b) => b.year - a.year);
+        return g.length ? `<h2 class="gh">${h}</h2><ol class="pubs">${g.map(p => pubItem(p, true)).join('')}</ol>` : ''; }).join('')}
+    </div></section>`;
+}
+
+// ---------- projects page ----------
+async function renderProjects() {
+  await renderChrome('Projects');
+  const groups = await getJSON('projects.json');
+  $('main').innerHTML = `<section class="sec top"><div class="wrap">
+      <p class="label">Projects</p><h1>Research, code and applied work.</h1>
+      ${groups.map(g => `<h2 class="gh">${esc(g.group)}</h2><div class="cards">${g.items.map(p => `<article class="card">
+        <h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>
+        <ul class="chips">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        ${(p.links || []).filter(live).length ? `<p class="pl">${p.links.filter(live).map(l => `<a href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)} ↗</a>`).join('')}</p>` : ''}
+      </article>`).join('')}</div>`).join('')}
+    </div></section>`;
+}
+
+// ---------- CV page ----------
+async function renderCV() {
+  await renderChrome('CV');
+  const [cv, pubs] = await Promise.all([getJSON('cv.json'), getJSON('publications.json')]);
+  const rows = (arr) => `<ul class="cvl">${arr.map(r => `<li><time>${esc(r.when)}</time><div><h3>${esc(r.what)}</h3>${r.where ? `<p class="where">${esc(r.where)}</p>` : ''}
+      ${r.points ? `<ul>${r.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div></li>`).join('')}</ul>`;
+  $('main').innerHTML = `<section class="sec top"><div class="wrap narrow">
+      <p class="label">Curriculum vitae</p><h1>${esc(site.name)}</h1>
+      <p class="lead">${esc(site.title)} · <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
+      ${cv.pdf ? `<p><a class="btn" href="${esc(cv.pdf)}" target="_blank" rel="noopener">Download PDF</a></p>` : ''}
+      <h2 class="gh">Research interests</h2><p>${site.themes.map(t => esc(t.title)).join(' · ')}</p>
+      <h2 class="gh">Education</h2>${rows(cv.education)}
+      <h2 class="gh">Publications</h2><ol class="pubs">${pubs.map(p => pubItem(p)).join('')}</ol>
+      <h2 class="gh">Experience</h2>${rows(cv.experience)}
+      <h2 class="gh">Awards</h2>${rows(cv.awards)}
+      <h2 class="gh">Skills</h2><dl class="skills">${cv.skills.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+      <h2 class="gh">References</h2><p>Available on request.</p>
+    </div></section>`;
+}
+
+// ---------- teaching ----------
+const courseItem = c => `<li><a href="course.html?c=${encodeURIComponent(c.slug)}"><span class="cc">${esc(c.code)}</span><span class="ct">${esc(c.title)}</span><span class="cm">${esc(c.term)}</span></a></li>`;
+
+async function renderTeaching() {
+  await renderChrome('Teaching');
+  const courses = (await getJSON('courses.json')).filter(c => statusOf(c) !== 'hidden');
+  const group = (st, h) => { const g = courses.filter(c => statusOf(c) === st);
+    return g.length ? `<h2 class="gh">${h}</h2><ul class="courses">${g.map(courseItem).join('')}</ul>` : ''; };
+  $('main').innerHTML = `<section class="sec top"><div class="wrap">
+      <p class="label">Teaching</p><h1>Courses and materials.</h1>
+      <p class="lead">I teach at PUSAT, Purbanchal University, and have taught University of Wolverhampton partner programmes in Nepal. Each course page follows its official syllabus, with slides, tutorials and hands-on Python workshops posted as each week is taught.</p>
+      ${group('current', 'Current courses')}${group('past', 'Courses taught')}
+      <h2 class="gh">Supervision</h2>
+      <p>I supervise undergraduate and postgraduate projects and theses, from research question to written results, and previously supervised final-year projects in applied machine learning on the BSc (Hons) Computer Science programme at Biratnagar International College.</p>
+    </div></section>`;
 }
 
 async function renderCourse() {
-  await renderChrome();
+  await renderChrome('Teaching');
   const slug = new URLSearchParams(location.search).get('c');
-  const entry = courses.find(c => c.slug === slug);
+  const entry = (await getJSON('courses.json')).find(c => c.slug === slug && statusOf(c) !== 'hidden');
   if (!entry) throw new Error('not available');
   const base = `courses/${encodeURIComponent(slug)}/`;
   const c = await getJSON(base + 'course.json');
@@ -128,38 +154,78 @@ async function renderCourse() {
   const file = (f, label, what) => f
     ? `<a class="f" href="${base}${esc(f)}" target="_blank" rel="noopener" aria-label="${esc(label)}: ${esc(what)} (PDF, opens in a new tab)">${label}</a>`
     : `<span class="f off" title="Not posted yet">${label} · soon</span>`;
-  const files = c.weeks.flatMap(w => [...w.items.map(i => i.slides), w.tutorial, w.workshop]);
-  const done = files.filter(Boolean).length;
-  const list = (h, arr) => arr && arr.length ? `<h2>${h}</h2><ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
-  const week = (w, n) => `<li class="wk">
-      <div class="k">Week<b>${pad(n + 1)}</b></div>
+  const list = (h, arr) => arr && arr.length ? `<h3>${h}</h3><ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  const week = (w, n) => `<li class="wk"><div class="wn">Week ${pad(n + 1)}</div>
       <div><h3>${esc(w.topic)}</h3><ul class="items">${w.items.map(i => `<li><span>${esc(i.title)}</span>${file(i.slides, 'Slides', i.title)}</li>`).join('')}</ul></div>
-      <div class="ex">${file(w.tutorial, 'Tutorial', w.topic)}${file(w.workshop, 'Workshop', w.topic)}</div>
-    </li>`;
-  $('main').innerHTML = `
-    <section class="hero chero">${net}<div class="wrap">
-      <div>
-        <a class="back" href="index.html#teaching">← All courses</a>
-        <p class="eyebrow"><i></i>${esc(c.code)} · ${esc(c.term)}</p>
-        <h1>${esc(c.title)}</h1>
-        ${c.description ? `<p class="lede">${esc(c.description)}</p>` : ''}
-        <div class="acts"><a class="btn pri" href="#schedule">Weekly schedule</a></div>
-      </div>
-      <aside class="fig side">
-        ${list('Prerequisites', c.prerequisites)}${list('Textbooks and readings', c.textbooks)}
-        <div class="prog"><div class="fig-h"><span>Files posted</span><span>${files.length ? Math.round(done / files.length * 100) : 0}%</span></div>
-          <b>${done}</b> <span style="color:var(--mut)">of ${files.length}</span>
-          <div class="meter" role="img" aria-label="${done} of ${files.length} files posted"><i style="width:${files.length ? done / files.length * 100 : 0}%"></i></div></div>
-      </aside>
-    </div></section>
-    <section class="sec"><div class="wrap">
-      <div class="sh"><div><p class="eyebrow">Schedule</p><h2 id="schedule">Weekly schedule</h2></div>
-        <p>${c.weeks.length} weeks. Slides, tutorials and workshops appear here as each week is taught.</p></div>
-      <ol class="rows">${c.weeks.map(week).join('')}</ol>
-    </div></section>
-    ${cta()}`;
+      <div class="ex">${file(w.tutorial, 'Tutorial', w.topic)}${file(w.workshop, 'Workshop', w.topic)}</div></li>`;
+  $('main').innerHTML = `<section class="sec top"><div class="wrap">
+      <p><a class="back" href="teaching.html">← All courses</a></p>
+      <p class="label">${esc(c.code)} · ${esc(c.term)}</p><h1>${esc(c.title)}</h1>
+      <div class="csplit"><div>${c.description ? `<p class="lead">${esc(c.description)}</p>` : ''}</div>
+        <aside class="box">${list('Prerequisites', c.prerequisites)}${list('Textbooks and readings', c.textbooks)}</aside></div>
+      <h2 class="gh" id="schedule">Weekly schedule</h2>
+      <ol class="weeks">${c.weeks.map(week).join('')}</ol>
+    </div></section>`;
+}
+
+// ---------- blog ----------
+const postItem = p => `<li><a href="post.html?p=${encodeURIComponent(p.slug)}"><time>${fmtDate(p.date)}</time>
+    <h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></a>${p.tags?.length ? `<ul class="chips">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</li>`;
+
+async function renderBlog() {
+  await renderChrome('Blog');
+  const posts = (await getJSON('posts.json')).filter(p => !p.draft).sort((a, b) => b.date.localeCompare(a.date));
+  $('main').innerHTML = `<section class="sec top"><div class="wrap narrow">
+      <p class="label">Blog</p><h1>Notes and essays.</h1>
+      <p class="lead">Writing on LLM evaluation, trustworthy AI, NLP for low-resource languages, and teaching.</p>
+      ${posts.length ? `<ul class="posts">${posts.map(postItem).join('')}</ul>` : '<p class="empty">The first posts are on their way.</p>'}
+    </div></section>`;
+}
+
+async function renderPost() {
+  await renderChrome('Blog');
+  const q = new URLSearchParams(location.search);
+  const p = (await getJSON('posts.json')).find(x => x.slug === q.get('p') && (!x.draft || q.has('preview')));
+  if (!p) throw new Error('not available');
+  const md = await getText(`blog/${encodeURIComponent(p.slug)}.md`);
+  document.title = `${p.title} | ${site.name}`;
+  $('main').innerHTML = `<article class="sec top"><div class="wrap narrow">
+      <p><a class="back" href="blog.html">← All posts</a></p>
+      <p class="label"><time>${fmtDate(p.date)}</time>${p.tags?.length ? ` · ${p.tags.map(esc).join(', ')}` : ''}</p>
+      <h1>${esc(p.title)}</h1>
+      <div class="prose">${markdown(md)}</div>
+      <p class="sig">— ${esc(site.name)}</p>
+    </div></article>`;
+}
+
+// A small Markdown renderer: headings, paragraphs, lists, quotes, code, images, links, bold, italic.
+function markdown(src) {
+  const inline = s => esc(s)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img src="$2" alt="$1">')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => /^(https?:|mailto:|[\w./#-]+$)/.test(u) ? `<a href="${u}">${t}</a>` : t)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>');
+  const out = [], lines = src.replace(/\r/g, '').split('\n');
+  for (let i = 0; i < lines.length;) {
+    const l = lines[i];
+    if (/^```/.test(l)) { const b = []; i++; while (i < lines.length && !/^```/.test(lines[i])) b.push(lines[i++]); i++; out.push(`<pre><code>${esc(b.join('\n'))}</code></pre>`); continue; }
+    let m;
+    if ((m = l.match(/^(#{1,4})\s+(.*)/))) { const n = Math.min(m[1].length + 1, 5); out.push(`<h${n}>${inline(m[2])}</h${n}>`); i++; continue; }
+    if (/^\s*([-*]|\d+\.)\s+/.test(l)) {
+      const ordered = /^\s*\d+\./.test(l), items = [];
+      while (i < lines.length && /^\s*([-*]|\d+\.)\s+/.test(lines[i])) items.push(lines[i++].replace(/^\s*([-*]|\d+\.)\s+/, ''));
+      out.push(`<${ordered ? 'ol' : 'ul'}>${items.map(x => `<li>${inline(x)}</li>`).join('')}</${ordered ? 'ol' : 'ul'}>`); continue;
+    }
+    if (/^>\s?/.test(l)) { const b = []; while (i < lines.length && /^>\s?/.test(lines[i])) b.push(lines[i++].replace(/^>\s?/, '')); out.push(`<blockquote><p>${inline(b.join(' '))}</p></blockquote>`); continue; }
+    if (/^---+$/.test(l.trim())) { out.push('<hr>'); i++; continue; }
+    if (!l.trim()) { i++; continue; }
+    const b = []; while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|```|>|\s*([-*]|\d+\.)\s+)/.test(lines[i])) b.push(lines[i++]);
+    out.push(`<p>${inline(b.join(' '))}</p>`);
+  }
+  return out.join('\n');
 }
 
 function showError(text) {
-  $('main').innerHTML = `<div class="wrap msg"><p class="eyebrow"><i></i>Not found</p><h1>Nothing here yet</h1><p>${esc(text)}</p><a class="btn pri" href="index.html#teaching">See all courses</a></div>`;
+  $('main').innerHTML = `<section class="sec top"><div class="wrap narrow"><p class="label">Not found</p><h1>Nothing here yet.</h1><p class="lead">${esc(text)}</p><p><a href="index.html">← Back to the home page</a></p></div></section>`;
 }

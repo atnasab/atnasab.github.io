@@ -1,0 +1,10 @@
+[
+  {
+    "slug": "when-should-a-model-say-i-dont-know",
+    "title": "When should a language model say “I don't know”?",
+    "date": "2026-12-20",
+    "summary": "Accuracy hides a second question: does the model know when it is likely to be wrong? Notes on calibration, abstention and how to measure them.",
+    "tags": ["LLM evaluation", "Calibration"],
+    "draft": true
+  }
+]
