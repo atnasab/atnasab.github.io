@@ -1,6 +1,6 @@
 /* Clean academic layout: one sans family, quiet neutrals, one accent colour. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --bg: light-dark(#fafaf7, #141414);
   --band: light-dark(#f3f2ec, #1b1b1b);
   --ink: light-dark(#1b1b1b, #ececea);
