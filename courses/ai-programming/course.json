@@ -1,9 +1,9 @@
 {
-  "_draft": "GUESSES to confirm before publishing: code, term, prerequisites, textbooks and weekly topics are drafted by Claude, not from the official syllabus. Delete this line once checked.",
+  "_draft": "Code, term, description and weekly topics follow the official BT254CO syllabus. Still GUESSES: prerequisites and readings. Delete this line once checked.",
   "code": "BT254CO",
   "title": "AI Programming",
-  "term": "BTech in AI · Semester IV",
-  "description": "A hands-on course in the tools of modern AI work. Students write Python for numerical computing, data handling and visualisation, then build, train and evaluate models with scikit-learn and PyTorch, finishing with a small end-to-end project.",
+  "term": "BTech in AI · Year II, Semester II",
+  "description": "The fundamental concepts and practical skills for building AI applications. Students work with the main programming languages, libraries and tools for AI and gain hands-on practice in data collection and preprocessing, machine learning, deep learning, natural language processing, computer vision and reinforcement learning, with weekly lab sessions that apply each technique to real-world problems.",
   "prerequisites": [
     "Introduction to Programming",
     "Object Oriented Programming",
@@ -17,14 +17,18 @@
   ],
   "weeks": [
     {
-      "topic": "Python for AI",
+      "topic": "Introduction to Programming for AI",
       "items": [
         {
           "title": "Course overview",
           "slides": ""
         },
         {
-          "title": "Environments, notebooks and Git",
+          "title": "Overview of AI and its applications",
+          "slides": ""
+        },
+        {
+          "title": "Programming languages for AI (Python, R)",
           "slides": ""
         }
       ],
@@ -32,10 +36,14 @@
       "workshop": ""
     },
     {
-      "topic": "Numerical computing with NumPy",
+      "topic": "Development environment and data collection",
       "items": [
         {
-          "title": "Arrays, broadcasting and vectorisation",
+          "title": "Setting up the development environment",
+          "slides": ""
+        },
+        {
+          "title": "Data collection methods",
           "slides": ""
         }
       ],
@@ -43,10 +51,18 @@
       "workshop": ""
     },
     {
-      "topic": "Data handling with pandas",
+      "topic": "Data preprocessing",
       "items": [
         {
-          "title": "Loading, cleaning and reshaping data",
+          "title": "Data cleaning and preprocessing techniques",
+          "slides": ""
+        },
+        {
+          "title": "Handling missing data",
+          "slides": ""
+        },
+        {
+          "title": "Feature scaling and normalization",
           "slides": ""
         }
       ],
@@ -54,10 +70,14 @@
       "workshop": ""
     },
     {
-      "topic": "Visualisation",
+      "topic": "Machine learning with scikit-learn",
       "items": [
         {
-          "title": "Matplotlib and seaborn",
+          "title": "Introduction to machine learning",
+          "slides": ""
+        },
+        {
+          "title": "Supervised learning: regression",
           "slides": ""
         }
       ],
@@ -65,10 +85,10 @@
       "workshop": ""
     },
     {
-      "topic": "The scikit-learn workflow",
+      "topic": "Supervised learning",
       "items": [
         {
-          "title": "Estimators, pipelines and preprocessing",
+          "title": "Supervised learning: classification",
           "slides": ""
         }
       ],
@@ -76,10 +96,14 @@
       "workshop": ""
     },
     {
-      "topic": "Model evaluation",
+      "topic": "Unsupervised learning and evaluation",
       "items": [
         {
-          "title": "Train/test splits, cross-validation and metrics",
+          "title": "Clustering and dimensionality reduction",
+          "slides": ""
+        },
+        {
+          "title": "Model evaluation and validation",
           "slides": ""
         }
       ],
@@ -87,10 +111,14 @@
       "workshop": ""
     },
     {
-      "topic": "Tensors and autograd",
+      "topic": "Deep learning with TensorFlow and Keras",
       "items": [
         {
-          "title": "Introduction to PyTorch",
+          "title": "Introduction to deep learning",
+          "slides": ""
+        },
+        {
+          "title": "Building neural networks with TensorFlow and Keras",
           "slides": ""
         }
       ],
@@ -98,10 +126,14 @@
       "workshop": ""
     },
     {
-      "topic": "Training neural networks",
+      "topic": "CNNs and RNNs",
       "items": [
         {
-          "title": "Datasets, data loaders and training loops",
+          "title": "Convolutional Neural Networks (CNNs)",
+          "slides": ""
+        },
+        {
+          "title": "Recurrent Neural Networks (RNNs)",
           "slides": ""
         }
       ],
@@ -109,10 +141,10 @@
       "workshop": ""
     },
     {
-      "topic": "Working with images",
+      "topic": "Training and deploying models",
       "items": [
         {
-          "title": "Convolutional networks and pretrained models",
+          "title": "Model training, evaluation and deployment",
           "slides": ""
         }
       ],
@@ -120,10 +152,18 @@
       "workshop": ""
     },
     {
-      "topic": "Working with text",
+      "topic": "NLP with NLTK and spaCy",
       "items": [
         {
-          "title": "Tokenisation and pretrained language models",
+          "title": "Introduction to natural language processing",
+          "slides": ""
+        },
+        {
+          "title": "Text preprocessing techniques",
+          "slides": ""
+        },
+        {
+          "title": "Named Entity Recognition (NER)",
           "slides": ""
         }
       ],
@@ -131,10 +171,14 @@
       "workshop": ""
     },
     {
-      "topic": "Experiment tracking and reproducibility",
+      "topic": "NLP applications",
       "items": [
         {
-          "title": "Seeds, configs and logging",
+          "title": "Sentiment analysis",
+          "slides": ""
+        },
+        {
+          "title": "Text classification",
           "slides": ""
         }
       ],
@@ -142,10 +186,14 @@
       "workshop": ""
     },
     {
-      "topic": "Deploying a model",
+      "topic": "Computer vision with OpenCV and TensorFlow",
       "items": [
         {
-          "title": "Saving models and serving a simple API",
+          "title": "Introduction to computer vision",
+          "slides": ""
+        },
+        {
+          "title": "Image processing techniques",
           "slides": ""
         }
       ],
@@ -153,10 +201,44 @@
       "workshop": ""
     },
     {
-      "topic": "Project presentations",
+      "topic": "Object detection and image classification",
       "items": [
         {
-          "title": "Student project demos",
+          "title": "Object detection and recognition",
+          "slides": ""
+        },
+        {
+          "title": "Image classification with deep learning",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Reinforcement learning",
+      "items": [
+        {
+          "title": "Introduction to reinforcement learning",
+          "slides": ""
+        },
+        {
+          "title": "Key concepts: agents, environments, rewards, policies",
+          "slides": ""
+        }
+      ],
+      "tutorial": "",
+      "workshop": ""
+    },
+    {
+      "topic": "Deep reinforcement learning",
+      "items": [
+        {
+          "title": "Q-learning and Deep Q-Networks (DQN)",
+          "slides": ""
+        },
+        {
+          "title": "Applications of reinforcement learning",
           "slides": ""
         }
       ],
