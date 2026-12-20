@@ -18,18 +18,12 @@ async function renderChrome() {
     <div><p>Materials are released weekly.</p>${contact ? `<p><a href="${esc(contact.href)}">${esc(contact.href.slice(7))}</a></p>` : ''}</div></div>`;
 }
 
-// Flat poster of a Himalayan ridge under a crimson sky.
-const mountains = `<svg class="art" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a Himalayan mountain range under a crimson sky">
-  <rect width="600" height="500" fill="var(--sky)"/>
-  <circle cx="452" cy="132" r="54" fill="#fff" opacity=".92"/>
-  <path d="M0 300 60 252 104 270 178 186 224 222 300 104 352 168 384 140 440 206 506 170 600 236V500H0Z" fill="var(--far)"/>
-  <path d="M300 104 352 168 330 176 318 214 282 236 300 104Z M178 186 224 222 200 236 178 186Z M384 140 440 206 412 214 384 140Z" fill="#e7aab3"/>
-  <path d="M300 104 316 128 305 125 296 142 287 128 279 136Z M384 140 394 156 386 154 380 164 375 152Z" fill="#fff"/>
-  <path d="M0 352 92 288 150 318 232 262 320 330 402 276 470 306 540 268 600 292V500H0Z" fill="var(--mid)"/>
-  <path d="M232 262 320 330 286 336 232 262Z M402 276 470 306 446 314 402 276Z M92 288 150 318 120 322 92 288Z" fill="#6a0617"/>
-  <path d="M0 404Q120 352 226 384T424 372T600 364V500H0Z" fill="var(--near)"/>
-  <path d="M0 470Q160 430 300 452T600 440V500H0Z" fill="#000" opacity=".5"/>
-</svg>`;
+const icons = {
+  slides: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>',
+  tutorial: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>',
+  workshop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>'
+};
+const posted = w => w.items.some(i => i.slides) || w.tutorial || w.workshop;
 
 async function renderHome() {
   await renderChrome();
@@ -37,37 +31,56 @@ async function renderHome() {
   // Week counts come from each course file; a missing one just leaves the count out.
   const details = await Promise.all(list.map(c => getJSON(`courses/${encodeURIComponent(c.slug)}/course.json`).catch(() => null)));
   const weeks = details.map(d => d?.weeks?.length || 0);
-  const lectures = details.reduce((t, d) => t + (d?.weeks || []).reduce((s, w) => s + (w.items?.length || 0), 0), 0);
   const [role, place, ...more] = site.lines;
-  const row = (c, i) => `<li><a href="course.html?c=${encodeURIComponent(c.slug)}">
-    <span class="code">${esc(c.code)}</span>
-    <span class="ttl">${esc(c.title)}<span class="term">${esc(c.term)}</span></span>
-    <span class="wks">${weeks[list.indexOf(c)] ? `${weeks[list.indexOf(c)]} weeks` : ''}</span>
-    <span class="go" aria-hidden="true">→</span></a></li>`;
-  const group = (st, label) => {
-    const g = list.filter(c => statusOf(c) === st);
-    return g.length ? `<h3 class="grp">${label}</h3><ul class="courses">${g.map(row).join('')}</ul>` : '';
-  };
   const research = site.nav.find(n => /^https?:/.test(n.href));
+  const contact = site.nav.find(n => n.href.startsWith('mailto:'));
+  // The hero panel previews the first course's opening weeks.
+  const pi = Math.max(0, list.findIndex(c => statusOf(c) === 'current'));
+  const pc = details[pi];
+  const preview = pc ? `<div class="shot" aria-hidden="true"><div class="win"><div class="dots"><i></i><i></i><i></i></div>
+      <h4>${esc(pc.title)}</h4><p class="sub">${esc(pc.code)} · ${esc(pc.term)}</p>
+      <ol>${pc.weeks.slice(0, 7).map((w, n) => `<li><b>Week ${n + 1}</b><span>${esc(w.topic)}</span>${posted(w) ? '<em class="on">Slides</em>' : '<em>Soon</em>'}</li>`).join('')}</ol>
+    </div></div>` : '';
+  const tile = c => {
+    const i = list.indexOf(c);
+    return `<li><a href="course.html?c=${encodeURIComponent(c.slug)}">
+      <span class="term">${esc(c.term)}</span>
+      <span class="ttl">${esc(c.title)}</span>
+      <span class="meta"><b>${esc(c.code)}</b>${weeks[i] ? `<span>${weeks[i]} weeks</span>` : ''}</span></a></li>`;
+  };
+  const group = (st, label, many) => {
+    const g = list.filter(c => statusOf(c) === st);
+    return g.length ? `${many ? `<h3 class="grp">${label}</h3>` : ''}<ul class="tiles">${g.map(tile).join('')}</ul>` : '';
+  };
+  const both = list.some(c => statusOf(c) === 'current') && list.some(c => statusOf(c) === 'past');
+  const feats = [
+    ['slides', 'Lecture slides', 'Every lecture topic gets its own slide deck, posted as a PDF after class.'],
+    ['tutorial', 'Tutorials', 'Weekly problem sets that work through the ideas from that week\u2019s lectures.'],
+    ['workshop', 'Workshops', 'Hands-on lab sessions that apply each technique to a real problem in code.']
+  ];
   $('main').innerHTML = `
     <div class="wrap">
       <section class="hero">
         <div>
-          <h1>${esc(site.name)}</h1>
-          <ul class="roles">${[role, place, ...more].filter(Boolean).map(l => `<li>${esc(l)}</li>`).join('')}</ul>
+          ${place ? `<p class="kicker"><i></i>${esc(place)}</p>` : ''}
+          <h1>${esc(site.name)} <span>teaches AI and computer science.</span></h1>
+          <p class="lede">${[role, ...more].filter(Boolean).map(esc).join('. ')}.</p>
           <div class="acts"><a class="btn pri" href="#teaching">Browse courses</a>${research ? `<a class="btn" href="${esc(research.href)}">${esc(research.label)}</a>` : ''}</div>
+          <p class="note">Materials are released weekly through each term.</p>
         </div>
-        ${mountains}
+        ${preview}
       </section>
-      <div class="figs">
-        <div><b>${list.length}</b><span>courses</span></div>
-        <div><b>${weeks.reduce((a, b) => a + b, 0)}</b><span>weeks of lectures</span></div>
-        <div><b>${lectures}</b><span>lecture topics</span></div>
-      </div>
+    </div>
+    <section class="band" aria-label="What each course offers">
+      <div class="wrap feats">${feats.map(([k, h, p]) => `<div class="feat">${icons[k]}<h3>${h}</h3><p>${p}</p></div>`).join('')}</div>
+    </section>
+    <div class="wrap">
       <section class="sec" aria-labelledby="teaching">
-        <div class="sh"><h2 id="teaching">Teaching</h2><p>Slides, tutorials and workshops for each course. New materials are posted week by week through the term.</p></div>
-        ${group('current', 'Current courses')}${group('past', 'Past courses')}
+        <h2 class="th" id="teaching">${list.length} courses in the BTech in AI <span>at Purbanchal University.</span></h2>
+        <p class="thnote">${weeks.reduce((a, b) => a + b, 0)} weeks of lectures, tutorials and workshops</p>
+        ${group('current', 'Current courses', both)}${group('past', 'Past courses', both)}
       </section>
+      ${contact ? `<section class="cta"><h2>Questions about a course? <span>Write any time.</span></h2><a class="btn pri" href="${esc(contact.href)}">Get in touch</a></section>` : ''}
     </div>`;
   if (location.hash === '#teaching') $('teaching').scrollIntoView();
 }
@@ -84,31 +97,32 @@ async function renderCourse() {
     ? `<a class="f" href="${base}${esc(f)}" target="_blank" rel="noopener" aria-label="${esc(label)}: ${esc(what)} (PDF, opens in a new tab)">${label}</a>`
     : `<span class="f off" title="Not posted yet">${label} soon</span>`;
   const files = c.weeks.flatMap(w => [...w.items.map(i => i.slides), w.tutorial, w.workshop]);
-  const posted = files.filter(Boolean).length;
-  const list = (h, arr) => arr && arr.length ? `<section><h2>${h}</h2><ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : '';
+  const done = files.filter(Boolean).length;
+  const list = (h, arr) => arr && arr.length ? `<h2>${h}</h2><ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
   const week = (w, n) => `<li class="wk">
-      <div class="n"><small>Week</small>${n + 1}</div>
-      <div><h3>${esc(w.topic)}</h3><ul class="items">${w.items.map(i => `<li><span>${esc(i.title)}</span>${file(i.slides, 'Slides', i.title)}</li>`).join('')}</ul></div>
-      <div class="ex"><h4>Practice</h4>${file(w.tutorial, 'Tutorial', w.topic)}${file(w.workshop, 'Workshop', w.topic)}</div>
+      <div><p class="no">Week ${n + 1}</p><h3>${esc(w.topic)}</h3>
+        <ul class="items">${w.items.map(i => `<li><span>${esc(i.title)}</span>${file(i.slides, 'Slides', i.title)}</li>`).join('')}</ul></div>
+      <div class="ex">${file(w.tutorial, 'Tutorial', w.topic)}${file(w.workshop, 'Workshop', w.topic)}</div>
     </li>`;
   $('main').innerHTML = `
     <div class="wrap">
       <a class="back" href="index.html#teaching">← All courses</a>
-      <header class="ch">
-        <p class="code">${esc(c.code)}</p>
-        <h1>${esc(c.title)}</h1>
-        <p class="term">${esc(c.term)}</p>
-      </header>
-      <div class="about">
+      <section class="chero">
         <div>
-          ${c.description ? `<p>${esc(c.description)}</p>` : ''}
-          <div class="prog"><b>${posted} of ${files.length}</b> files posted so far
-            <div class="meter" role="img" aria-label="${posted} of ${files.length} files posted"><i style="width:${files.length ? posted / files.length * 100 : 0}%"></i></div>
-            Slides, tutorials and workshops appear here as each week is taught.</div>
+          <p class="pill">${esc(c.code)}</p>
+          <h1>${esc(c.title)}</h1>
+          <p class="term">${esc(c.term)}</p>
+          ${c.description ? `<p class="desc">${esc(c.description)}</p>` : ''}
+          <div class="acts"><a class="btn pri" href="#schedule">Weekly schedule</a></div>
         </div>
-        <aside>${list('Prerequisites', c.prerequisites)}${list('Textbooks and readings', c.textbooks)}</aside>
-      </div>
-      <div class="sched-h"><h2>Weekly schedule</h2><p>${c.weeks.length} weeks</p></div>
+        <aside class="side">
+          ${list('Prerequisites', c.prerequisites)}${list('Textbooks and readings', c.textbooks)}
+          <div class="prog"><p><b>${done}/${files.length}</b>files posted so far</p>
+            <div class="meter" role="img" aria-label="${done} of ${files.length} files posted"><i style="width:${files.length ? done / files.length * 100 : 0}%"></i></div></div>
+        </aside>
+      </section>
+      <h2 class="th" id="schedule">Weekly schedule <span>${c.weeks.length} weeks of material.</span></h2>
+      <p class="thnote">Slides, tutorials and workshops appear here as each week is taught.</p>
       <ol class="weeks">${c.weeks.map(week).join('')}</ol>
     </div>`;
 }
