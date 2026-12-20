@@ -4,10 +4,19 @@ const statusOf = c => c.status || 'current';   // current | past | hidden
 
 async function renderHeader() {
   const s = await getJSON('site.json');
-  const here = location.pathname.split('/').pop() || 'index.html';
   document.getElementById('head').innerHTML =
     `<div class="wrap"><header class="top"><div class="av" aria-hidden="true">${esc(s.name.trim()[0] || '')}</div><div><h1>${esc(s.name)}</h1>${s.lines.map(l => `<p>${esc(l)}</p>`).join('')}</div></header></div>
-     <nav><div class="wrap">${s.nav.map(n => `<a href="${esc(n.href)}"${n.href === here && n.label === 'Teaching' ? ' class="on"' : ''}>${esc(n.label)}</a>`).join('')}</div></nav>`;
+     <nav><div class="wrap">${s.nav.map(n => `<a href="${esc(n.href)}">${esc(n.label)}</a>`).join('')}</div></nav>`;
+  markActiveNav();
+  window.addEventListener('hashchange', markActiveNav);
+}
+
+// Home is index.html; Teaching is index.html#teaching and every course page.
+function markActiveNav() {
+  const page = location.pathname.split('/').pop() || 'index.html';
+  const cur = page === 'course.html' || (page === 'index.html' && location.hash === '#teaching')
+    ? 'index.html#teaching' : page;
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === cur));
 }
 
 async function renderHome() {
@@ -19,8 +28,9 @@ async function renderHome() {
     return g.length ? `<h3>${label}</h3><div class="grid">${g.map(card).join('')}</div>` : '';
   };
   document.getElementById('main').innerHTML =
-    `<h2>Teaching</h2><p>Course materials, slides, tutorials and workshops.</p>
+    `<h2 id="teaching">Teaching</h2><p>Course materials, slides, tutorials and workshops.</p>
      ${group('current', 'Current courses')}${group('past', 'Past courses')}`;
+  if (location.hash === '#teaching') document.getElementById('teaching').scrollIntoView();
 }
 
 async function renderCourse() {
@@ -30,7 +40,7 @@ async function renderCourse() {
   if (!entry || statusOf(entry) === 'hidden') throw new Error('not available');
   const base = `courses/${encodeURIComponent(slug)}/`;
   const c = await getJSON(base + 'course.json');
-  document.title = `${c.code} | ${c.title}`;
+  document.title = `${c.title} | Basanta Singh`;
   const link = (f, label) => f ? `<a href="${base}${esc(f)}" target="_blank" rel="noopener">${label}</a>` : `<span class="off">Soon</span>`;
   const sec = (h, arr) => arr && arr.length ? `<h3>${h}</h3><ul class="plain">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
   document.getElementById('main').innerHTML = `

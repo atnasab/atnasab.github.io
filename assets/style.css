@@ -51,3 +51,7 @@ td a:hover{background:var(--fg);color:var(--bg)}
 }
 footer{border-top:1px solid var(--line);text-align:center;padding:1.3rem 1rem 2.5rem;color:var(--mut);font-size:.82rem}
 a:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:3px}
+#teaching{scroll-margin-top:1.5rem}
+.nf{text-align:center;padding-top:4rem}.nf p{margin:0 auto 1.6rem!important}
+.btn{display:inline-block;padding:.45rem 1.2rem;border:1px solid var(--fg);border-radius:99px;font-size:.85rem;font-weight:600;text-decoration:none;transition:.15s}
+.btn:hover{background:var(--fg);color:var(--bg)}
