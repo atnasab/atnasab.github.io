@@ -23,7 +23,7 @@ async function renderChrome(current) {
     <nav id="nav" aria-label="Main">${nav}</nav></div>`;
   const btn = $('head').querySelector('.menu');
   btn.addEventListener('click', () => btn.setAttribute('aria-expanded', btn.getAttribute('aria-expanded') !== 'true'));
-  $('foot').innerHTML = `<div class="wrap"><p>© ${new Date().getFullYear()} ${esc(site.name)} · <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>${site.footer ? ` · ${esc(site.footer)}` : ''}</p></div>`;
+  $('foot').innerHTML = `<div class="wrap"><p>© ${new Date().getFullYear()} ${esc(site.name)}${site.footer ? ` · ${esc(site.footer)}` : ''}</p></div>`;
 }
 
 // ---------- publications ----------
@@ -57,7 +57,6 @@ async function renderHome() {
         <h1>${esc(site.name)}</h1>
         <p class="sub">${esc(site.title)}</p>
         ${site.bio.map(p => `<p>${p}</p>`).join('')}
-        <p class="meta"><a href="mailto:${esc(site.email)}">${esc(site.email)}</a> · ${esc(site.location)}</p>
         ${linkList(site.links)}
       </div>
       <aside class="side">${photo}
@@ -65,17 +64,17 @@ async function renderHome() {
       </aside>
     </div></section>
     ${site.seeking ? `<div class="seek"><div class="wrap"><p><b>Seeking a PhD position.</b> ${esc(site.seeking)} <a href="#contact">Get in touch →</a></p></div></div>` : ''}
-    ${section('news', 'News', 'Recent updates.', `<ul class="news">${site.news.map(n => `<li><time>${esc(n.date)}</time><span>${n.text}</span></li>`).join('')}</ul>`)}
-    ${section('research', 'Research', 'Research themes.', `<div class="themes">${site.themes.map(t => `<article>
-        <h3>${esc(t.title)}</h3><p>${esc(t.text)}</p><ul class="chips">${t.tags.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div>`, 'alt')}
-    ${section('papers', 'Selected papers', `Recent work. <small>See <a href="publications.html">all publications</a>.</small>`,
-      `<ol class="pubs">${pubs.filter(p => p.selected).map(p => pubItem(p)).join('')}</ol>`)}
+    ${section('research', 'Research', 'Three questions I keep coming back to.', `<div class="themes">${site.themes.map((t, i) => `<article>
+        <p class="num">0${i + 1} · ${esc(t.title)}</p><h3>${esc(t.q)}</h3><p>${esc(t.text)}</p><ul class="chips">${t.tags.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div>`, 'alt')}
+    ${section('papers', 'Papers in brief', `What I have found so far. <small>Full citations and BibTeX on the <a href="publications.html">publications page</a>.</small>`,
+      `<ul class="brief">${pubs.filter(p => p.selected).map(p => `<li><span class="yr">${esc(p.year)} · ${p.type === 'conference' ? 'Peer-reviewed' : 'Preprint'}</span>
+        <p>${esc(p.takeaway || p.title)}</p>${p.links?.[0]?.href ? `<a href="${esc(p.links[0].href)}" target="_blank" rel="noopener">Read the paper ↗</a>` : ''}</li>`).join('')}</ul>`)}
     ${published.length ? section('writing', 'Writing', `From the blog. <small>See <a href="blog.html">all posts</a>.</small>`,
       `<ul class="posts">${published.slice(0, 3).map(postItem).join('')}</ul>`, 'alt') : ''}
-    ${section('teaching', 'Teaching', `Courses taught. <small>See <a href="teaching.html">course materials</a>.</small>`,
-      `<ul class="courses">${shown.map(courseItem).join('')}</ul>`, published.length ? '' : 'alt')}
-    ${section('contact', 'Contact', 'Get in touch.', `<p class="lead">The best way to reach me is by email at <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>.
-      I am especially keen to hear from faculty recruiting PhD students in trustworthy AI, LLM evaluation and NLP, and I can share my CV, transcripts and writing samples on request.</p>${linkList(site.links)}`)}`;
+    ${section('teaching', 'Teaching', 'Learning by building.', `<div class="tsplit"><p class="lead">${esc(site.teaching_blurb)}</p>
+      <div class="stat"><b>${shown.length}</b><span>courses taught, from discrete maths to NLP</span><a href="teaching.html">Slides, tutorials and workshops →</a></div></div>`, published.length ? '' : 'alt')}
+    ${section('contact', 'Contact', 'Say hello.', `<p class="lead">${esc(site.contact_blurb)}</p>
+      <p class="mail"><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>`)}`;
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 }
 
@@ -97,7 +96,8 @@ async function renderProjects() {
   await renderChrome('Projects');
   const groups = await getJSON('projects.json');
   $('main').innerHTML = `<section class="sec top"><div class="wrap">
-      <p class="label">Projects</p><h1>Research, code and applied work.</h1>
+      <p class="label">Projects</p><h1>Machine learning outside the lab.</h1>
+      <p class="lead">Before and alongside research, I have built models that had to work for real users. Research papers are on the <a href="publications.html">publications page</a>.</p>
       ${groups.map(g => `<h2 class="gh">${esc(g.group)}</h2><div class="cards">${g.items.map(p => `<article class="card">
         <h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>
         <ul class="chips">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
@@ -116,9 +116,8 @@ async function renderCV() {
       <p class="label">Curriculum vitae</p><h1>${esc(site.name)}</h1>
       <p class="lead">${esc(site.title)} · <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
       ${cv.pdf ? `<p><a class="btn" href="${esc(cv.pdf)}" target="_blank" rel="noopener">Download PDF</a></p>` : ''}
-      <h2 class="gh">Research interests</h2><p>${site.themes.map(t => esc(t.title)).join(' · ')}</p>
       <h2 class="gh">Education</h2>${rows(cv.education)}
-      <h2 class="gh">Publications</h2><ol class="pubs">${pubs.map(p => pubItem(p)).join('')}</ol>
+      <h2 class="gh">Publications</h2><p>${pubs.filter(p => p.type !== 'progress').length} papers and preprints, ${pubs.filter(p => p.type === 'progress').length} in preparation. Full list on the <a href="publications.html">publications page</a>.</p>
       <h2 class="gh">Experience</h2>${rows(cv.experience)}
       <h2 class="gh">Awards</h2>${rows(cv.awards)}
       <h2 class="gh">Skills</h2><dl class="skills">${cv.skills.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
