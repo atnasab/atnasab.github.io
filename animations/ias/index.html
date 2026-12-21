@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IAS machine visualizer</title>
-<meta name="claude:search" content="An interactive, step-by-step visualizer of the IAS (von Neumann) computer for students. Write a short Python line or IAS assembly, then watch each register transfer animate through memory, MAR, MBR, PC, IR, IBR, AC, MQ, the control unit and the ALU. A guided tour explains every layer from Python and bytecode down to binary machine words and the fetch-execute flowchart. Like a CPU datapath simulator or computer architecture lab.">
-<meta name="description" content="Interactive step-by-step visualizer of the IAS (von Neumann) computer: watch a program move through memory, registers, the control unit and the ALU.">
+<meta name="claude:search" content="A three-page lesson on the IAS computer: theory, then an interactive step-by-step visualizer, then a walkthrough with quizzes and programming challenges. Students write a short Python line or IAS assembly and watch each register transfer animate through memory, MAR, MBR, PC, IR, IBR, AC, MQ, the control unit and the ALU. A guided tour explains every layer from Python and bytecode down to binary machine words and the fetch-execute flowchart. Like a CPU datapath simulator or computer architecture lab.">
+<meta name="description" content="A three-page lesson on the IAS (von Neumann) computer: theory, an interactive step-by-step CPU animation, and a walkthrough with quizzes.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,8 +42,6 @@ textarea{font:15px/1.5 var(--mono);width:100%;min-height:230px;border:2px solid 
 #top .acts{display:flex;flex-wrap:wrap;gap:10px}
 #top button{border-color:#04140d;color:#04140d;background:#00a86b}
 #top button.pri{background:#04140d;color:#fff}
-#top .back{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:2px solid #04140d;border-radius:10px;color:#04140d;text-decoration:none;font-weight:600}
-#top .back:hover{background:#04140d;color:#fff}
 #top select{border-color:#04140d;color:#04140d;background:#fff;color-scheme:light}
 /* stage */
 #stage .stg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-areas:"dp lad" "nar lad" "tl tl" "ins ins";gap:18px 22px;align-items:start}
@@ -80,27 +78,27 @@ textarea{font:15px/1.5 var(--mono);width:100%;min-height:230px;border:2px solid 
 #quiz button.bad{border-color:var(--rose);color:var(--rose)}
 #quiz button.good{background:var(--em);color:#04140d;border-color:var(--em)}
 .dpw{overflow-x:auto;border:2px solid var(--ink);border-radius:14px;background:var(--pan)}
-#dp{display:block;width:100%;min-width:620px;height:auto}
-#dp text{fill:var(--ink);font-family:"Schibsted Grotesk",system-ui,sans-serif}
-#dp .v{font-family:var(--mono)}
-#dp .box{fill:var(--bg);stroke:var(--ln);stroke-width:2}
-#dp .comp{cursor:pointer}
-#dp .comp:hover .box{stroke:var(--em);stroke-width:3}
-#dp .comp.chg .box{fill:var(--pk)}
-#dp .comp.dst .box{stroke:var(--em);stroke-width:4}
-#dp .comp.spot .box{stroke:var(--rose);stroke-width:5}
-#dp .comp.chg text{fill:var(--pkt)}
-#dp .w{fill:none;stroke:var(--wire);stroke-width:2;stroke-linejoin:round}
-#dp .w.on{stroke:var(--em);stroke-width:5}
-#dp .sig{fill:none;stroke:var(--wire);stroke-width:1.6;stroke-dasharray:5 5}
-#dp .sig.on{stroke:var(--rose);stroke-width:2.5}
-#dp .grp{fill:none;stroke:var(--wire);stroke-width:1.5;stroke-dasharray:3 6}
-#dp .tk rect{fill:var(--em)}
-#dp .tk text{fill:#04140d;font-family:var(--mono);font-weight:700}
-#dp .mrow.on rect{fill:var(--em)}
-#dp .mrow.on text{fill:#04140d}
-#dp .mrow.wr rect{fill:var(--pk)}
-#dp .mrow.wr text{fill:var(--pkt)}
+.dps{display:block;width:100%;min-width:620px;height:auto}
+.dps text{fill:var(--ink);font-family:"Schibsted Grotesk",system-ui,sans-serif}
+.dps .v{font-family:var(--mono)}
+.dps .box{fill:var(--bg);stroke:var(--ln);stroke-width:2}
+.dps .comp{cursor:pointer}
+.dps .comp:hover .box{stroke:var(--em);stroke-width:3}
+.dps .comp.chg .box{fill:var(--pk)}
+.dps .comp.dst .box{stroke:var(--em);stroke-width:4}
+.dps .comp.spot .box{stroke:var(--rose);stroke-width:5}
+.dps .comp.chg text{fill:var(--pkt)}
+.dps .w{fill:none;stroke:var(--wire);stroke-width:2;stroke-linejoin:round}
+.dps .w.on{stroke:var(--em);stroke-width:5}
+.dps .sig{fill:none;stroke:var(--wire);stroke-width:1.6;stroke-dasharray:5 5}
+.dps .sig.on{stroke:var(--rose);stroke-width:2.5}
+.dps .grp{fill:none;stroke:var(--wire);stroke-width:1.5;stroke-dasharray:3 6}
+.dps .tk rect{fill:var(--em)}
+.dps .tk text{fill:#04140d;font-family:var(--mono);font-weight:700}
+.dps .mrow.on rect{fill:var(--em)}
+.dps .mrow.on text{fill:#04140d}
+.dps .mrow.wr rect{fill:var(--pk)}
+.dps .mrow.wr text{fill:var(--pkt)}
 .side{display:flex;flex-direction:column;gap:14px}
 .card{border:2px solid var(--ink);border-radius:14px;padding:16px;background:var(--bg)}
 .ph{display:inline-block;font-weight:800;font-size:14px;padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--bg)}
@@ -142,13 +140,13 @@ input[type=range]{flex:1;accent-color:var(--em);min-height:44px}
 .wd span.on{background:var(--em);color:#04140d;border-color:var(--em);font-weight:700}
 .wd.dat span{grid-column:2/4}
 .wd.dat span.on{background:var(--pk);color:var(--pkt);border-color:var(--rose)}
-#fc{width:100%;height:auto;display:block}
-#fc text{font-size:12px;fill:var(--ink);font-family:"Schibsted Grotesk",sans-serif}
-#fc .n rect,#fc .n path{fill:var(--bg);stroke:var(--ln);stroke-width:1.5}
-#fc .n.on rect,#fc .n.on path{fill:var(--em);stroke:var(--em)}
-#fc .n.on text{fill:#04140d;font-weight:700}
-#fc .a{stroke:var(--wire);stroke-width:1.5;fill:none;marker-end:url(#ah)}
-#fc .lb{fill:var(--mut);font-size:11px}
+.fcs{width:100%;height:auto;display:block}
+.fcs text{font-size:12px;fill:var(--ink);font-family:"Schibsted Grotesk",sans-serif}
+.fcs .n rect,.fcs .n path{fill:var(--bg);stroke:var(--ln);stroke-width:1.5}
+.fcs .n.on rect,.fcs .n.on path{fill:var(--em);stroke:var(--em)}
+.fcs .n.on text{fill:#04140d;font-weight:700}
+.fcs .a{stroke:var(--wire);stroke-width:1.5;fill:none;marker-end:url(#ah)}
+.fcs .lb{fill:var(--mut);font-size:11px}
 .spot{box-shadow:0 0 0 5px var(--rose)}
 /* lower */
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
@@ -205,12 +203,12 @@ tr.on td.c{color:#5a0020}
  #top h1{font-size:28px}
  #top p{display:none}
  #top .in{align-items:center}
- #top button,#top select,#top .back{min-height:38px;padding:4px 12px;font-size:15px}
+ #top button,#top select{min-height:38px;padding:4px 12px;font-size:15px}
  #stage{height:calc(100dvh - var(--toph,60px));padding-block:12px;overflow:hidden}
  #stage .stg{height:100%;grid-template-columns:minmax(0,1fr) minmax(300px,360px);grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"dp lad" "nar lad" "tl tl";gap:10px 16px;position:relative}
  .a-dp{display:flex;flex-direction:column;min-height:0;height:100%}
  .a-dp .dpw{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
- #dp{min-width:0;width:100%;height:100%}
+ .dps{min-width:0;width:100%;height:100%}
  .a-dp .hint{display:none}
  .a-lad{height:100%;min-height:0;overflow-y:auto;padding:12px}
  .a-lad h3{font-size:17px}
@@ -237,6 +235,111 @@ tr.on td.c{color:#5a0020}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+.page{display:none}.page.on{display:block}
+body:not([data-page=animation]) .anim-only{display:none!important}
+#top h1{font-size:clamp(24px,3vw,32px)}
+#top .in{align-items:center}
+.ttl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#top .back{display:inline-flex;align-items:center;min-height:40px;padding:4px 12px;border:2px solid #04140d;border-radius:10px;color:#04140d;text-decoration:none;font-weight:600;font-size:15px}
+#top .back:hover{background:#04140d;color:#fff}
+.pages{display:flex;gap:6px;flex-wrap:wrap}
+.pages a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 14px;border-radius:999px;border:2px solid #04140d;color:#04140d;text-decoration:none;font-weight:600;font-size:15px}
+.pages a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#04140d;color:#fff;font-size:13px}
+.pages a[aria-current=page]{background:#04140d;color:#fff}
+.pages a[aria-current=page] b{background:#00a86b;color:#04140d}
+.pages a:focus-visible,#top .back:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hero2{background:var(--pan)}
+.kick{font-weight:800;color:var(--emt);margin:0 0 8px}
+.ph1{font-size:clamp(30px,4.4vw,48px);max-width:24ch}
+.lede{font-size:18px;max-width:68ch;margin-top:12px}
+.goals{border:2px solid var(--ink);border-radius:14px;padding:14px 18px;margin-top:16px;max-width:760px;background:var(--bg)}
+.goals ol{margin:6px 0 0;padding-left:22px}
+.toc{display:flex;gap:8px;margin-top:18px;padding-bottom:4px}
+.toc a{flex:none;border:1.5px solid var(--ink);border-radius:999px;padding:6px 12px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.toc a:hover{background:var(--em);color:#04140d;border-color:var(--em)}
+.band.alt{background:var(--pan)}
+.tcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+@media(max-width:860px){.tcols{grid-template-columns:minmax(0,1fr)}}
+.in>p,.tcols p{max-width:72ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.facts div{background:var(--em);color:#04140d;border-radius:14px;padding:14px}
+.facts b{display:block;font-size:28px;line-height:1.1}
+.facts span{font-size:15px}
+.parts,.cyc{padding-left:22px}.parts li,.cyc li{margin-bottom:6px}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.jobs{grid-template-columns:minmax(0,1fr)}}
+.jobs div,.note,.mist div{border:2px solid var(--ink);border-radius:14px;padding:14px;background:var(--bg)}
+.jobs p,.note p,.mist p{margin:6px 0 0;font-size:15px}
+.fmt{display:flex;gap:3px;font:13px/1.3 var(--mono);margin:6px 0}
+.fmt div{padding:10px 6px;border-radius:6px;text-align:center;min-width:0;overflow-wrap:anywhere}
+.fmt .fn{background:var(--bg);outline:1.5px solid var(--wire)}
+.fmt.lbl div{padding:2px;font-family:"Schibsted Grotesk",sans-serif;color:var(--mut)}
+.ex1 td,.ex1 th{text-align:center}
+.views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:12px}
+@media(max-width:980px){.views{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.views{grid-template-columns:minmax(0,1fr)}}
+.views div{border:2px solid var(--ink);border-radius:14px;padding:12px;background:var(--bg)}
+.views pre,.code{font:13.5px/1.5 var(--mono);background:var(--pan);border-radius:8px;padding:10px;margin:8px 0;white-space:pre-wrap}
+.views p{font-size:14px;margin:0;color:var(--mut)}
+.mist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.mist b{color:var(--rose)}
+.gloss dt{font-weight:800;margin-top:8px}.gloss dd{margin:0}
+.sc{border:2px solid var(--ink);border-radius:10px;padding:10px 14px;margin:8px 0;background:var(--bg)}
+.sc summary{cursor:pointer;font-weight:600}
+.sc p{margin:8px 0 0}
+.add2{width:auto;font:15px var(--mono)}.add2 td,.add2 th{text-align:center;border:0;padding:2px 8px}.add2 .k{color:var(--rose)}.add2 tr.sum td{border-top:2px solid var(--ink);font-weight:700}
+#thDiagram{background:var(--pan)}#thDiagram svg{min-width:620px}
+#thFlow svg{max-width:420px;width:100%;height:auto;display:block}
+.pnav .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pnav a{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border-radius:12px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700}
+.pnav a.nx{background:var(--ink);color:var(--bg)}
+.algo{list-style:none;padding:0;margin:0;font:14px/1.5 var(--mono);counter-reset:l}
+.algo li{padding:2px 8px;border-radius:6px;white-space:pre-wrap;counter-increment:l}
+.algo li::before{content:counter(l);display:inline-block;width:2em;color:var(--mut)}
+.algo li.on{background:var(--em);color:#04140d;font-weight:700}
+.algo li.on::before{color:#04140d}
+.a-lad .algo{font-size:12.5px;line-height:1.4}.a-lad .algo li::before{width:1.6em}.a-lad .mo{font-size:13px}
+.mo{padding-left:22px;font:14px/1.6 var(--mono);margin:6px 0 0}
+.mo li.on{background:var(--pk);color:var(--pkt);border-radius:4px;font-weight:700}
+.mo li.done{color:var(--mut)}
+#microT tr.on td{background:var(--em);color:#04140d}
+.ltabs{display:flex;gap:6px;margin-bottom:8px}
+.ltabs button{min-height:36px;padding:2px 12px;font-size:15px}
+.ltabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.walk{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.walk li{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:12px;align-items:start;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.walk li.ih{display:block;border:0;background:none;padding:12px 0 0;font-weight:800;font-size:17px}
+.walk .n{font:700 20px var(--mono);color:var(--emt)}
+.walk .rtx{font:700 16px var(--mono);margin:4px 0;overflow-wrap:anywhere}
+.walk p{margin:0;font-size:15px}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips2 span{font:13px var(--mono);background:var(--pk);color:var(--pkt);border-radius:6px;padding:2px 8px}
+.wsum{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.wsum span{font-weight:700;border-radius:999px;padding:4px 12px;border:2px solid var(--ink)}
+@media(max-width:600px){.walk li{grid-template-columns:2.4em minmax(0,1fr)}.walk li button{grid-column:2}}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.qhead h2{margin:0}
+.qs{font-weight:800;color:var(--emt);font-size:18px}
+.cq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+@media(max-width:860px){.cq{grid-template-columns:minmax(0,1fr)}}
+.q{border:2px solid var(--ink);border-radius:14px;padding:14px;background:var(--bg)}
+.q>p{margin:0 0 10px;font-weight:600}
+.q .opts{display:grid;gap:6px}
+.q .opts button{text-align:left;font-size:15px}
+.q button.good,.ch button.good{background:var(--em);color:#04140d;border-color:var(--em)}
+.q button.bad{border-color:var(--rose);color:var(--rose)}
+.q .why{margin:10px 0 0;font-size:15px}
+.tcq{padding-left:22px}.tcq li{margin-bottom:14px}
+.tcq .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.tcq input{font:16px var(--mono);border:2px solid var(--ink);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);width:9em;min-height:44px}
+.fb{margin:6px 0 0;font-weight:600}
+.fb.ok{color:var(--emt)}.fb.no{color:var(--rose)}
+.chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}
+@media(max-width:860px){.chs{grid-template-columns:minmax(0,1fr)}}
+.ch{border:2px solid var(--ink);border-radius:14px;padding:14px;background:var(--bg)}
+.ch textarea{min-height:160px}
+.ch .ctr button{flex:0 1 auto}
+.ch .sol{white-space:pre-wrap}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -244,28 +347,269 @@ tr.on td.c{color:#5a0020}
 
 <header id="top" class="band">
  <div class="in">
-  <div>
-   <h1>IAS machine visualizer</h1>
-   <p>Watch one program travel through every layer of von Neumann's IAS computer: from Python, to 40-bit machine words, to each register transfer inside the CPU. Write your own instructions and step through them.</p>
-  </div>
-  <div class="acts">
-   <a class="back" href="../../animations.html">← All animations</a>
-   <button id="tourBtn" class="pri">Explain layer by layer</button>
+  <div class="ttl"><a class="back" id="backLink" href="../../animations.html" hidden>← All animations</a><h1>IAS machine</h1></div>
+  <nav class="pages" aria-label="Pages"><a href="#theory" data-p="theory"><b>1</b>Theory</a><a href="#animation" data-p="animation"><b>2</b>Algorithm and animation</a><a href="#practice" data-p="practice"><b>3</b>Walkthrough and quiz</a></nav>
+  <div class="acts anim-only">
+   <button id="tourBtn" class="pri">Guided tour</button>
    <select id="preset" aria-label="Example program"></select>
   </div>
  </div>
 </header>
+<div class="page" id="pg-theory">
+<section class="band hero2">
+ <div class="in">
+  <p class="kick">Page 1 of 3 · Theory</p>
+  <h2 class="ph1">How the IAS computer is built, and why it still matters</h2>
+  <p class="lede">The IAS machine is the first design to put the program and its data in the same memory. Almost every computer since then follows the same plan. Read this page first, then watch it work on page 2 and test yourself on page 3.</p>
+  <div class="goals">
+   <h3>By the end you should be able to</h3>
+   <ol>
+    <li>Name the parts of the IAS machine and say what each register holds.</li>
+    <li>Read a 40-bit IAS word as a number or as two instructions.</li>
+    <li>Trace the fetch–execute cycle, including the IBR shortcut.</li>
+    <li>Translate a simple Python statement into IAS instructions and register transfers.</li>
+   </ol>
+  </div>
+  <nav class="toc scroll" aria-label="Theory sections"><a href="#t-history">History</a><a href="#t-vn">Stored program</a><a href="#t-struct">Structure</a><a href="#t-mem">Memory and words</a><a href="#t-regs">Registers</a><a href="#t-cu">Control unit and ALU</a><a href="#t-isa">Instruction set</a><a href="#t-cycle">Instruction cycle</a><a href="#t-layers">Python to CPU</a><a href="#t-mistakes">Common mistakes</a><a href="#t-modern">IAS and today</a><a href="#t-gloss">Glossary</a></nav>
+ </div>
+</section>
+
+<section class="band" id="t-history">
+ <div class="in tcols">
+  <div>
+   <h2>1. Where the IAS machine comes from</h2>
+   <p>The machine was designed at the Institute for Advanced Study (IAS) in Princeton. In 1945 John von Neumann described a stored-program computer in his “First Draft of a Report on the EDVAC”. In 1946 Burks, Goldstine and von Neumann set out the IAS design in detail in “Preliminary Discussion of the Logical Design of an Electronic Computing Instrument”. The machine was running by the early 1950s and was copied by many others.</p>
+   <p>Because its plan became the standard, a CPU, a memory that holds both program and data, and input/output is still called the <b>von Neumann architecture</b>.</p>
+  </div>
+  <div class="facts">
+   <div><b>1,024</b><span>words of memory, 40 bits each</span></div>
+   <div><b>about 1,700</b><span>vacuum tubes</span></div>
+   <div><b>about 62 µs</b><span>for one addition</span></div>
+   <div><b>none</b><span>no central clock: it was asynchronous</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="t-vn">
+ <div class="in tcols">
+  <div>
+   <h2>2. The stored-program idea</h2>
+   <p>Earlier machines such as ENIAC were programmed by setting switches and plugging cables. Changing the program meant rewiring the machine. The IAS keeps the program as numbers in memory, right next to the data. That has three big consequences:</p>
+   <ul>
+    <li><b>Changing the program is just writing to memory.</b> No rewiring.</li>
+    <li><b>One memory and one path serve both.</b> Instructions and data travel through the same registers (MAR and MBR).</li>
+    <li><b>Programs can change themselves.</b> The IAS used this to step through arrays, by rewriting the address field of an instruction (STOR M(X,8:19)).</li>
+   </ul>
+  </div>
+  <div>
+   <h3>The five parts of a von Neumann computer</h3>
+   <ol class="parts">
+    <li><b>Main memory</b> stores both data and instructions.</li>
+    <li><b>Arithmetic logic unit (ALU)</b> does arithmetic on binary numbers.</li>
+    <li><b>Control unit</b> reads instructions from memory and makes them happen.</li>
+    <li><b>Input</b> and</li>
+    <li><b>Output</b> equipment, run by the control unit.</li>
+   </ol>
+   <p class="hint">The ALU and the control unit together form the CPU.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="t-struct">
+ <div class="in">
+  <h2>3. Structure of the IAS (Stallings, Fig. 1.6)</h2>
+  <p>The CPU is the control unit, the ALU and seven registers, wired to main memory. The registers do three jobs:</p>
+  <div class="jobs">
+   <div><h3>Memory interface</h3><p><b>MAR</b> says where, <b>MBR</b> carries what. Every memory access uses both.</p></div>
+   <div><h3>Control</h3><p><b>PC</b> points at the next instruction pair, <b>IR</b> holds the opcode, <b>IBR</b> holds the waiting right-hand instruction.</p></div>
+   <div><h3>Data</h3><p><b>AC</b> holds the operand and the result, <b>MQ</b> is its partner for multiply and divide, and the <b>ALU</b> does the arithmetic.</p></div>
+  </div>
+  <div class="dpw" id="thDiagram" style="margin-top:16px"></div>
+  <p class="hint" style="margin-top:6px">The same diagram comes alive on page 2.</p>
+ </div>
+</section>
+
+<section class="band alt" id="t-mem">
+ <div class="in">
+  <h2>4. Memory and the 40-bit word</h2>
+  <p>Memory has 1,024 locations, numbered 0 to 1023. Each holds one 40-bit <b>word</b>. A 12-bit address could reach 2¹² = 4,096 words, but the machine was built with 1,024. A word means nothing by itself: the same 40 bits can be a number or two instructions. Which one depends only on how the CPU uses it.</p>
+  <h3 style="margin-top:18px">Number word</h3>
+  <div class="fmt"><div class="f0" style="flex:3">0</div><div class="fn" style="flex:37">bits 1–39: the value, in two’s complement</div></div>
+  <p class="hint">Bit 0 is the sign: 0 means positive, 1 negative. 5 is 39 zeros… then 101.</p>
+  <h3 style="margin-top:18px">Instruction word: two 20-bit instructions</h3>
+  <div class="fmt"><div class="f1" style="flex:8">opcode (0–7)</div><div class="f2" style="flex:12">address (8–19)</div><div class="f3" style="flex:8">opcode (20–27)</div><div class="f4" style="flex:12">address (28–39)</div></div>
+  <div class="fmt lbl"><div style="flex:20">left instruction, runs first</div><div style="flex:20">right instruction, waits in IBR</div></div>
+  <h3 style="margin-top:18px">Worked example: word 1 of “c = a + b”</h3>
+  <div class="scroll"><table class="ex1"><tr><th></th><th>Opcode</th><th>Address</th><th>Opcode</th><th>Address</th></tr>
+   <tr><td>Bits</td><td class="m">00000001</td><td class="m">000111110100</td><td class="m">00000101</td><td class="m">000111110101</td></tr>
+   <tr><td>Meaning</td><td>LOAD</td><td>500</td><td>ADD</td><td>501</td></tr></table></div>
+  <p>So word 1 is <code>LOAD M(500) | ADD M(501)</code>, and word 2 is <code>STOR M(502) | HALT</code>. Words 500 and 501 hold a = 5 and b = 7, and word 502 is kept for the answer c. That is the memory map you will see on page 2.</p>
+ </div>
+</section>
+
+<section class="band" id="t-regs">
+ <div class="in">
+  <h2>5. The seven registers</h2>
+  <p>A register is a small, fast storage cell inside the CPU. Learn this table: every step on page 2 is a copy from one of these to another.</p>
+  <div class="scroll"><table id="thRegs" class="stack"></table></div>
+  <div class="tcols" style="margin-top:18px">
+   <div class="note"><h3>Why two registers for multiply?</h3><p>Two 40-bit numbers can multiply to an 80-bit result. AC keeps the high 40 bits and MQ the low 40. Think of 9,999 × 9,999 = 99,980,001, which needs two 4-digit boxes: 9998 and 0001.</p></div>
+   <div class="note"><h3>Why IBR?</h3><p>One memory read brings two instructions into MBR, but the CPU runs only one at a time. The right-hand one waits in IBR. On the next cycle IR and MAR are loaded straight from IBR, with no memory access: that saves one memory read in every two.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="t-cu">
+ <div class="in tcols">
+  <div>
+   <h2>6. Control unit and ALU</h2>
+   <h3>Control unit: the conductor</h3>
+   <ul>
+    <li>Decodes the opcode in IR.</li>
+    <li>Sends control signals: memory read or write, which ALU operation, which register loads.</li>
+    <li>Sequences every cycle: fetch, then execute, then fetch again.</li>
+   </ul>
+   <h3>ALU: the calculator</h3>
+   <ul>
+    <li>Adds, subtracts, multiplies, divides and shifts 40-bit binary numbers.</li>
+    <li>Numbers are two’s complement, so subtraction is addition of the negated number.</li>
+    <li>Operands come from AC, MQ and MBR. Results go back to AC, and to MQ for wide results.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>The ALU adds in binary: 5 + 7</h3>
+   <div class="scroll"><table class="add2"><tr><th>bit</th><td>3</td><td>2</td><td>1</td><td>0</td></tr><tr><th>carry</th><td class="k">1</td><td class="k">1</td><td class="k">1</td><td>0</td></tr><tr><th>A = 5</th><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><th>B = 7</th><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr class="sum"><th>sum</th><td>1</td><td>1</td><td>0</td><td>0</td></tr></table></div>
+   <p>0101 + 0111 = 1100 = 12. The real IAS does this on all 40 bits at once, with every higher bit 0. IAS branch instructions test only the sign of AC; there are no other status flags.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="t-isa">
+ <div class="in">
+  <h2>7. The instruction set (Stallings, Table 1.1)</h2>
+  <p>Twenty-one instructions in five groups. <code>M(X)</code> means “the word at address X”. Most instructions name one memory address; the accumulator is always the other operand.</p>
+  <div class="scroll"><table id="thIsa" class="stack"></table></div>
+  <p class="hint">HALT is not in Stallings’ table; this visualizer uses opcode 00000000 for it.</p>
+ </div>
+</section>
+
+<section class="band alt" id="t-cycle">
+ <div class="in tcols">
+  <div>
+   <h2>8. The instruction cycle</h2>
+   <p>The control unit repeats one loop for ever. Each pass has two parts:</p>
+   <ol class="cyc">
+    <li><b>Fetch.</b> If the next instruction is already waiting in IBR, move it to IR and MAR. Otherwise copy PC to MAR, read that word into MBR, send the left opcode to IR and its address to MAR, and park the right instruction in IBR.</li>
+    <li><b>Decode.</b> The control unit reads the opcode in IR and chooses the control signals.</li>
+    <li><b>Execute.</b> Carry out the instruction’s micro-operations, for example MBR ← M(MAR) then AC ← AC + MBR.</li>
+    <li><b>Advance.</b> After the right-hand instruction of a word, PC ← PC + 1. A JUMP replaces this with PC ← address.</li>
+   </ol>
+   <p>Each arrow such as <code>MAR ← PC</code> is a <b>register transfer</b>: copy the contents of the right-hand side into the left-hand side. Page 2 shows each one as a moving token.</p>
+  </div>
+  <div>
+   <h3>Fetch–execute flowchart (Stallings, Fig. 1.8)</h3>
+   <div id="thFlow"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="t-layers">
+ <div class="in">
+  <h2>9. From Python to the CPU: one addition, five views</h2>
+  <p>Our running example is <code>c = a + b</code> with a = 5 and b = 7. The same job looks different at each layer.</p>
+  <div class="views">
+   <div><b>1 · Python</b><pre>a = 5
+b = 7
+c = a + b
+print(c)</pre><p>What the programmer writes.</p></div>
+   <div><b>2 · Bytecode</b><pre>LOAD_NAME a
+LOAD_NAME b
+BINARY_OP +
+STORE_NAME c</pre><p>Python runs this on a value stack. BINARY_OP is where the CPU’s ADD finally runs.</p></div>
+   <div><b>3 · IAS instructions</b><pre>1: LOAD M(500) | ADD M(501)
+2: STOR M(502) | HALT</pre><p>The same job as machine words.</p></div>
+   <div><b>4 · Register transfers</b><pre>MBR ← M(500); AC ← MBR
+MBR ← M(501); AC ← AC + MBR
+MBR ← AC; M(502) ← MBR</pre><p>What actually moves inside the CPU.</p></div>
+  </div>
+  <div class="scroll" style="margin-top:16px"><table class="stack"><thead><tr><th>Python</th><th>IAS</th><th>CPU transfers</th><th>Flowchart path</th></tr></thead><tbody>
+   <tr><td>read a</td><td class="m">LOAD M(500)</td><td class="m">MBR ← M(500); AC ← MBR</td><td>Pass 1: “No” path, memory read</td></tr>
+   <tr><td>add b</td><td class="m">ADD M(501)</td><td class="m">MBR ← M(501); AC ← AC + MBR</td><td>Pass 2: “Yes” path, from IBR</td></tr>
+   <tr><td>store c</td><td class="m">STOR M(502)</td><td class="m">MBR ← AC; M(502) ← MBR</td><td>Pass 3: “No” path, word 2</td></tr>
+   <tr><td>print(c)</td><td>output routine</td><td>system call to the operating system</td><td>outside the IAS loop</td></tr></tbody></table></div>
+ </div>
+</section>
+
+<section class="band alt" id="t-mistakes">
+ <div class="in">
+  <h2>10. Common mistakes</h2>
+  <div class="mist">
+   <div><b>“The PC goes up after every instruction.”</b><p>No. The PC marks a word, which holds two instructions. It goes up once per word, after the right-hand instruction.</p></div>
+   <div><b>“IR holds the whole instruction.”</b><p>No. IR holds only the 8-bit opcode. The 12-bit address goes to MAR.</p></div>
+   <div><b>“AC can read memory directly.”</b><p>No. Every word to or from memory passes through MBR, and its address through MAR.</p></div>
+   <div><b>“ADD M(X) adds two memory words.”</b><p>No. It adds one memory word to AC. AC is always the hidden second operand.</p></div>
+   <div><b>“A small MUL result is in AC.”</b><p>No. It is in MQ, the low 40 bits. Use LOAD MQ to bring it into AC.</p></div>
+   <div><b>“Instructions and numbers are stored differently.”</b><p>No. Both are 40-bit words in the same memory. Only the way the CPU uses a word decides what it means.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="t-modern">
+ <div class="in">
+  <h2>11. The IAS and a modern CPU</h2>
+  <p>Modern processors run the same fetch, decode, execute loop, with much added on top.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Idea</th><th>IAS machine</th><th>Modern CPU</th></tr></thead><tbody>
+   <tr><td>Stored program</td><td>Program and data in one memory</td><td>Same idea; caches often split instructions and data close to the core</td></tr>
+   <tr><td>Fetching ahead</td><td>IBR holds one waiting instruction</td><td>Prefetch buffers and pipelines work on many instructions at once</td></tr>
+   <tr><td>Registers</td><td>One accumulator (AC) plus MQ</td><td>Many general-purpose registers</td></tr>
+   <tr><td>Timing</td><td>Asynchronous, no central clock</td><td>A clock of billions of ticks per second</td></tr>
+   <tr><td>Memory</td><td>1,024 words of Williams-tube storage</td><td>Gigabytes, with virtual memory and several cache levels</td></tr>
+   <tr><td>Decisions</td><td>JUMP+ tests the sign of AC</td><td>Status flags (zero, carry, overflow…) and branch prediction</td></tr></tbody></table></div>
+ </div>
+</section>
+
+<section class="band alt" id="t-gloss">
+ <div class="in tcols">
+  <div>
+   <h2>12. Glossary</h2>
+   <dl class="gloss">
+    <dt>Word</dt><dd>The unit memory stores and moves: 40 bits on the IAS.</dd>
+    <dt>Opcode</dt><dd>The 8-bit part of an instruction that says what to do.</dd>
+    <dt>Address field</dt><dd>The 12-bit part that says which memory word to use.</dd>
+    <dt>Register transfer</dt><dd>One copy between registers or memory, written <code>destination ← source</code>.</dd>
+    <dt>Micro-operation</dt><dd>One register transfer inside an instruction’s execution.</dd>
+    <dt>Accumulator</dt><dd>The register that holds one operand and the result of arithmetic.</dd>
+    <dt>Two’s complement</dt><dd>The way negative numbers are stored, so that subtraction can use the adder.</dd>
+    <dt>Stored-program concept</dt><dd>Keeping instructions in the same memory as data.</dd>
+    <dt>Instruction cycle</dt><dd>The repeated fetch, decode and execute loop.</dd>
+   </dl>
+  </div>
+  <div>
+   <h2>Check yourself</h2>
+   <p class="hint">Think of the answer, then open it.</p>
+   <details class="sc"><summary>Word 2 holds STOR M(502) | HALT. Which register holds HALT while STOR runs?</summary><p>IBR. The right-hand instruction is parked there after the word is split.</p></details>
+   <details class="sc"><summary>What is in MAR just after the word LOAD M(500) | ADD M(501) is split?</summary><p>500, the address field of the left instruction.</p></details>
+   <details class="sc"><summary>How many memory reads does “c = a + b” need?</summary><p>Four: two instruction words (1 and 2) and two data words (500 and 501). Plus one memory write for c. ADD came from IBR, so it needed no instruction read.</p></details>
+   <details class="sc"><summary>Why does ADD M(X) need only one address?</summary><p>The other operand is always AC, and the result goes back into AC.</p></details>
+   <p style="margin-top:14px" class="hint">Sources: Stallings, <i>Computer Organization and Architecture</i>, Sec. 1.3, Fig. 1.6, Fig. 1.8, Table 1.1; von Neumann, “First Draft of a Report on the EDVAC” (1945); Burks, Goldstine and von Neumann (1946); “IAS machine”, Wikipedia; course slides “Structure of the IAS Machine”.</p>
+  </div>
+ </div>
+</section>
+<div class="band pnav"><div class="in"><span></span><a class="nx" href="#animation">Next: algorithm and animation →</a></div></div>
+</div>
+
+<div class="page" id="pg-animation">
 
 <section id="stage" class="band">
  <div class="in stg">
   <div class="a-dp">
-   <div class="dpw"><svg id="dp" viewBox="0 0 1000 560" role="img" aria-label="IAS datapath: main memory, MAR, MBR, PC, IR, IBR, AC, MQ, control unit and ALU"></svg></div>
+   <div class="dpw"><svg id="dp" class="dps" viewBox="0 0 1000 560" role="img" aria-label="IAS datapath: main memory, MAR, MBR, PC, IR, IBR, AC, MQ, control unit and ALU"></svg></div>
    <p class="hint" style="margin-top:8px">Click any box to read what it does. Green wires carry this step's data; a pink box changed in this step.</p>
   </div>
   <div class="a-lad card" id="ladder">
-   <h3>This step, layer by layer</h3>
-   <p class="hint">Read top to bottom: the line of Python, down to the bits that moved.</p>
+   <div class="ltabs" role="tablist"><button id="lt1" role="tab" aria-selected="true">Layers</button><button id="lt2" role="tab" aria-selected="false">Algorithm</button></div>
    <div id="lad"></div>
+   <div id="algoLive" hidden><ol class="algo" id="algoL"></ol><h3 style="margin-top:12px">Micro-operations of <span id="moOp"></span></h3><ol class="mo" id="moL"></ol></div>
   </div>
   <div class="a-tl">
    <div class="tlh"><b>Timeline</b><span class="hint">Each block is one step, grouped by instruction. Click to jump.</span><span class="lg"><i class="s fetch"></i>fetch <i class="s decode"></i>decode <i class="s execute"></i>execute</span></div>
@@ -296,6 +640,18 @@ tr.on td.c{color:#5a0020}
  </div>
 </section>
 
+<section class="band alt" id="algo">
+ <div class="in">
+  <p class="kick">Page 2 of 3 · Algorithm and animation</p>
+  <h2>The algorithm the control unit follows</h2>
+  <p>The animation above runs this loop. The highlighted line is the one the machine is on now; switch the right-hand panel to “Algorithm” to keep it beside the diagram.</p>
+  <div class="tcols">
+   <div><h3>Fetch–decode–execute loop</h3><ol class="algo" id="algoFull"></ol></div>
+   <div><h3>Execute micro-operations of every instruction</h3><div class="scroll" style="max-height:420px;overflow-y:auto"><table id="microT" class="stack"></table></div></div>
+  </div>
+ </div>
+</section>
+
 <section id="layers" class="band">
  <div class="in">
   <h2>The same program at every layer</h2>
@@ -304,7 +660,7 @@ tr.on td.c{color:#5a0020}
    <div class="lay" id="pyCol"><h3><span>1</span>Python</h3><div id="pyL"></div></div>
    <div class="lay" id="bcCol"><h3><span>2</span>Bytecode and value stack</h3><div id="bcL"></div><div class="stk" id="stk"></div></div>
    <div class="lay" id="iasCol"><h3><span>3</span>IAS memory map</h3><div id="iasL"></div></div>
-   <div class="lay" id="flowCol"><h3><span>4</span>Fetch–execute flowchart</h3><svg id="fc" viewBox="0 0 340 480" role="img" aria-label="IAS fetch-execute flowchart"></svg></div>
+   <div class="lay" id="flowCol"><h3><span>4</span>Fetch–execute flowchart</h3><svg id="fc" class="fcs" viewBox="0 0 340 480" role="img" aria-label="IAS fetch-execute flowchart"></svg></div>
   </div>
  </div>
 </section>
@@ -371,6 +727,55 @@ tr.on td.c{color:#5a0020}
  </div>
 </section>
 
+<div class="band pnav"><div class="in"><a class="pv" href="#theory">← Back: theory</a><a class="nx" href="#practice">Next: walkthrough and quiz →</a></div></div>
+</div>
+<div class="page" id="pg-practice">
+<section class="band hero2">
+ <div class="in">
+  <p class="kick">Page 3 of 3 · Walkthrough and quiz</p>
+  <h2 class="ph1">Follow one addition, then test what you know</h2>
+  <p class="lede">Start with the walkthrough of <code>c = a + b</code>, step by step. Then try the concept quiz, trace a program you have never seen, and write programs of your own that the machine checks for you.</p>
+  <nav class="toc scroll" aria-label="Practice sections"><a href="#walk">Walkthrough</a><a href="#cquiz">Concept quiz</a><a href="#trace">Trace challenge</a><a href="#chal">Programming challenges</a><a href="#endband">Key takeaways</a></nav>
+ </div>
+</section>
+
+<section class="band" id="walk">
+ <div class="in">
+  <h2>Walkthrough: c = a + b, every register transfer</h2>
+  <p>a = 5 is in word 500, b = 7 in word 501, and the answer goes to word 502. Each card is one step. Press “Watch” to see that step animated on page 2.</p>
+  <div class="wsum" id="wsum"></div>
+  <ol class="walk" id="walkL"></ol>
+ </div>
+</section>
+
+<section class="band alt" id="cquiz">
+ <div class="in">
+  <div class="qhead"><h2>Concept quiz</h2><div><span id="cqScore" class="qs"></span> <button id="cqReset">Start again</button></div></div>
+  <p>Pick an answer. You see straight away whether it is right, and why.</p>
+  <div id="cqL" class="cq"></div>
+ </div>
+</section>
+
+<section class="band" id="trace">
+ <div class="in">
+  <div class="qhead"><h2>Trace challenge</h2><div><span id="tcScore" class="qs"></span> <button id="tcNew" class="pri">New program</button></div></div>
+  <p>A fresh program with random numbers. Work out what each register holds after the step described. Use the memory map and the theory page; check each answer as you go.</p>
+  <div class="tcols">
+   <div><h3>Program</h3><pre id="tcProg" class="code"></pre></div>
+   <div><h3>Questions</h3><ol id="tcQ" class="tcq"></ol></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="chal">
+ <div class="in">
+  <h2>Programming challenges</h2>
+  <p>Write the program in Python or in IAS assembly (anything containing <code>M(</code> is read as assembly). Press Check: the machine runs it and looks at memory.</p>
+  <div id="chL" class="chs"></div>
+  <p style="margin-top:16px"><button id="goPredict" class="pri">Practise in Predict mode on page 2</button> <span class="hint">The animation stops before each step and asks where the data goes next.</span></p>
+ </div>
+</section>
+
 <section class="band" id="endband">
  <div class="in">
   <h2>Key takeaways</h2>
@@ -381,9 +786,12 @@ tr.on td.c{color:#5a0020}
    <li>The IAS packs two instructions per word: IBR saves a memory read, and the PC advances once per word.</li>
    <li>Modern CPUs run the same cycle with caches, pipelines and virtual memory added on top.</li>
   </ul>
-  <p style="margin-top:14px;font-size:14px;opacity:.8">Based on “Structure of the IAS Machine: adding two numbers, one layer at a time” (B.E. Computer, Computer Architecture and Design). Sources: Stallings, <i>Computer Organization and Architecture</i>, Sec. 1.3, Fig. 1.6, Fig. 1.8, Table 1.1; “IAS machine”, Wikipedia. The register-transfer model follows the slides: the PC advances after the right-hand instruction, and each run adds an explicit decode step.</p>
+  <p style="margin-top:14px;font-size:14px;opacity:.8">Based on the course slides “Structure of the IAS Machine: adding two numbers, one layer at a time” (B.E. Computer, Computer Architecture and Design) and Stallings, <i>Computer Organization and Architecture</i>, Sec. 1.3. The register-transfer model follows the slides: the PC advances after the right-hand instruction, and each run adds an explicit decode step.</p>
  </div>
 </section>
+<div class="band pnav"><div class="in"><a class="pv" href="#animation">← Back: algorithm and animation</a><a class="nx" href="#theory">Review the theory</a></div></div>
+</div>
+
 
 <div id="tour" role="dialog" aria-label="Guided tour">
  <h3 id="tT"></h3>
@@ -534,6 +942,12 @@ function parseIns(s,ln){
  for(const o of OPS){const m=z.match(o.re);if(m){const x=m[1]?+m[1]:0;if(x>1023)throw new Error(`Line ${ln}: address ${x} is outside memory (0–1023).`);return (o.op<<12)|x}}
  throw new Error(`Line ${ln}: “${s.trim()}” is not an IAS instruction. See the instruction set table.`);
 }
+// split a line on the | between two instructions, but not the bars of |M(X)|
+function splitIns(code){const out=[];let cur='',abs=false;
+ for(let k=0;k<code.length;k++){const ch=code[k];
+  if(ch==='|'){if(abs){abs=false;cur+=ch}else if(/^\s*M\(/i.test(code.slice(k+1))&&!/(LOAD|ADD|SUB)\s*[-−–]?\s*$/i.test(cur)===false){abs=true;cur+=ch}else{out.push(cur);cur=''}}
+  else cur+=ch}
+ out.push(cur);return out}
 function assemble(src){
  const P={mem:new Map(),kind:new Map(),label:new Map(),at:new Map(),start:null,py:null,words:[]};
  let loc=1,half=0,cur=null;
@@ -548,7 +962,7 @@ function assemble(src){
    if(P.kind.get(a)==='ins')throw new Error(`Line ${ln}: word ${a} already holds instructions.`);
    P.mem.set(a,u40(BigInt(m[2])));P.kind.set(a,'num');if(cm)P.label.set(a,cm);return}
   if(m=code.match(/^(\d+)\s*:\s*(.+)$/)){if(half)put(0,ln);loc=+m[1];half=0;code=m[2]}
-  code.split('|').forEach(p=>{if(p.trim())put(parseIns(p,ln),ln)});
+  splitIns(code).forEach(p=>{if(p.trim())put(parseIns(p,ln),ln)});
  });
  if(P.start===null)throw new Error('Write at least one instruction.');
  if(half)put(0,0);
@@ -804,7 +1218,7 @@ function panels(){
  const K=['PC','MAR','MBR','IR','IBR','AC','MQ'];
  $('log').innerHTML='<tr><th>#</th><th>Phase</th><th>Transfer</th>'+K.map(k=>`<th>${k}</th>`).join('')+'</tr>'+S.slice(0,i+1).map((x,j)=>`<tr data-i="${j}" class="${j===i?'on':''}"><td>${j}</td><td>${x.ph}</td><td class="m">${esc(x.rt)}</td>${K.map(k=>`<td class="m${x.ch.includes(k)?' c':''}">${esc(short2(x.s,k))}</td>`).join('')}</tr>`).join('');
  const lw=$('log').parentElement;lw.scrollTop=lw.scrollHeight;
- ladder();tlNow();
+ ladder();tlNow();algoNow();
  // inspector
  inspect(pinned||[...(st.fl.flat().map(f=>f[1]))].pop()||null);
 }
@@ -913,7 +1327,7 @@ function go(n,an){n=Math.max(0,Math.min(S.length-1,n));const prev=S[i];const fwd
  if(fwd){draw(S[i],prev);panelsSoft();animate(S[i],dur()*0.6,()=>{draw(S[i],S[i]);panels()})}
  else{cancelAnim();draw(S[i],S[i]);panels()}
  save()}
-function panelsSoft(){ladder();tlNow();const st=S[i];$('cnt').textContent=`Step ${i} of ${S.length-1}`;$('prog').firstChild.style.width=(S.length>1?i/(S.length-1)*100:0)+'%';const ph=$('ph');ph.className='ph '+st.ph;ph.textContent={ready:'Ready',fetch:'Fetch',decode:'Decode',execute:'Execute',halt:'Stopped'}[st.ph];$('rt').textContent=st.rt;$('ex').textContent=st.ex;for(const k in FE)FE[k].classList.toggle('on',k===st.node)}
+function panelsSoft(){ladder();tlNow();algoNow();const st=S[i];$('cnt').textContent=`Step ${i} of ${S.length-1}`;$('prog').firstChild.style.width=(S.length>1?i/(S.length-1)*100:0)+'%';const ph=$('ph');ph.className='ph '+st.ph;ph.textContent={ready:'Ready',fetch:'Fetch',decode:'Decode',execute:'Execute',halt:'Stopped'}[st.ph];$('rt').textContent=st.rt;$('ex').textContent=st.ex;for(const k in FE)FE[k].classList.toggle('on',k===st.node)}
 function play(){clearQuiz();if(i>=S.length-1)go(0,false);playing=true;$('bPlay').textContent='Pause';tick()}
 function tick(){clearTimeout(timer);if(!playing)return;if(i>=S.length-1){stop();return}if(advance())timer=setTimeout(tick,dur())}
 function stop(){playing=false;clearTimeout(timer);$('bPlay').textContent=i>=S.length-1?'Replay':'Play'}
@@ -972,12 +1386,158 @@ function tourShow(){const t=TOUR[tI];document.querySelectorAll('.spot').forEach(
 function tourNext(){if(TOUR[tI].end){tourClose();play();return}tI=Math.min(TOUR.length-1,tI+1);tourShow()}
 function tourClose(){tOn=false;clearTimeout(tTimer);$('tour').classList.remove('open');document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));for(const q in R)R[q].g.classList.remove('spot');inspect(null)}
 function bar(){if(!tOn)return;const f=tPause?null:Math.min(1,(performance.now()-tStart)/tLen);if(f!==null)tb.style.width=f*100+'%';requestAnimationFrame(bar)}
-$('tourBtn').onclick=()=>{tOn=true;tI=0;tPause=false;$('tPause').textContent='Pause';$('tour').classList.add('open');tourShow();bar()};
+$('tourBtn').onclick=()=>{goPage('animation');tOn=true;tI=0;tPause=false;$('tPause').textContent='Pause';$('tour').classList.add('open');tourShow();bar()};
 $('tNext').onclick=()=>tourNext();
 $('tPrev').onclick=()=>{tI=Math.max(0,tI-1);tourShow()};
 $('tPause').onclick=()=>{tPause=!tPause;$('tPause').textContent=tPause?'Resume':'Pause';if(tPause)clearTimeout(tTimer);else{tStart=performance.now();tTimer=setTimeout(tourNext,tLen)}};
 $('tClose').onclick=tourClose;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tOn)tourClose()});
+
+/* ---------- algorithm (page 2) ---------- */
+const ALG=[
+ ['repeat until HALT:',['start']],
+ ['  if IBR holds an instruction:',['ibr']],
+ ['    IR ← IBR(0:7);  MAR ← IBR(8:19)',['ibr']],
+ ['  else:',['mem','split','right']],
+ ['    MAR ← PC;  MBR ← M(MAR)',['mem']],
+ ['    if the left instruction is next:',['split']],
+ ['      IR ← MBR(0:7);  MAR ← MBR(8:19)\n      IBR ← MBR(20:39)',['split']],
+ ['    else:  IR ← MBR(20:27);  MAR ← MBR(28:39)',['right']],
+ ['  decode IR in the control unit',['decode']],
+ ['  execute the micro-operations of IR',['exec']],
+ ['  if the right-hand instruction ran:\n    PC ← PC + 1',['pcinc']]
+];
+const MICRO={0x01:['MBR ← M(MAR)','AC ← MBR'],0x02:['MBR ← M(MAR)','AC ← −MBR'],0x03:['MBR ← M(MAR)','AC ← |MBR|'],0x04:['MBR ← M(MAR)','AC ← −|MBR|'],
+ 0x09:['MBR ← M(MAR)','MQ ← MBR'],0x0A:['AC ← MQ'],0x21:['MBR ← AC','M(MAR) ← MBR'],
+ 0x12:['MBR ← M(MAR)','MBR(8:19) ← AC(28:39)','M(MAR) ← MBR'],0x13:['MBR ← M(MAR)','MBR(28:39) ← AC(28:39)','M(MAR) ← MBR'],
+ 0x0D:['PC ← MAR; empty IBR; next fetch takes the left half'],0x0E:['PC ← MAR; empty IBR; next fetch takes the right half'],
+ 0x0F:['if AC ≥ 0: PC ← MAR; empty IBR (left half next)'],0x10:['if AC ≥ 0: PC ← MAR; empty IBR (right half next)'],
+ 0x05:['MBR ← M(MAR)','AC ← AC + MBR'],0x07:['MBR ← M(MAR)','AC ← AC + |MBR|'],0x06:['MBR ← M(MAR)','AC ← AC − MBR'],0x08:['MBR ← M(MAR)','AC ← AC − |MBR|'],
+ 0x0B:['MBR ← M(MAR)','AC:MQ ← MQ × MBR'],0x0C:['MBR ← M(MAR)','MQ ← AC ÷ MBR;  AC ← remainder'],0x14:['AC ← AC × 2'],0x15:['AC ← AC ÷ 2'],0x00:['stop the cycle']};
+const algoHTML=ALG.map((a,j)=>`<li data-a="${j}">${esc(a[0])}</li>`).join('');
+$('algoL').innerHTML=algoHTML;$('algoFull').innerHTML=algoHTML;
+$('microT').innerHTML='<thead><tr><th>Instruction</th><th>Opcode</th><th>Execute micro-operations</th></tr></thead><tbody>'+OPS.map(o=>`<tr data-op="${o.op}"><td class="m"><b>${esc(o.m)}</b></td><td class="m">${bin(o.op,8)}</td><td class="m">${MICRO[o.op].map(esc).join('<br>')}</td></tr>`).join('')+'</tbody>';
+function algoNow(){const st=S[i];
+ document.querySelectorAll('.algo li').forEach(li=>li.classList.toggle('on',ALG[+li.dataset.a][1].includes(st.node)));
+ const op=(st.ph==='decode'||st.ph==='execute'||st.ph==='halt')&&st.s.IR!==null?st.s.IR:null;
+ document.querySelectorAll('#microT tr[data-op]').forEach(r=>r.classList.toggle('on',op!==null&&+r.dataset.op===op));
+ if(op===null||!MICRO[op]){$('moOp').textContent='the current instruction';$('moL').innerHTML='<li class="done">appear here after decode</li>';return}
+ let d=i;while(d>0&&S[d].ph!=='decode')d--;const k=st.node==='exec'?S.slice(d+1,i+1).filter(x=>x.node==='exec').length:0;
+ $('moOp').textContent=BY[op].m.replace('X',st.s.MAR??'X');
+ $('moL').innerHTML=MICRO[op].map((m,j)=>`<li class="${st.node==='pcinc'||j<k-1?'done':j===k-1?'on':''}">${esc(m)}</li>`).join('');
+}
+$('lt1').onclick=()=>{$('lt1').setAttribute('aria-selected','true');$('lt2').setAttribute('aria-selected','false');$('lad').hidden=false;$('algoLive').hidden=true};
+$('lt2').onclick=()=>{$('lt2').setAttribute('aria-selected','true');$('lt1').setAttribute('aria-selected','false');$('lad').hidden=true;$('algoLive').hidden=false};
+
+/* ---------- theory (page 1) ---------- */
+$('thRegs').innerHTML='<thead><tr><th>Register</th><th>Bits</th><th>Holds</th><th>Loaded from</th><th>Read by</th></tr></thead><tbody>'+['MAR','MBR','PC','IR','IBR','AC','MQ'].map(k=>{const c=C[k];return `<tr><td><b>${k}</b><br><span class="hint">${esc(c.name)}</span></td><td>${esc(c.bits.replace(' bits',''))}</td><td>${esc(c.holds)}</td><td>${esc(c.from)}</td><td>${esc(c.to)}</td></tr>`}).join('')+'</tbody>';
+{const G=[...new Set(OPS.map(o=>o.t))];$('thIsa').innerHTML='<thead><tr><th>Group</th><th>Opcode</th><th>Instruction</th><th>What it does</th></tr></thead><tbody>'+G.map(g=>OPS.filter(o=>o.t===g).map((o,j)=>`<tr><td>${j?'':'<b>'+esc(g)+'</b>'}</td><td class="m">${bin(o.op,8)}</td><td class="m"><b>${esc(o.m)}</b></td><td>${esc(o.d)}</td></tr>`).join('')).join('')+'</tbody>'}
+function cloneSvg(src,dst,mk){const c=src.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(e=>{if(e.tagName==='marker'){e.id=mk}else e.removeAttribute('id')});
+ c.querySelectorAll('[tabindex]').forEach(e=>{e.removeAttribute('tabindex');e.removeAttribute('role')});c.querySelectorAll('.tk').forEach(e=>e.remove());
+ if(mk)c.querySelectorAll('.a').forEach(p=>p.style.markerEnd=`url(#${mk})`);
+ c.querySelectorAll('.on,.chg,.dst,.spot').forEach(e=>e.classList.remove('on','chg','dst','spot'));dst.innerHTML='';dst.appendChild(c)}
+
+/* ---------- pages ---------- */
+const PAGES=['theory','animation','practice'];
+function showPage(p){if(!PAGES.includes(p))p='theory';
+ document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id==='pg-'+p));document.body.dataset.page=p;
+ document.querySelectorAll('.pages a').forEach(a=>a.setAttribute('aria-current',a.dataset.p===p?'page':'false'));
+ if(p!=='animation'){stop();if(tOn)tourClose()}
+ document.documentElement.style.setProperty('--toph',$('top').offsetHeight+'px')}
+function route(first){const h=decodeURIComponent(location.hash.slice(1));
+ if(PAGES.includes(h)){showPage(h);if(!first)scrollTo(0,0);return}
+ const t=h&&document.getElementById(h);const pg=t&&t.closest('.page');
+ if(pg){if(!pg.classList.contains('on'))showPage(pg.id.slice(3));t.scrollIntoView()}else showPage('theory')}
+addEventListener('hashchange',()=>route(false));
+const goPage=p=>{if(location.hash==='#'+p)route(false);else location.hash=p};
+if(/\/animations\//.test(location.pathname))$('backLink').hidden=false;
+
+/* ---------- walkthrough (page 3) ---------- */
+const WP=compilePy(PRE[0].py).P,WS=trace(WP);
+{const cnt={fetch:0,decode:0,execute:0};WS.forEach(s=>{if(s.ph in cnt)cnt[s.ph]++});
+ $('wsum').innerHTML=`<span>${WS.length-1} steps</span><span style="background:var(--em);color:#04140d;border-color:var(--em)">${cnt.fetch} fetch</span><span style="background:var(--pk);color:var(--pkt)">${cnt.decode} decode</span><span style="background:var(--ink);color:var(--bg)">${cnt.execute+1} execute</span><span>4 memory reads, 1 write</span>`;
+ let prevCur=null,out='';
+ WS.forEach((s,j)=>{if(!j)return;
+  if(s.cur!==prevCur){prevCur=s.cur;const w=parseInt(s.cur),hf=s.cur.endsWith('R')?1:0;const h=halves(WP.mem.get(w))[hf];out+=`<li class="ih">Instruction ${esc(full(h))} · word ${w}, ${hf?'right':'left'} half${hf?' (from IBR)':''}</li>`}
+  const chips=s.ch.map(k=>{const v=regTxt(s.s,k);return `<span>${k} = ${esc(Array.isArray(v)?v.join(' | '):v)}</span>`}).join('')+(s.wr!==undefined?`<span>M(${s.wr}) = ${sgn(s.s.mem.get(s.wr))}</span>`:'');
+  out+=`<li><span class="n">${j}</span><div><span class="ph ${s.ph}">${s.ph}</span><div class="rtx">${esc(s.rt)}</div><p>${esc(s.ex)}</p>${chips?`<div class="chips2">${chips}</div>`:''}</div><button data-w="${j}">Watch</button></li>`});
+ $('walkL').innerHTML=out;}
+function watch(j){if(!(lastGood.m==='py'&&lastGood.py===PRE[0].py)){srcPy.value=PRE[0].py;setMode('py');load('py',true)}goPage('animation');setTimeout(()=>{go(j,false);$('stage').scrollIntoView()},60)}
+$('walkL').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(b)watch(+b.dataset.w)});
+
+/* ---------- concept quiz ---------- */
+const QZ=[
+ ['How many bits are in one IAS memory word?',['20','32','40','64'],2,'Every word is 40 bits: either one number or two 20-bit instructions.'],
+ ['How many instructions fit in one word?',['One','Two','Four','It depends on the opcode'],1,'Two 20-bit instructions, a left one (bits 0–19) and a right one (bits 20–39).'],
+ ['An instruction is made of…',['a 12-bit opcode and an 8-bit address','an 8-bit opcode and a 12-bit address','a 20-bit opcode only','two 10-bit halves'],1,'8 bits say what to do, 12 bits say which memory word. 12 bits can name 4,096 addresses.'],
+ ['Which register holds the address of the word to read or write?',['MBR','PC','MAR','IR'],2,'MAR says where. It never holds data.'],
+ ['Every word moving between memory and the CPU passes through…',['AC','MBR','IBR','MQ'],1,'MBR is the loading dock between CPU and memory, for reads and writes alike.'],
+ ['What does IR hold?',['The whole 20-bit instruction','The 8-bit opcode only','The address of the next word','The result of the last ADD'],1,'Only the opcode goes to IR. The 12-bit address goes to MAR.'],
+ ['Why does the IAS have an IBR?',['To store the result of multiplication','To hold the right-hand instruction so the next cycle needs no memory read','To count instructions','To buffer input and output'],1,'One read brings two instructions; the second waits in IBR, saving one memory read in every two.'],
+ ['When does the PC go up by one (in this course’s model)?',['After every instruction','After the right-hand instruction of a word','Only after a JUMP','Before every memory read'],1,'The PC marks a word, not an instruction, so it advances once per word.'],
+ ['ADD M(501) names only one address because…',['the other operand is always AC','the IAS can only add constants','MBR holds the second address','it adds the word to itself'],0,'AC is the hidden second operand and receives the result: AC ← AC + M(501).'],
+ ['After MUL M(X) with a small product, where is the answer?',['AC','MQ','MBR','M(X)'],1,'The 80-bit product is split: high half in AC, low half in MQ. A small product sits entirely in MQ, so programs follow with LOAD MQ.'],
+ ['DIV M(X) leaves the quotient in…',['AC','MQ','MBR','IBR'],1,'Quotient in MQ, remainder in AC.'],
+ ['JUMP+ M(X,0:19) jumps when…',['AC is zero','AC is negative','AC is zero or positive','MQ is positive'],2,'The IAS tests only the sign bit of AC: a non-negative AC means jump.'],
+ ['The stored-program concept means…',['programs are stored on punched cards','instructions and data share one memory','every program is stored twice','the program is built from switches and cables'],1,'Instructions are just numbers in the same memory as the data.'],
+ ['Python’s c = a + b becomes which IAS instructions?',['ADD M(500), ADD M(501), STOR M(502)','LOAD M(500), ADD M(501), STOR M(502)','LOAD M(502), ADD M(500), STOR M(501)','MUL M(500), STOR M(502)'],1,'Load a into AC, add b, store AC into c.'],
+ ['Which fetch step needs no memory access?',['MAR ← PC','MBR ← M(MAR)','IR ← IBR(0:7), MAR ← IBR(8:19)','M(MAR) ← MBR'],2,'Taking the waiting instruction from IBR is the shortcut that skips memory.']
+];
+let cqAns={};
+function cqRender(){$('cqL').innerHTML=QZ.map((q,k)=>`<div class="q" data-q="${k}"><p>${k+1}. ${esc(q[0])}</p><div class="opts">${q[1].map((o,j)=>`<button data-o="${j}">${esc(o)}</button>`).join('')}</div><p class="why" hidden></p></div>`).join('');cqAns={};cqScore()}
+function cqScore(){const n=Object.keys(cqAns).length,ok=Object.values(cqAns).filter(Boolean).length;$('cqScore').textContent=n?`${ok} of ${n} right · ${QZ.length-n} left`:`${QZ.length} questions`}
+$('cqL').addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b)return;const box=b.closest('.q'),k=+box.dataset.q;if(k in cqAns)return;
+ const q=QZ[k],j=+b.dataset.o;cqAns[k]=j===q[2];box.querySelectorAll('button').forEach((x,m)=>{x.disabled=true;if(m===q[2])x.classList.add('good');else if(m===j)x.classList.add('bad')});
+ const w=box.querySelector('.why');w.hidden=false;w.innerHTML=`<b>${j===q[2]?'Right.':'Not quite.'}</b> ${esc(q[3])}`;cqScore()});
+$('cqReset').onclick=cqRender;cqRender();
+
+/* ---------- trace challenge ---------- */
+let TC=null;
+function tcNew(){const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const op=['+','-','*','//'][r(0,3)];const a=r(6,19),b=r(2,op==='*'?9:12);
+ const py=`a = ${a}\nb = ${b}\nc = a ${op} b`;const res=compilePy(py);const T=trace(res.P);
+ const cand=[];T.forEach((s,j)=>{if(!j)return;const k=['AC','MQ','PC','MAR'].find(x=>s.ch.includes(x))||(s.ch.includes('MBR')&&s.s.MBRk==='num'?'MBR':null);if(k)cand.push([j,k])});
+ const pick=[];const n=Math.min(5,cand.length);for(let q=0;q<n;q++)pick.push(cand[Math.round(q*(cand.length-1)/Math.max(1,n-1))]);
+ TC={T,Q:[...new Map(pick.map(p=>[p[0],p])).values()],ok:0,n:0,tries:{}};
+ $('tcProg').textContent=`# Python\n${py}\n\n; IAS memory\n${res.asm.split('\n').slice(1).join('\n')}`;
+ $('tcQ').innerHTML=TC.Q.map(([j,k],q)=>{const s=T[j];return `<li data-q="${q}"><b>Step ${j}</b> (${s.ph}): <code>${esc(s.rt)}</code>.<br>What does <b>${k}</b> hold after this step?<div class="row"><input inputmode="numeric" aria-label="Value of ${k} after step ${j}" id="tci${q}"><button data-c="${q}">Check</button></div><p class="fb" aria-live="polite"></p></li>`}).join('');
+ tcScore()}
+function tcScore(){$('tcScore').textContent=TC&&TC.n?`${TC.ok} of ${TC.n} right`:''}
+$('tcQ').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const q=+b.dataset.c,[j,k]=TC.Q[q],s=TC.T[j].s;
+ const want=k==='PC'||k==='MAR'?String(s[k]):String(sgn(s[k]));const got=$('tci'+q).value.trim();const fb=b.closest('li').querySelector('.fb');
+ TC.tries[q]=(TC.tries[q]||0)+1;
+ if(got===want){fb.className='fb ok';fb.textContent=`Right: ${k} = ${want}. ${TC.T[j].ex}`;b.disabled=true;$('tci'+q).disabled=true;TC.n++;TC.ok++}
+ else if(TC.tries[q]<2){fb.className='fb no';fb.textContent='Not quite. Look at what the previous steps put in the registers, and try once more.'}
+ else{fb.className='fb no';fb.textContent=`The answer is ${want}. ${TC.T[j].ex}`;b.disabled=true;$('tci'+q).disabled=true;TC.n++}
+ tcScore()});
+$('tcNew').onclick=tcNew;tcNew();
+
+/* ---------- programming challenges ---------- */
+const CH=[
+ {t:'1. Add three numbers',d:'With a = 4, b = 9 and c = 13, store a + b + c in a variable called total.',start:'a = 4\nb = 9\nc = 13\n# store a + b + c in total\n',name:'total',val:26n,
+  hint:'You can write total = a + b + c on one line. It becomes LOAD, ADD, ADD and STOR.',sol:'a = 4\nb = 9\nc = 13\ntotal = a + b + c'},
+ {t:'2. Area of a frame',d:'A w × h rectangle has an s × s square cut out. With w = 7, h = 6 and s = 3, store w × h − s × s in result.',start:'w = 7\nh = 6\ns = 3\n# store w*h - s*s in result\n',name:'result',val:33n,
+  hint:'Only one * per line: work out area = w * h and sq = s * s first, then result = area - sq. Each * becomes LOAD MQ,M(X); MUL M(Y); LOAD MQ.',sol:'w = 7\nh = 6\ns = 3\narea = w * h\nsq = s * s\nresult = area - sq'},
+ {t:'3. Distance between two numbers (assembly)',d:'Write IAS assembly that stores |x − y| in word 502. x = 5 is in word 500 and y = 12 in word 501.',start:'; store |x - y| in word 502\n; your instructions here, e.g.  1: LOAD M(500) | ...\n\n500: 5  ; x\n501: 12 ; y\n502: 0  ; diff',addr:502,val:7n,
+  hint:'Compute x − y with LOAD and SUB, store it, then LOAD |M(502)| loads its absolute value. Another way uses JUMP+ to skip a LOAD −M(X).',sol:'1: LOAD M(500) | SUB M(501)\n2: STOR M(502) | LOAD |M(502)|\n3: STOR M(502) | HALT\n500: 5  ; x\n501: 12 ; y\n502: 0  ; diff'},
+ {t:'4. Double without MUL (assembly)',d:'Store 2 × x in word 501, where x = 21 is in word 500, without using MUL.',start:'; store 2 * x in word 501 without MUL\n\n500: 21 ; x\n501: 0  ; double',addr:501,val:42n,
+  hint:'Shifting a binary number one place left doubles it: LSH.',sol:'1: LOAD M(500) | LSH\n2: STOR M(501) | HALT\n500: 21 ; x\n501: 0  ; double'}
+];
+$('chL').innerHTML=CH.map((c,k)=>`<div class="ch"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><textarea id="chs${k}" spellcheck="false" aria-label="${esc(c.t)} program"></textarea><div class="ctr" style="margin-top:8px"><button class="pri" data-a="check" data-k="${k}">Check</button><button data-a="hint" data-k="${k}">Hint</button><button data-a="sol" data-k="${k}">Solution</button><button data-a="run" data-k="${k}">Watch it run</button></div><p class="fb" id="chf${k}" aria-live="polite"></p></div>`).join('');
+CH.forEach((c,k)=>$('chs'+k).value=c.start);
+function chRun(k){const src=$('chs'+k).value,asm=/M\(|^\s*\d+\s*:/m.test(src);let P2;
+ try{P2=asm?assemble(src):compilePy(src).P}catch(e){return {err:e.message}}
+ const T=trace(P2),last=T[T.length-1];if(last.err)return {err:last.ex};
+ const c=CH[k];let a=c.addr;if(c.name){const f=[...P2.label].find(([,l])=>l===c.name);if(!f)return {err:`There is no variable called ${c.name}. Store the answer in ${c.name}.`};a=f[0]}
+ return {a,v:sgn(last.s.mem.get(a)??0n),steps:T.length-1,asm}}
+$('chL').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const k=+b.dataset.k,c=CH[k],fb=$('chf'+k);
+ if(b.dataset.a==='hint'){fb.className='fb';fb.textContent='Hint: '+c.hint;return}
+ if(b.dataset.a==='sol'){$('chs'+k).value=c.sol;fb.className='fb';fb.textContent='Solution filled in. Press Check, then Watch it run.';return}
+ if(b.dataset.a==='run'){const src=$('chs'+k).value,asm=/M\(|^\s*\d+\s*:/m.test(src);if(asm){srcAsm.value=src;setMode('asm')}else{srcPy.value=src;setMode('py')}
+  if(load(asm?'asm':'py')){goPage('animation');setTimeout(()=>{$('stage').scrollIntoView();play()},300)}else{fb.className='fb no';fb.textContent=$('err').textContent}return}
+ const r=chRun(k);if(r.err){fb.className='fb no';fb.textContent=r.err;return}
+ if(r.v===c.val){fb.className='fb ok';fb.textContent=`Correct: word ${r.a} holds ${r.v}. The machine needed ${r.steps} steps.`;b.classList.add('good')}
+ else{fb.className='fb no';fb.textContent=`The program ran, but word ${r.a} holds ${r.v}, not the expected answer. Try Watch it run to see where it goes wrong.`}});
+$('goPredict').onclick=()=>{$('predict').checked=true;$('predict').onchange();goPage('animation');setTimeout(()=>$('stage').scrollIntoView(),60)};
 
 /* ---------- fit to screen ---------- */
 const topRO=new ResizeObserver(()=>document.documentElement.style.setProperty('--toph',$('top').offsetHeight+'px'));topRO.observe($('top'));
@@ -992,6 +1552,7 @@ function start(d){
  const m=d?.run?.m==='asm'&&d.run.asm?'asm':'py';
  if(d?.speed)$('speed').value=d.speed;
  if(!load(m,true)){srcPy.value=PRE[0].py;load('py',true)}
+ cloneSvg($('dp'),$('thDiagram'));cloneSvg($('fc'),$('thFlow'),'ah2');route(true);
  if(d){srcPy.value=d.py??srcPy.value;srcAsm.value=d.asm??srcAsm.value}
  setMode(d?.mode||'py');
  ready=true;go(Math.min(d?.step||0,S.length-1),false);
