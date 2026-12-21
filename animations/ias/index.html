@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IAS machine visualizer</title>
+<meta name="claude:search" content="An interactive, step-by-step visualizer of the IAS (von Neumann) computer for students. Write a short Python line or IAS assembly, then watch each register transfer animate through memory, MAR, MBR, PC, IR, IBR, AC, MQ, the control unit and the ALU. A guided tour explains every layer from Python and bytecode down to binary machine words and the fetch-execute flowchart. Like a CPU datapath simulator or computer architecture lab.">
+<meta name="description" content="Interactive step-by-step visualizer of the IAS (von Neumann) computer: watch a program move through memory, registers, the control unit and the ALU.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#eafaf2);--mut:light-dark(#4d5551,#9fbcae);
+--em:#00a86b;--emt:light-dark(#00754a,#3fd69a);--pk:light-dark(#ffd6e0,#3d1824);--pkt:light-dark(#0b0b0b,#ffe3ea);
+--rose:light-dark(#c8104f,#ff7aa2);--pan:light-dark(#f2faf6,#0a2219);--ln:light-dark(#0b0b0b,#cfeee0);--wire:light-dark(#9aa7a1,#3e5d50);
+--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.4vw,48px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(24px,3vw,34px);font-weight:800;margin-bottom:8px}
+h3{font-size:18px;font-weight:800;margin-bottom:6px}
+p{margin:0 0 10px}
+code,.m{font-family:var(--mono)}
+pre,.scroll{overflow-x:auto}
+button,select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:6px 14px;cursor:pointer}
+button:hover{background:var(--pan)}
+button.pri{background:var(--ink);color:var(--bg)}
+button.pri:hover{opacity:.88}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+textarea{font:15px/1.5 var(--mono);width:100%;min-height:230px;border:2px solid var(--ink);border-radius:10px;padding:12px;background:var(--bg);color:var(--ink);resize:vertical}
+/* header */
+#top{background:var(--em);color:#04140d}
+#top .in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+#top p{max-width:62ch;margin:10px 0 0;font-size:17px}
+#top .acts{display:flex;flex-wrap:wrap;gap:10px}
+#top button{border-color:#04140d;color:#04140d;background:#00a86b}
+#top button.pri{background:#04140d;color:#fff}
+#top .back{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:2px solid #04140d;border-radius:10px;color:#04140d;text-decoration:none;font-weight:600}
+#top .back:hover{background:#04140d;color:#fff}
+#top select{border-color:#04140d;color:#04140d;background:#fff;color-scheme:light}
+/* stage */
+#stage .stg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-areas:"dp lad" "nar lad" "tl tl" "ins ins";gap:18px 22px;align-items:start}
+.a-dp{grid-area:dp}.a-lad{grid-area:lad}.a-tl{grid-area:tl}.a-nar{grid-area:nar}.a-ins{grid-area:ins}
+@media(max-width:940px){#stage .stg{grid-template-columns:minmax(0,1fr);grid-template-areas:"dp" "nar" "tl" "lad" "ins"}}
+.rung{border:2px solid var(--wire);border-radius:10px;padding:7px 10px;transition:background .3s}
+.rung.on{border-color:var(--ink)}
+.rung.new{animation:flash 1.1s ease-out}
+@keyframes flash{0%{background:var(--pk)}100%{background:transparent}}
+.rung small{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.rung .m{font-size:14px;overflow-wrap:anywhere;display:block}
+.rung.off .m{color:var(--mut)}
+.arr{font-size:13px;color:var(--emt);padding:2px 0 2px 14px;font-weight:600}
+.arr::before{content:"↓ "}
+.tlh{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:6px}
+.lg{font-size:13px;display:flex;gap:6px;align-items:center;margin-left:auto}
+.s{display:inline-block;width:12px;height:12px;border-radius:3px}
+.s.fetch{background:var(--em)}.s.decode{background:var(--pk);outline:1px solid var(--rose)}.s.execute,.s.halt{background:var(--ink)}.s.ready{background:var(--wire)}
+#tl{display:flex;gap:4px;align-items:stretch;overflow-x:auto;padding-bottom:4px}
+.grpT{display:flex;flex-direction:column;gap:3px;min-width:0}
+.grpT div{display:flex;gap:2px}
+.grpT i{flex:1 1 0;min-width:6px;height:26px;border-radius:3px;cursor:pointer;display:block}
+.grpT i.now{outline:3px solid var(--rose);outline-offset:1px}
+.grpT span{font:12px var(--mono);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grpT.cur span{color:var(--ink);font-weight:700}
+.tgs{display:flex;flex-direction:column;gap:6px}
+.tg{display:flex;gap:10px;align-items:center;font-size:15px;min-height:36px;cursor:pointer}
+.tg input{width:22px;height:22px;flex:none;accent-color:var(--em)}
+#score{font-weight:800;color:var(--emt)}
+#quiz{border:2px dashed var(--rose);border-radius:10px;padding:10px;margin:6px 0}
+#quiz p{margin:0 0 8px;font-weight:600}
+#quiz .opts{display:flex;flex-wrap:wrap;gap:8px}
+#quiz .opts button{flex:1 1 30%}
+#quiz button.bad{border-color:var(--rose);color:var(--rose)}
+#quiz button.good{background:var(--em);color:#04140d;border-color:var(--em)}
+.dpw{overflow-x:auto;border:2px solid var(--ink);border-radius:14px;background:var(--pan)}
+#dp{display:block;width:100%;min-width:620px;height:auto}
+#dp text{fill:var(--ink);font-family:"Schibsted Grotesk",system-ui,sans-serif}
+#dp .v{font-family:var(--mono)}
+#dp .box{fill:var(--bg);stroke:var(--ln);stroke-width:2}
+#dp .comp{cursor:pointer}
+#dp .comp:hover .box{stroke:var(--em);stroke-width:3}
+#dp .comp.chg .box{fill:var(--pk)}
+#dp .comp.dst .box{stroke:var(--em);stroke-width:4}
+#dp .comp.spot .box{stroke:var(--rose);stroke-width:5}
+#dp .comp.chg text{fill:var(--pkt)}
+#dp .w{fill:none;stroke:var(--wire);stroke-width:2;stroke-linejoin:round}
+#dp .w.on{stroke:var(--em);stroke-width:5}
+#dp .sig{fill:none;stroke:var(--wire);stroke-width:1.6;stroke-dasharray:5 5}
+#dp .sig.on{stroke:var(--rose);stroke-width:2.5}
+#dp .grp{fill:none;stroke:var(--wire);stroke-width:1.5;stroke-dasharray:3 6}
+#dp .tk rect{fill:var(--em)}
+#dp .tk text{fill:#04140d;font-family:var(--mono);font-weight:700}
+#dp .mrow.on rect{fill:var(--em)}
+#dp .mrow.on text{fill:#04140d}
+#dp .mrow.wr rect{fill:var(--pk)}
+#dp .mrow.wr text{fill:var(--pkt)}
+.side{display:flex;flex-direction:column;gap:14px}
+.card{border:2px solid var(--ink);border-radius:14px;padding:16px;background:var(--bg)}
+.ph{display:inline-block;font-weight:800;font-size:14px;padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.ph.fetch{background:var(--em);color:#04140d}
+.ph.decode{background:var(--pk);color:var(--pkt)}
+.ph.halt{background:var(--rose);color:#fff}
+#rt{font:700 clamp(18px,2.2vw,22px)/1.3 var(--mono);margin:10px 0 8px;overflow-wrap:anywhere}
+#ex{margin:0;font-size:16px}
+.ctr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctr button{flex:1 1 auto}
+#prog{height:8px;background:var(--pan);border-radius:8px;overflow:hidden;border:1px solid var(--wire);margin:10px 0 4px}
+#prog div{height:100%;background:var(--em);width:0}
+.cnt{font-size:14px;color:var(--mut);display:flex;justify-content:space-between;gap:8px}
+label.sp{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);width:100%}
+input[type=range]{flex:1;accent-color:var(--em);min-height:44px}
+#insp h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+#insp h3 small{font-weight:400;color:var(--mut);font-size:14px}
+#insp dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+#insp dt{font-weight:800}
+#insp dd{margin:0}
+#insp .pic{margin:10px 0 0;font-size:15px;color:var(--mut)}
+.hint{font-size:14px;color:var(--mut);margin:0}
+/* layers */
+#layers{background:var(--pk);color:var(--pkt)}
+#layers .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+@media(max-width:1100px){#layers .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#layers .grid{grid-template-columns:minmax(0,1fr)}}
+.lay{background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:14px;transition:box-shadow .2s}
+.lay h3 span{color:var(--emt);font-weight:800;margin-right:6px}
+.ln{font:14px/1.5 var(--mono);padding:3px 8px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ln.on{background:var(--em);color:#04140d;font-weight:700}
+.ln.dim{color:var(--mut)}
+.stk{display:flex;flex-direction:column-reverse;gap:4px;margin-top:10px;min-height:40px}
+.stk div{font:700 15px var(--mono);border:2px solid var(--ink);border-radius:6px;padding:4px 10px;text-align:center}
+.stk em{font-style:normal;color:var(--mut);font-size:14px;text-align:center}
+.wd{display:grid;grid-template-columns:2.6em minmax(0,1fr) minmax(0,1fr);gap:4px;font:14px/1.4 var(--mono);margin-bottom:4px;align-items:stretch}
+.wd b{align-self:center}
+.wd span{border:1.5px solid var(--wire);border-radius:6px;padding:3px 6px;overflow-wrap:anywhere}
+.wd span.on{background:var(--em);color:#04140d;border-color:var(--em);font-weight:700}
+.wd.dat span{grid-column:2/4}
+.wd.dat span.on{background:var(--pk);color:var(--pkt);border-color:var(--rose)}
+#fc{width:100%;height:auto;display:block}
+#fc text{font-size:12px;fill:var(--ink);font-family:"Schibsted Grotesk",sans-serif}
+#fc .n rect,#fc .n path{fill:var(--bg);stroke:var(--ln);stroke-width:1.5}
+#fc .n.on rect,#fc .n.on path{fill:var(--em);stroke:var(--em)}
+#fc .n.on text{fill:#04140d;font-weight:700}
+#fc .a{stroke:var(--wire);stroke-width:1.5;fill:none;marker-end:url(#ah)}
+#fc .lb{fill:var(--mut);font-size:11px}
+.spot{box-shadow:0 0 0 5px var(--rose)}
+/* lower */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--wire);vertical-align:top}
+th{font-weight:800;white-space:nowrap}
+td.m,td .m{white-space:nowrap}
+tr.on td{background:var(--em);color:#04140d}
+td.c{color:var(--rose);font-weight:700}
+tr.on td.c{color:#5a0020}
+#log tr{cursor:pointer}
+.bits{font:14px var(--mono);white-space:nowrap}
+.bits i{font-style:normal;padding:1px 3px;border-radius:4px}
+.f1{background:var(--em);color:#04140d}.f2{background:var(--pan);outline:1.5px solid var(--em)}
+.f3{background:var(--pk);color:var(--pkt)}.f4{background:var(--pan);outline:1.5px solid var(--rose)}
+.f0{background:var(--pk);color:var(--pkt)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;margin:8px 0}
+#alu .add{font:15px/1.5 var(--mono);border-collapse:collapse;width:auto}
+#alu .add td,#alu .add th{border:0;padding:1px 5px;text-align:center}
+#alu .add tr.sum td{border-top:2px solid var(--ink);font-weight:700}
+#alu .add .k{color:var(--rose)}
+#alu .big{font:700 22px var(--mono);margin:6px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+#err{color:var(--rose);font-weight:600;min-height:1.5em;margin:8px 0 0}
+#ok{color:var(--emt);font-weight:600;margin:8px 0 0}
+#isa tr{cursor:pointer}
+#isa tr:hover td{background:var(--pan)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:14px}
+.cc{border:2px solid var(--ink);border-radius:14px;padding:14px;cursor:pointer;background:var(--bg)}
+.cc:hover{border-color:var(--em)}
+.cc h3 small{display:block;font-weight:400;font-size:14px;color:var(--mut);margin-top:4px}
+.cc p{font-size:15px;margin:6px 0 0}
+.cc .pic{color:var(--mut)}
+#endband{background:var(--ink);color:var(--bg)}
+#endband ul{margin:8px 0 0;padding-left:20px}
+#endband a{color:var(--em)}
+/* tour */
+#tour{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(760px,calc(100% - 24px));background:var(--ink);color:var(--bg);border-radius:16px;padding:16px 18px;z-index:20;display:none;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#tour.open{display:block}
+#tour h3{color:var(--em);font-size:19px}
+#tour p{margin:4px 0 12px;font-size:16px}
+#tour .ctr button{border-color:var(--bg);background:var(--ink);color:var(--bg);flex:0 1 auto}
+#tour .ctr button.pri{background:var(--em);color:#04140d;border-color:var(--em)}
+#tour .cnt{color:inherit;opacity:.75}
+#tbar{height:4px;background:rgba(127,127,127,.35);border-radius:4px;overflow:hidden;margin-top:10px}
+#tbar div{height:100%;width:0;background:var(--em)}
+
+/* one-screen fit on laptops and desktops */
+#insp .x{display:none}
+@media (min-width:1000px) and (min-height:600px){
+ #top{padding-block:10px}
+ #top h1{font-size:28px}
+ #top p{display:none}
+ #top .in{align-items:center}
+ #top button,#top select,#top .back{min-height:38px;padding:4px 12px;font-size:15px}
+ #stage{height:calc(100dvh - var(--toph,60px));padding-block:12px;overflow:hidden}
+ #stage .stg{height:100%;grid-template-columns:minmax(0,1fr) minmax(300px,360px);grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"dp lad" "nar lad" "tl tl";gap:10px 16px;position:relative}
+ .a-dp{display:flex;flex-direction:column;min-height:0;height:100%}
+ .a-dp .dpw{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+ #dp{min-width:0;width:100%;height:100%}
+ .a-dp .hint{display:none}
+ .a-lad{height:100%;min-height:0;overflow-y:auto;padding:12px}
+ .a-lad h3{font-size:17px}
+ .a-lad>.hint{display:none}
+ .rung{padding:4px 8px}
+ .rung .m{font-size:13px}
+ .arr{font-size:12px;padding:1px 0 1px 12px}
+ .a-nar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:10px;align-items:start}
+ .a-nar .card{grid-row:span 2;padding:10px 14px;max-height:30vh;overflow-y:auto}
+ #rt{font-size:18px;margin:6px 0 4px}
+ #ex{font-size:15px;line-height:1.45}
+ .a-nar .ctr{gap:6px}
+ .a-nar .ctr button{min-height:40px;padding:4px 8px;font-size:15px}
+ .a-nar label.sp{min-height:0}
+ .a-nar input[type=range]{min-height:28px}
+ .tgs{gap:0}
+ .tg{font-size:13px;min-height:28px}
+ .tg input{width:18px;height:18px}
+ .tlh{margin-bottom:2px}
+ .grpT i{height:18px}
+ .a-ins{display:none;grid-area:lad;z-index:3;height:100%;overflow-y:auto;box-shadow:0 0 0 4px var(--em)}
+ #stage.pinned .a-ins{display:block}
+ #insp .x{display:inline-flex;float:right;min-height:36px;padding:2px 10px;margin:-4px -4px 6px 8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header id="top" class="band">
+ <div class="in">
+  <div>
+   <h1>IAS machine visualizer</h1>
+   <p>Watch one program travel through every layer of von Neumann's IAS computer: from Python, to 40-bit machine words, to each register transfer inside the CPU. Write your own instructions and step through them.</p>
+  </div>
+  <div class="acts">
+   <a class="back" href="../../animations.html">← All animations</a>
+   <button id="tourBtn" class="pri">Explain layer by layer</button>
+   <select id="preset" aria-label="Example program"></select>
+  </div>
+ </div>
+</header>
+
+<section id="stage" class="band">
+ <div class="in stg">
+  <div class="a-dp">
+   <div class="dpw"><svg id="dp" viewBox="0 0 1000 560" role="img" aria-label="IAS datapath: main memory, MAR, MBR, PC, IR, IBR, AC, MQ, control unit and ALU"></svg></div>
+   <p class="hint" style="margin-top:8px">Click any box to read what it does. Green wires carry this step's data; a pink box changed in this step.</p>
+  </div>
+  <div class="a-lad card" id="ladder">
+   <h3>This step, layer by layer</h3>
+   <p class="hint">Read top to bottom: the line of Python, down to the bits that moved.</p>
+   <div id="lad"></div>
+  </div>
+  <div class="a-tl">
+   <div class="tlh"><b>Timeline</b><span class="hint">Each block is one step, grouped by instruction. Click to jump.</span><span class="lg"><i class="s fetch"></i>fetch <i class="s decode"></i>decode <i class="s execute"></i>execute</span></div>
+   <div id="tl"></div>
+  </div>
+  <div class="a-nar side">
+   <div class="card" aria-live="polite">
+    <span id="ph" class="ph">Ready</span>
+    <div id="rt">Ready</div>
+    <p id="ex"></p>
+    <div id="quiz" hidden></div>
+    <div id="prog"><div></div></div>
+    <div class="cnt"><span id="cnt">Step 0</span><span id="cur"></span></div>
+   </div>
+   <div class="ctr">
+    <button id="bReset" title="Back to the start (Home)">Reset</button>
+    <button id="bBack" title="Previous step (Left arrow)">Back</button>
+    <button id="bPlay" class="pri" title="Play or pause (Space)">Play</button>
+    <button id="bStep" title="Next step (Right arrow)">Step</button>
+    <label class="sp">Speed <input id="speed" type="range" min="1" max="5" value="3"></label>
+   </div>
+   <div class="tgs">
+    <label class="tg"><input type="checkbox" id="predict"> Predict mode: guess where the data goes before each step <span id="score"></span></label>
+    <label class="tg"><input type="checkbox" id="binv"> Show moving values in binary</label>
+   </div>
+  </div>
+  <div class="a-ins card" id="insp"></div>
+ </div>
+</section>
+
+<section id="layers" class="band">
+ <div class="in">
+  <h2>The same program at every layer</h2>
+  <p>Each column follows the step shown above. The highlighted line is what the CPU is working on right now.</p>
+  <div class="grid">
+   <div class="lay" id="pyCol"><h3><span>1</span>Python</h3><div id="pyL"></div></div>
+   <div class="lay" id="bcCol"><h3><span>2</span>Bytecode and value stack</h3><div id="bcL"></div><div class="stk" id="stk"></div></div>
+   <div class="lay" id="iasCol"><h3><span>3</span>IAS memory map</h3><div id="iasL"></div></div>
+   <div class="lay" id="flowCol"><h3><span>4</span>Fetch–execute flowchart</h3><svg id="fc" viewBox="0 0 340 480" role="img" aria-label="IAS fetch-execute flowchart"></svg></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="inside">
+ <div class="in two">
+  <div class="lay" id="bitsPanel">
+   <h3>Registers in binary</h3>
+   <div class="legend"><span><i class="bits f1">&nbsp;opcode&nbsp;</i> left opcode</span><span><i class="bits f2">&nbsp;address&nbsp;</i> left address</span><span><i class="bits f3">&nbsp;opcode&nbsp;</i> right opcode</span><span><i class="bits f4">&nbsp;address&nbsp;</i> right address</span></div>
+   <div class="scroll"><table id="bits"></table></div>
+  </div>
+  <div class="lay" id="alu"></div>
+ </div>
+</section>
+
+<section class="band" id="memSec">
+ <div class="in two">
+  <div class="lay" id="memPanel">
+   <h3>Main memory</h3>
+   <p class="hint">1,024 words of 40 bits. Program and data share one memory: the stored-program idea. Green is the word being read, pink the word just written.</p>
+   <div class="scroll"><table id="mem"></table></div>
+  </div>
+  <div class="lay" id="logPanel">
+   <h3>Every register transfer so far</h3>
+   <p class="hint">Pink values changed in that step. Click a row to jump to it.</p>
+   <div class="scroll" style="max-height:440px;overflow-y:auto"><table id="log"></table></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="editor" style="background:var(--pan)">
+ <div class="in two">
+  <div>
+   <h2>Write your own program</h2>
+   <p>Write simple Python (assignments with <code>+ - * // %</code> and <code>print</code>) and it is translated to IAS instructions, or write IAS assembly directly. Then press Run.</p>
+   <div class="tabs" role="tablist">
+    <button id="tPy" role="tab" aria-selected="true">Python</button>
+    <button id="tAsm" role="tab" aria-selected="false">IAS assembly</button>
+   </div>
+   <textarea id="srcPy" spellcheck="false" aria-label="Python source"></textarea>
+   <textarea id="srcAsm" spellcheck="false" aria-label="IAS assembly source" hidden></textarea>
+   <div class="ctr" style="margin-top:10px">
+    <button id="bRun" class="pri">Run this program</button>
+    <button id="bUndo">Undo changes</button>
+   </div>
+   <p id="err" role="alert"></p>
+   <div class="hint" id="asmHelp" hidden>
+    <p><b>Assembly format.</b> <code>1: LOAD M(500) | ADD M(501)</code> puts two instructions in word 1. Lines without a word number keep filling the next half-word. <code>500: 5 ; a</code> stores the number 5 in word 500 and names it a. The program starts at its first instruction word. Comments start with <code>;</code>.</p>
+   </div>
+  </div>
+  <div>
+   <h3>IAS instruction set</h3>
+   <p class="hint">Opcodes from Stallings, Table 1.1. HALT is opcode 0 here. Click a row to add it to the assembly.</p>
+   <div class="scroll"><table id="isa" class="stack"></table></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="compSec">
+ <div class="in">
+  <h2>The components, one by one</h2>
+  <p>Seven registers, a control unit and an ALU, wired to main memory. Click a card to highlight it in the diagram.</p>
+  <div class="cards" id="cards"></div>
+ </div>
+</section>
+
+<section class="band" id="endband">
+ <div class="in">
+  <h2>Key takeaways</h2>
+  <ul>
+   <li>One idea at every layer: fetch, decode, execute.</li>
+   <li>A Python statement becomes bytecode, then machine instructions, then register transfers.</li>
+   <li>Operands travel through MAR and MBR. The ALU works on AC.</li>
+   <li>The IAS packs two instructions per word: IBR saves a memory read, and the PC advances once per word.</li>
+   <li>Modern CPUs run the same cycle with caches, pipelines and virtual memory added on top.</li>
+  </ul>
+  <p style="margin-top:14px;font-size:14px;opacity:.8">Based on “Structure of the IAS Machine: adding two numbers, one layer at a time” (B.E. Computer, Computer Architecture and Design). Sources: Stallings, <i>Computer Organization and Architecture</i>, Sec. 1.3, Fig. 1.6, Fig. 1.8, Table 1.1; “IAS machine”, Wikipedia. The register-transfer model follows the slides: the PC advances after the right-hand instruction, and each run adds an explicit decode step.</p>
+ </div>
+</section>
+
+<div id="tour" role="dialog" aria-label="Guided tour">
+ <h3 id="tT"></h3>
+ <p id="tX"></p>
+ <div class="ctr">
+  <button id="tPrev">Back</button>
+  <button id="tPause" class="pri">Pause</button>
+  <button id="tNext">Next</button>
+  <button id="tClose">Close</button>
+  <span class="cnt" id="tN" style="margin-left:auto"></span>
+ </div>
+ <div id="tbar"><div></div></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const NS='http://www.w3.org/2000/svg';
+
+/* ---------- numbers ---------- */
+const W=1n<<40n, M40=W-1n, SB=1n<<39n;
+const sgn=v=>(v&SB)?v-W:v;
+const u40=v=>((v%W)+W)%W;
+const bin=(v,n)=>{let s=(typeof v==='bigint'?v:BigInt(v)).toString(2);return s.padStart(n,'0').slice(-n)};
+
+/* ---------- instruction set (Stallings Table 1.1) ---------- */
+const OPS=[
+ {op:0x01,m:'LOAD M(X)',n:'LOAD',re:/^LOADM\((\d+)\)$/,d:'Transfer M(X) to the accumulator',t:'Data transfer'},
+ {op:0x02,m:'LOAD −M(X)',n:'LOAD−',re:/^LOAD-M\((\d+)\)$/,d:'Transfer −M(X) to the accumulator',t:'Data transfer'},
+ {op:0x03,m:'LOAD |M(X)|',n:'LOAD|',re:/^LOAD\|M\((\d+)\)\|$/,d:'Transfer the absolute value of M(X) to the accumulator',t:'Data transfer'},
+ {op:0x04,m:'LOAD −|M(X)|',n:'LOAD−|',re:/^LOAD-\|M\((\d+)\)\|$/,d:'Transfer −|M(X)| to the accumulator',t:'Data transfer'},
+ {op:0x09,m:'LOAD MQ,M(X)',n:'LDMQ',re:/^LOADMQ,M\((\d+)\)$/,d:'Transfer M(X) to MQ',t:'Data transfer'},
+ {op:0x0A,m:'LOAD MQ',n:'LOADMQ',re:/^LOADMQ$/,d:'Transfer MQ to the accumulator',t:'Data transfer',nx:1},
+ {op:0x21,m:'STOR M(X)',n:'STOR',re:/^STORM\((\d+)\)$/,d:'Transfer the accumulator to M(X)',t:'Data transfer'},
+ {op:0x0D,m:'JUMP M(X,0:19)',n:'JUMP',re:/^JUMPM\((\d+)(?:,0:19)?\)$/,d:'Take the next instruction from the left half of M(X)',t:'Unconditional branch'},
+ {op:0x0E,m:'JUMP M(X,20:39)',n:'JUMP',re:/^JUMPM\((\d+),20:39\)$/,d:'Take the next instruction from the right half of M(X)',t:'Unconditional branch',r:1},
+ {op:0x0F,m:'JUMP+ M(X,0:19)',n:'JUMP+',re:/^JUMP\+M\((\d+)(?:,0:19)?\)$/,d:'If AC ≥ 0, take the next instruction from the left half of M(X)',t:'Conditional branch'},
+ {op:0x10,m:'JUMP+ M(X,20:39)',n:'JUMP+',re:/^JUMP\+M\((\d+),20:39\)$/,d:'If AC ≥ 0, take the next instruction from the right half of M(X)',t:'Conditional branch',r:1},
+ {op:0x05,m:'ADD M(X)',n:'ADD',re:/^ADDM\((\d+)\)$/,d:'AC ← AC + M(X)',t:'Arithmetic'},
+ {op:0x07,m:'ADD |M(X)|',n:'ADD|',re:/^ADD\|M\((\d+)\)\|$/,d:'AC ← AC + |M(X)|',t:'Arithmetic'},
+ {op:0x06,m:'SUB M(X)',n:'SUB',re:/^SUBM\((\d+)\)$/,d:'AC ← AC − M(X)',t:'Arithmetic'},
+ {op:0x08,m:'SUB |M(X)|',n:'SUB|',re:/^SUB\|M\((\d+)\)\|$/,d:'AC ← AC − |M(X)|',t:'Arithmetic'},
+ {op:0x0B,m:'MUL M(X)',n:'MUL',re:/^MULM\((\d+)\)$/,d:'AC:MQ ← MQ × M(X): high 40 bits in AC, low 40 bits in MQ',t:'Arithmetic'},
+ {op:0x0C,m:'DIV M(X)',n:'DIV',re:/^DIVM\((\d+)\)$/,d:'AC ÷ M(X): quotient in MQ, remainder in AC',t:'Arithmetic'},
+ {op:0x14,m:'LSH',n:'LSH',re:/^LSH$/,d:'Shift AC left one bit (multiply by 2)',t:'Arithmetic',nx:1},
+ {op:0x15,m:'RSH',n:'RSH',re:/^RSH$/,d:'Shift AC right one bit (divide by 2)',t:'Arithmetic',nx:1},
+ {op:0x12,m:'STOR M(X,8:19)',n:'STORL',re:/^STORM\((\d+),8:19\)$/,d:'Replace the left address field of M(X) with the 12 rightmost bits of AC',t:'Address modify'},
+ {op:0x13,m:'STOR M(X,28:39)',n:'STORR',re:/^STORM\((\d+),28:39\)$/,d:'Replace the right address field of M(X) with the 12 rightmost bits of AC',t:'Address modify'},
+ {op:0x00,m:'HALT',n:'HALT',re:/^HALT$/,d:'Stop the machine',t:'Control',nx:1}
+];
+const BY={};OPS.forEach(o=>BY[o.op]=o);
+const full=h=>{const o=BY[h>>12],x=h&4095;return o?(o.nx?o.m:o.m.replace('X',x)):`opcode ${bin(h>>12,8)}`};
+const short=h=>{const o=BY[h>>12],x=h&4095;if(!o)return '??';if(o.nx)return o.n;return o.n+' '+x+(o.op===0x0E||o.op===0x10?'R':'')};
+const halves=v=>[Number(v>>20n),Number(v&0xFFFFFn)];
+
+/* ---------- components ---------- */
+const C={
+ MEM:{x:20,y:56,w:180,h:460,t:'Main memory',s:'1,024 words × 40 bits',name:'Main memory',bits:'1,024 words × 40 bits',holds:'Both the program and its data. A word is one 40-bit number or two 20-bit instructions.',from:'MBR, on a write: M(MAR) ← MBR.',to:'MBR, on a read: MBR ← M(MAR).',pic:'Same memory for instructions and data: the stored-program idea. 12 address bits could reach 4,096 words, but the machine was built with 1,024, in Williams-tube (CRT) storage.'},
+ MAR:{x:270,y:110,w:160,h:70,t:'MAR',s:'12 bits',name:'Memory Address Register',bits:'12 bits',holds:'The address of the word to read or write, never data.',from:'PC (a new fetch) or an instruction’s address field (operand access).',to:'Main memory, which uses it to select one word.',pic:'Picture it as the address written on an envelope. 12 bits match the address field: 2¹² = 4,096 locations.'},
+ MBR:{x:270,y:320,w:160,h:80,t:'MBR',s:'40 bits',name:'Memory Buffer Register',bits:'40 bits',holds:'The whole word moving to or from memory or I/O: a number, or two instructions.',from:'Memory on a read (MBR ← M(MAR)), or AC before a write.',to:'IR, IBR and MAR (fields of an instruction), AC, MQ and the ALU, or memory on a write.',pic:'Picture it as the loading dock between CPU and memory. A full word moves in parallel, all 40 bits at once.'},
+ PC:{x:540,y:36,w:150,h:58,t:'PC',s:'12 bits',name:'Program Counter',bits:'12 bits',holds:'The address of the next instruction pair: it marks a word, not one instruction.',from:'PC + 1 after the right-hand instruction has run; a JUMP target.',to:'MAR, at the start of a fetch.',pic:'Common mistake: the PC does not advance after every instruction, only once per word. JUMP overwrites it, which is how loops and decisions work.'},
+ IR:{x:540,y:140,w:150,h:58,t:'IR',s:'8 bits',name:'Instruction Register',bits:'8 bits',holds:'Only the opcode of the instruction being executed.',from:'MBR(0:7) for a left instruction, MBR(20:27) for a right one, or IBR(0:7).',to:'The control unit, which decodes it.',pic:'The address half of the instruction does not go here. It goes to MAR. Picture a sticky note saying which job is running now.'},
+ IBR:{x:540,y:236,w:150,h:58,t:'IBR',s:'20 bits',name:'Instruction Buffer Register',bits:'20 bits',holds:'The right-hand instruction of a word, waiting its turn.',from:'MBR(20:39) when a word is split.',to:'IR (opcode) and MAR (address) on the next cycle.',pic:'The waiting room. Running the right instruction from IBR needs no memory read, saving one memory cycle out of every two.'},
+ AC:{x:540,y:345,w:150,h:58,t:'AC',s:'40 bits',name:'Accumulator',bits:'40 bits',holds:'An operand before an ALU operation and the result afterwards.',from:'MBR (LOAD), the ALU, MQ (LOAD MQ).',to:'The ALU; MBR for STOR.',pic:'ADD M(X) names only one operand because AC is always the other. Picture a calculator display.'},
+ MQ:{x:540,y:455,w:150,h:58,t:'MQ',s:'40 bits',name:'Multiplier Quotient',bits:'40 bits',holds:'The multiplier, the low half of a product, or the quotient of a division.',from:'MBR (LOAD MQ,M(X)); the ALU.',to:'The ALU; AC (LOAD MQ).',pic:'Two 40-bit numbers can multiply to an 80-bit result: AC keeps the high 40 bits, MQ the low 40. Like 9,999 × 9,999 = 99,980,001 needing two 4-digit boxes, 9998 and 0001.'},
+ CU:{x:790,y:36,w:190,h:258,t:'Control unit',s:'',name:'Control unit',bits:'the conductor',holds:'Decodes the opcode in IR and sequences every cycle: fetch, then execute.',from:'IR.',to:'Control signals to memory (read or write), the ALU (which operation) and every register (which one loads).',pic:'The IAS was asynchronous: no central clock. Each step started when the previous one finished.'},
+ ALU:{x:790,y:360,w:190,h:150,t:'ALU',s:'',name:'Arithmetic logic unit',bits:'40-bit, two’s complement',holds:'Adds, subtracts, multiplies, divides and shifts 40-bit binary numbers.',from:'AC, MQ and MBR.',to:'AC, and MQ for wide results.',pic:'The real machine had about 1,700 vacuum tubes and took about 62 µs for one addition.'}
+};
+const WIRES={
+ 'MAR-MEM':[[270,135],[200,135]],
+ 'MEM-MBR':[[200,340],[270,340]],
+ 'MBR-MEM':[[270,382],[200,382]],
+ 'PC-MAR':[[540,65],[470,65],[470,130],[430,130]],
+ 'MAR-PC':[[380,110],[380,22],[615,22],[615,36]],
+ 'MBR-MAR':[[330,320],[330,180]],
+ 'MBR-IR':[[430,332],[450,332],[450,180],[540,180]],
+ 'IBR-IR':[[615,236],[615,198]],
+ 'IBR-MAR':[[540,265],[490,265],[490,160],[430,160]],
+ 'MBR-IBR':[[430,348],[470,348],[470,280],[540,280]],
+ 'MBR-AC':[[430,364],[540,364]],
+ 'AC-MBR':[[540,388],[430,388]],
+ 'MBR-MQ':[[350,400],[350,484],[540,484]],
+ 'MQ-AC':[[600,455],[600,403]],
+ 'AC-ALU':[[690,370],[790,370]],
+ 'ALU-AC':[[790,392],[690,392]],
+ 'MQ-ALU':[[690,472],[790,472]],
+ 'ALU-MQ':[[790,496],[690,496]],
+ 'MBR-ALU':[[300,400],[300,540],[885,540],[885,510]],
+ 'IR-CU':[[690,169],[790,169]],
+ 'AC-CU':[[660,345],[660,320],[760,320],[760,260],[790,260]]
+};
+const SIGS={'CU-ALU':[[885,294],[885,360]],'CU-MEM':[[885,36],[885,10],[110,10],[110,56]]};
+
+/* ---------- build datapath svg ---------- */
+const dp=$('dp');
+const el=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e};
+const pts=p=>p.map(q=>q.join(',')).join(' ');
+el('rect',{x:240,y:4,width:752,height:550,rx:18,class:'grp'},dp);
+const gl=el('text',{x:258,y:548,'font-size':14},dp);gl.textContent='CPU';
+const wireEls={};
+for(const k in WIRES)wireEls[k]=el('polyline',{points:pts(WIRES[k]),class:'w'},dp);
+for(const k in SIGS)wireEls[k]=el('polyline',{points:pts(SIGS[k]),class:'sig'},dp);
+const bl=(x,y,t)=>{const e=el('text',{x,y,'font-size':13,fill:'currentColor'},dp);e.textContent=t;e.style.opacity=.7};
+bl(206,128,'address');bl(206,334,'data in');bl(206,400,'data out');bl(118,28,'read / write signal');
+const R={};
+for(const k in C){const c=C[k];const g=el('g',{class:'comp',id:'c-'+k,tabindex:0,role:'button','aria-label':c.name},dp);
+ el('rect',{x:c.x,y:c.y,width:c.w,height:c.h,rx:10,class:'box'},g);
+ const t=el('text',{x:c.x+12,y:c.y+24,'font-size':19,'font-weight':800},g);t.textContent=c.t;
+ if(c.s){const s=el('text',k==='MEM'?{x:c.x+12,y:c.y+42,'font-size':13}:{x:c.x+c.w-10,y:c.y+22,'font-size':13,'text-anchor':'end'},g);s.textContent=c.s;s.style.opacity=.7}
+ R[k]={g};
+ if(!['MEM','CU','ALU'].includes(k)){R[k].v=el('text',{x:c.x+12,y:c.y+50,'font-size':18,class:'v'},g);if(k==='MBR')R[k].v2=el('text',{x:c.x+12,y:c.y+70,'font-size':16,class:'v'},g)}
+ g.addEventListener('click',()=>pin(k));
+ g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pin(k)}});
+}
+R.CU.lines=[0,1,2,3,4,5,6].map(i=>el('text',{x:802,y:90+i*27,'font-size':i?15:16,class:i?'v':''},R.CU.g));
+R.ALU.lines=[0,1,2].map(i=>el('text',{x:802,y:410+i*30,'font-size':i?17:15,class:'v'},R.ALU.g));
+const memG=el('g',{},R.MEM.g);
+const tokL=el('g',{},dp);
+
+/* ---------- flowchart ---------- */
+const fc=$('fc');
+const defs=el('defs',{},fc);const mk=el('marker',{id:'ah',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);el('path',{d:'M0 0L10 5L0 10z',fill:'currentColor',style:'fill:var(--wire)'},mk);
+const FN={
+ start:{r:[110,6,120,30],t:['Start of cycle']},
+ ibrq:{d:[170,80,78,30],t:['Instruction','in IBR?']},
+ ibr:{r:[6,140,146,46],t:['IR ← IBR(0:7)','MAR ← IBR(8:19)']},
+ mem:{r:[188,140,146,46],t:['MAR ← PC','MBR ← M(MAR)']},
+ leftq:{d:[261,236,72,28],t:['Left half','needed?']},
+ split:{r:[188,290,146,58],t:['IR ← MBR(0:7)','MAR ← MBR(8:19)','IBR ← MBR(20:39)']},
+ right:{r:[6,236,146,46],t:['IR ← MBR(20:27)','MAR ← MBR(28:39)']},
+ decode:{r:[95,368,150,28],t:['Decode IR']},
+ exec:{r:[95,408,150,28],t:['Execute']},
+ pcinc:{r:[95,448,150,28],t:['PC ← PC + 1 (after right half)']}
+};
+[['M170 36V50'],['M92 80H79V140','Yes',62,96],['M248 80H261V140','No',262,96],['M261 186V208'],['M261 264V290','Yes',266,281],['M189 236H152','No',160,230],['M79 186V200H40V236'],['M79 282V352H150V368'],['M261 348V358H200V368'],['M170 396V408'],['M170 436V448'],['M95 462H20V21H110']].forEach(a=>{el('path',{d:a[0],class:'a'},fc);if(a[1]){const t=el('text',{x:a[2],y:a[3],class:'lb'},fc);t.textContent=a[1]}});
+const FE={};
+for(const k in FN){const n=FN[k];const g=el('g',{class:'n'},fc);FE[k]=g;let cx,cy;
+ if(n.r){el('rect',{x:n.r[0],y:n.r[1],width:n.r[2],height:n.r[3],rx:6},g);cx=n.r[0]+n.r[2]/2;cy=n.r[1]+n.r[3]/2}
+ else{const[x,y,w,h]=n.d;el('path',{d:`M${x} ${y-h}L${x+w} ${y}L${x} ${y+h}L${x-w} ${y}Z`},g);cx=x;cy=y}
+ n.t.forEach((s,i)=>{const t=el('text',{x:cx,y:cy+4+(i-(n.t.length-1)/2)*15,'text-anchor':'middle'},g);t.textContent=s});
+}
+
+/* ---------- assembler ---------- */
+function parseIns(s,ln){
+ const z=s.toUpperCase().replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/^STORE/,'STOR');
+ for(const o of OPS){const m=z.match(o.re);if(m){const x=m[1]?+m[1]:0;if(x>1023)throw new Error(`Line ${ln}: address ${x} is outside memory (0–1023).`);return (o.op<<12)|x}}
+ throw new Error(`Line ${ln}: “${s.trim()}” is not an IAS instruction. See the instruction set table.`);
+}
+function assemble(src){
+ const P={mem:new Map(),kind:new Map(),label:new Map(),at:new Map(),start:null,py:null,words:[]};
+ let loc=1,half=0,cur=null;
+ const put=(h,ln,meta)=>{if(loc>1023)throw new Error(`Line ${ln}: the program runs past word 1023.`);
+  if(P.kind.get(loc)==='num')throw new Error(`Line ${ln}: word ${loc} already holds data.`);
+  if(half===0){cur=[h,0];P.words.push(loc);P.kind.set(loc,'ins');if(P.start===null)P.start=loc}else cur[1]=h;
+  P.mem.set(loc,(BigInt(cur[0])<<20n)|BigInt(cur[1]));P.at.set(loc+(half?'R':'L'),meta||{});
+  if(half){half=0;loc++}else half=1};
+ src.split('\n').forEach((raw,i)=>{const ln=i+1;let [code,...cm]=raw.split(';');cm=cm.join(';').trim();code=code.trim();if(!code)return;let m;
+  if(m=code.match(/^START\s+(\d+)$/i)){P.start=+m[1];return}
+  if(m=code.match(/^(?:M\(\s*)?(\d+)\s*\)?\s*[:=]\s*(-?\d+)$/)){const a=+m[1];if(a>1023)throw new Error(`Line ${ln}: address ${a} is outside memory.`);
+   if(P.kind.get(a)==='ins')throw new Error(`Line ${ln}: word ${a} already holds instructions.`);
+   P.mem.set(a,u40(BigInt(m[2])));P.kind.set(a,'num');if(cm)P.label.set(a,cm);return}
+  if(m=code.match(/^(\d+)\s*:\s*(.+)$/)){if(half)put(0,ln);loc=+m[1];half=0;code=m[2]}
+  code.split('|').forEach(p=>{if(p.trim())put(parseIns(p,ln),ln)});
+ });
+ if(P.start===null)throw new Error('Write at least one instruction.');
+ if(half)put(0,0);
+ return P;
+}
+
+/* ---------- Python → IAS ---------- */
+function compilePy(src){
+ const vars=new Map(),env=new Map(),ins=[],lines=[];let next=500;
+ const fail=(i,m)=>{throw new Error(`Python line ${i+1}: ${m}`)};
+ const slot=(n,init,name)=>{if(!vars.has(n)){if(next>1023)throw new Error('Too many variables.');vars.set(n,{a:next++,init,name})}return vars.get(n).a};
+ src.split('\n').forEach((raw,i)=>{
+  const t=raw.replace(/#.*/,'').trim();const L={text:raw,bc:[],note:''};lines.push(L);if(!t)return;let m;
+  if(m=t.match(/^print\s*\(\s*([A-Za-z_]\w*)\s*\)$/)){const v=m[1];if(!env.has(v))fail(i,`${v} has no value yet.`);
+   L.bc=[{t:'LOAD_NAME print',st:['print']},{t:'LOAD_NAME '+v,st:['print',env.get(v)]},{t:'CALL 1',st:['None']},{t:'POP_TOP',st:[]}];
+   L.note=`Shows ${env.get(v)} on screen. Output is a system call handled outside the IAS fetch–execute loop, so it adds no IAS instruction.`;return}
+  if(!(m=t.match(/^([A-Za-z_]\w*)\s*=\s*(.+)$/)))fail(i,'write assignments like c = a + b, or print(c).');
+  const x=m[1];const tk=m[2].match(/\/\/|[A-Za-z_]\w*|\d+|\S/g);const opd=[],ops=[];let k=0;
+  const operand=()=>{let neg=false;if(tk[k]==='-'){neg=true;k++}const s=tk[k++];
+   if(s===undefined)fail(i,'the expression ends too early.');
+   if(/^\d+$/.test(s))return{c:true,v:BigInt(s)*(neg?-1n:1n)};
+   if(/^[A-Za-z_]\w*$/.test(s)&&!neg){if(!env.has(s))fail(i,`${s} is used before it is given a value.`);return{c:false,n:s}}
+   fail(i,`“${s}” is not supported here. Use names, whole numbers and + - * // %.`)};
+  opd.push(operand());while(k<tk.length){const o=tk[k++];if(!['+','-','*','/','//','%'].includes(o))fail(i,`“${o}” is not supported. Use + - * // %.`);ops.push(o==='/'?'//':o);opd.push(operand())}
+  const val=o=>o.c?o.v:env.get(o.n);const nm=o=>o.c?String(o.v):o.n;
+  const adr=o=>o.c?slot('#'+o.v,o.v,`constant ${o.v}`):vars.get(o.n).a;
+  if(opd.length===1&&opd[0].c&&!vars.has(x)){slot(x,opd[0].v,x);env.set(x,opd[0].v);
+   L.bc=[{t:'LOAD_CONST '+opd[0].v,st:[String(opd[0].v)]},{t:'STORE_NAME '+x,st:[]}];
+   L.note=`${x} is stored as data in word ${vars.get(x).a} before the program runs.`;return}
+  const loadName=o=>({t:(o.c?'LOAD_CONST ':'LOAD_NAME ')+nm(o)});
+  let stack=[],bc=[];const pushb=(b,st)=>{b.st=st.map(String);bc.push(b)};
+  const additive=ops.every(o=>o==='+'||o==='-');
+  if(!additive&&ops.length>1)fail(i,'use one *, // or % per line (or only + and -). Split longer formulas over several lines.');
+  opd.forEach(o=>adr(o));
+  const xa=slot(x,0n,x);
+  let r;const emit=(op,a,b)=>ins.push({op,x:a,py:i,bc:b});
+  if(additive){r=val(opd[0]);stack=[r];pushb(loadName(opd[0]),stack);emit(0x01,adr(opd[0]),[0]);
+   for(let j=0;j<ops.length;j++){const v=val(opd[j+1]);pushb(loadName(opd[j+1]),[r,v]);r=ops[j]==='+'?r+v:r-v;pushb({t:'BINARY_OP '+ops[j]},[r]);emit(ops[j]==='+'?0x05:0x06,adr(opd[j+1]),[bc.length-2,bc.length-1])}
+   pushb({t:'STORE_NAME '+x},[]);emit(0x21,xa,[bc.length-1]);
+  }else{const a=val(opd[0]),b=val(opd[1]),o=ops[0];
+   if(o!=='*'&&b===0n)fail(i,'division by zero.');
+   pushb(loadName(opd[0]),[a]);pushb(loadName(opd[1]),[a,b]);
+   if(o==='*'){r=a*b;pushb({t:'BINARY_OP *'},[r]);emit(0x09,adr(opd[0]),[0]);emit(0x0B,adr(opd[1]),[1,2]);emit(0x0A,0,[2])}
+   else{const q=a/b,rem=a-q*b;r=o==='//'?q:rem;pushb({t:'BINARY_OP '+o},[r]);emit(0x01,adr(opd[0]),[0]);emit(0x0C,adr(opd[1]),[1,2]);if(o==='//')emit(0x0A,0,[2])}
+   pushb({t:'STORE_NAME '+x},[]);emit(0x21,xa,[3]);
+  }
+  env.set(x,r);L.bc=bc;
+ });
+ if(!ins.length)throw new Error('Add at least one calculation, such as c = a + b.');
+ ins.push({op:0x00,x:0,py:null,bc:[]});
+ // build program text and memory
+ let asm=['; translated from Python'],w=1;
+ for(let j=0;j<ins.length;j+=2){const a=ins[j],b=ins[j+1]||{op:0,x:0};asm.push(`${w}: ${full((a.op<<12)|a.x)}${' | '+full((b.op<<12)|b.x)}`);w++}
+ [...vars.values()].sort((p,q)=>p.a-q.a).forEach(v=>asm.push(`${v.a}: ${v.init} ; ${v.name}`));
+ const P=assemble(asm.join('\n'));
+ ins.forEach((s,j)=>{const key=(1+Math.floor(j/2))+(j%2?'R':'L');P.at.set(key,{py:s.py,bc:s.bc})});
+ P.py=lines;
+ return {P,asm:asm.join('\n')};
+}
+
+/* ---------- trace: run the machine, recording every register transfer ---------- */
+const LIMIT=1500;
+function trace(P){
+ const s={PC:P.start,MAR:null,MBR:null,MBRk:null,IR:null,IBR:null,AC:0n,MQ:0n,mem:P.mem};
+ const S=[];let prev=null,cur=null;
+ const snap=o=>{const n={PC:s.PC,MAR:s.MAR,MBR:s.MBR,MBRk:s.MBRk,IR:s.IR,IBR:s.IBR,AC:s.AC,MQ:s.MQ,mem:s.mem};
+  const ch=prev?['PC','MAR','MBR','IR','IBR','AC','MQ'].filter(k=>n[k]!==prev[k]):[];
+  S.push({fl:[],sig:[],...o,s:n,ch,cur});prev=n};
+ snap({ph:'ready',rt:'Ready to fetch',ex:`The program is loaded into memory. PC = ${P.start}, so the first instruction word is ${P.start}. AC and MQ start at 0. Press Play or Step.`,node:'start'});
+ const rd=a=>s.mem.get(a)??0n;
+ const wr=(a,v)=>{s.mem=new Map(s.mem);s.mem.set(a,v)};
+ const N=v=>String(sgn(v));
+ const wtxt=(v,k)=>k==='ins'?halves(v).map(full).join(' | '):N(v);
+ let fetchRight=false,halted=false,err=null;
+ while(!halted){
+  if(S.length>LIMIT){err=`Stopped after ${LIMIT} steps. The program may loop forever: check its JUMP instructions.`;break}
+  const w=s.PC;let pos;
+  if(s.IBR!==null){cur=w+'R';const h=s.IBR;s.IR=h>>12;s.MAR=h&4095;s.IBR=null;pos='R';
+   snap({ph:'fetch',rt:'IR ← IBR(0:7), MAR ← IBR(8:19)',ex:`The right-hand instruction ${full(h)} was waiting in IBR. Its opcode goes to IR and its address ${s.MAR} to MAR. No memory read is needed: this is the memory cycle IBR saves.`,fl:[[['IBR','IR',BY[h>>12]?.n||'?'],['IBR','MAR',String(h&4095)]]],node:'ibr',sig:['IR ← IBR(0:7)','MAR ← IBR(8:19)']});
+  }else{
+   if(w<0||w>1023){err=`The PC points to ${w}, outside memory.`;break}
+   cur=w+(fetchRight?'R':'L');
+   s.MAR=w;snap({ph:'fetch',rt:'MAR ← PC',ex:`The PC holds ${w}, the address of the next instruction word. It is copied into MAR so memory knows which word to read.`,fl:[[['PC','MAR',String(w)]]],node:'mem',sig:['MAR ← PC']});
+   s.MBR=rd(w);s.MBRk='ins';
+   snap({ph:'fetch',rt:'MBR ← M(MAR)',ex:`Memory reads word ${w} and puts all 40 bits into MBR at once: ${wtxt(s.MBR,'ins')}.`,fl:[[['MAR','MEM',String(w)]],[['MEM','MBR','word '+w]]],node:'mem',sig:['memory read','MBR ← M(MAR)'],act:w});
+   const [L,Rt]=halves(s.MBR);
+   if(!fetchRight){s.IR=L>>12;s.MAR=L&4095;s.IBR=Rt;pos='L';
+    snap({ph:'fetch',rt:'IR ← MBR(0:7), MAR ← MBR(8:19), IBR ← MBR(20:39)',ex:`The word holds two instructions. The left one, ${full(L)}, runs first: its opcode goes to IR and its address ${s.MAR} to MAR. The right one, ${full(Rt)}, is parked in IBR.`,fl:[[['MBR','IR',BY[L>>12]?.n||'?'],['MBR','MAR',String(L&4095)],['MBR','IBR',short(Rt)]]],node:'split',sig:['IR ← MBR(0:7)','MAR ← MBR(8:19)','IBR ← MBR(20:39)'],split:1});
+   }else{s.IR=Rt>>12;s.MAR=Rt&4095;fetchRight=false;pos='R';
+    snap({ph:'fetch',rt:'IR ← MBR(20:27), MAR ← MBR(28:39)',ex:`A jump asked for the right-hand instruction of word ${w}, so the left one is skipped: ${full(Rt)} goes straight to IR and MAR, and IBR stays empty.`,fl:[[['MBR','IR',BY[Rt>>12]?.n||'?'],['MBR','MAR',String(Rt&4095)]]],node:'right',sig:['IR ← MBR(20:27)','MAR ← MBR(28:39)'],split:2});
+   }
+  }
+  const o=BY[s.IR],X=s.MAR;
+  if(!o){snap({ph:'halt',rt:`Unknown opcode ${bin(s.IR,8)}`,ex:`The control unit cannot decode ${bin(s.IR,8)}. The PC probably ran into a data word: end the program with HALT.`,fl:[[['IR','CU','??']]],node:'decode',sig:['unknown opcode']});err='The program ran into a word that is not an instruction.';break}
+  snap({ph:'decode',rt:`Decode IR = ${bin(s.IR,8)}`,ex:`The control unit decodes opcode ${bin(s.IR,8)} as ${o.nx?o.m:o.m.replace('X',X)}: ${o.d.replace(/M\(X/g,'M('+X)}.`,fl:[[['IR','CU',o.n]]],node:'decode',sig:['decode '+o.n],dec:o.op});
+  const E=(o2)=>snap({ph:'execute',node:'exec',...o2});
+  const read=()=>{s.MBR=rd(X);s.MBRk=P.kind.get(X)==='ins'?'ins':'num';E({rt:`MBR ← M(${X})`,ex:`MAR holds ${X}, so memory returns the word stored there, ${wtxt(s.MBR,s.MBRk)}${P.label.get(X)?' ('+P.label.get(X)+')':''}, into MBR.`,fl:[[['MAR','MEM',String(X)]],[['MEM','MBR',s.MBRk==='ins'?'word':N(s.MBR)]]],sig:['memory read','MBR ← M(MAR)'],act:X})};
+  const write=()=>{wr(X,s.MBR);E({rt:`M(${X}) ← MBR`,ex:`Memory writes MBR into word ${X}${P.label.get(X)?' ('+P.label.get(X)+')':''}. Word ${X} now holds ${wtxt(s.MBR,P.kind.get(X)||'num')}.`,fl:[[['MAR','MEM',String(X)],['MBR','MEM',s.MBRk==='ins'?'word':N(s.MBR)]]],sig:['memory write','M(MAR) ← MBR'],act:X,wr:X})};
+  let jumped=false;const op=s.IR;
+  if(op===0x01||op===0x02||op===0x03||op===0x04){read();const v=sgn(s.MBR);let r=v,t='AC ← MBR',fl=[[['MBR','AC',N(s.MBR)]]],alu=null;
+   if(op!==0x01){r=op===0x02?-v:op===0x03?(v<0n?-v:v):-(v<0n?-v:v);t=op===0x02?'AC ← −MBR':op===0x03?'AC ← |MBR|':'AC ← −|MBR|';fl=[[['MBR','ALU',String(v)]],[['ALU','AC',String(r)]]];alu={k:'un',t:t.slice(5),a:v,r}}
+   s.AC=u40(r);E({rt:t,ex:`The value ${String(r)} is placed in the accumulator. AC = ${String(r)}.`,fl,sig:alu?['ALU: '+alu.t,'load AC']:['load AC'],alu});}
+  else if(op===0x09){read();s.MQ=s.MBR;E({rt:'MQ ← MBR',ex:`MQ now holds ${N(s.MQ)}, ready to be the multiplier.`,fl:[[['MBR','MQ',N(s.MBR)]]],sig:['load MQ']})}
+  else if(op===0x0A){s.AC=s.MQ;E({rt:'AC ← MQ',ex:`The contents of MQ, ${N(s.MQ)}, are copied into AC. No memory access is needed.`,fl:[[['MQ','AC',N(s.MQ)]]],sig:['load AC from MQ']})}
+  else if(op===0x21){s.MBR=s.AC;s.MBRk='num';E({rt:'MBR ← AC',ex:`The accumulator's value ${N(s.AC)} is copied to MBR, the only path to memory.`,fl:[[['AC','MBR',N(s.AC)]]],sig:['MBR ← AC']});write()}
+  else if(op===0x12||op===0x13){read();const a=s.AC&4095n;const sh=op===0x12?20n:0n;s.MBR=(s.MBR&~(4095n<<sh))&M40|(a<<sh);
+   E({rt:op===0x12?'MBR(8:19) ← AC(28:39)':'MBR(28:39) ← AC(28:39)',ex:`The 12 rightmost bits of AC (${a}) replace the ${op===0x12?'left':'right'} address field of the word in MBR. This is how the IAS changed its own instructions, for example to step through an array.`,fl:[[['AC','MBR',String(a)]]],sig:['MBR address field ← AC']});write()}
+  else if([0x05,0x06,0x07,0x08].includes(op)){read();const a=sgn(s.AC);let b=sgn(s.MBR);if(op===0x07||op===0x08)b=b<0n?-b:b;const add=op===0x05||op===0x07;const r=add?a+b:a-b;s.AC=u40(r);
+   E({rt:`AC ← AC ${add?'+':'−'} ${op>6?'|MBR|':'MBR'}`,ex:`The ALU ${add?'adds':'subtracts'}: ${a} ${add?'+':'−'} ${b} = ${sgn(s.AC)}. The result goes back into AC.`,fl:[[['AC','ALU',String(a)],['MBR','ALU',String(b)]],[['ALU','AC',String(sgn(s.AC))]]],sig:['ALU: '+(add?'add':'subtract'),'load AC'],alu:{k:add?'add':'sub',a,b,r:sgn(s.AC)}})}
+  else if(op===0x0B){read();const a=sgn(s.MQ),b=sgn(s.MBR),p=a*b;const u=((p%(1n<<80n))+(1n<<80n))%(1n<<80n);s.AC=u>>40n;s.MQ=u&M40;
+   E({rt:'AC:MQ ← MQ × MBR',ex:`The ALU multiplies ${a} × ${b} = ${p}. The 80-bit product is split: high 40 bits in AC (${sgn(s.AC)}), low 40 bits in MQ (${N(s.MQ)}).${p>=0n&&p<SB?' The answer fits in MQ; LOAD MQ brings it into AC.':''}`,fl:[[['MQ','ALU',String(a)],['MBR','ALU',String(b)]],[['ALU','AC','high'],['ALU','MQ','low']]],sig:['ALU: multiply','load AC, MQ'],alu:{k:'mul',a,b,r:p,hi:sgn(s.AC),lo:N(s.MQ)}})}
+  else if(op===0x0C){read();const a=sgn(s.AC),b=sgn(s.MBR);if(b===0n){E({ph:'halt',rt:'Divide by zero',ex:'The divisor is 0, so the machine stops.',sig:['error']});err='Division by zero.';break}
+   const q=a/b,r=a-q*b;s.MQ=u40(q);s.AC=u40(r);
+   E({rt:'MQ ← AC ÷ MBR, AC ← remainder',ex:`The ALU divides ${a} by ${b}: quotient ${q} goes to MQ, remainder ${r} stays in AC.`,fl:[[['AC','ALU',String(a)],['MBR','ALU',String(b)]],[['ALU','MQ',String(q)],['ALU','AC',String(r)]]],sig:['ALU: divide','load AC, MQ'],alu:{k:'div',a,b,q,r}})}
+  else if(op===0x14||op===0x15){const a=sgn(s.AC);s.AC=op===0x14?u40(s.AC<<1n):u40(a>>1n);
+   E({rt:op===0x14?'AC ← AC × 2 (shift left)':'AC ← AC ÷ 2 (shift right)',ex:`Every bit of AC moves one place ${op===0x14?'left, doubling it':'right, halving it'}: ${a} becomes ${sgn(s.AC)}.`,fl:[[['AC','ALU',String(a)]],[['ALU','AC',String(sgn(s.AC))]]],sig:['ALU: shift '+(op===0x14?'left':'right')],alu:{k:'sh',l:op===0x14,a,r:sgn(s.AC)}})}
+  else if(op>=0x0D&&op<=0x10){const cond=op>=0x0F;const right=op===0x0E||op===0x10;const ok=!cond||sgn(s.AC)>=0n;
+   if(ok){s.PC=X;const drop=s.IBR!==null;s.IBR=null;fetchRight=right;jumped=true;
+    E({rt:`${cond?'AC ≥ 0, so ':''}PC ← ${X}`,ex:`${cond?`AC = ${sgn(s.AC)} is not negative, so the jump is taken. `:''}The PC is overwritten with ${X}; the next instruction comes from the ${right?'right':'left'} half of word ${X}.${drop?' The instruction waiting in IBR is thrown away.':''}`,fl:[cond?[['AC','CU',String(sgn(s.AC))]]:[],[['MAR','PC',String(X)]]].filter(x=>x.length),sig:['PC ← MAR','clear IBR']});
+   }else E({rt:'AC < 0: no jump',ex:`AC = ${sgn(s.AC)} is negative, so JUMP+ does nothing and the program carries on in order.`,fl:[[['AC','CU',String(sgn(s.AC))]]],sig:['test sign of AC']});}
+  else if(op===0x00){halted=true;E({ph:'halt',rt:'HALT',ex:'The control unit stops the fetch–execute loop. The program is finished: look at memory to see the results.',sig:['stop'],node:'exec'});break}
+  if(pos==='R'&&!jumped){s.PC=w+1;snap({ph:'execute',rt:'PC ← PC + 1',ex:`Both halves of word ${w} have run, so the PC moves on to word ${s.PC}. It advances once per word, not once per instruction.`,fl:[[['PC','PC','+1']]],node:'pcinc',sig:['PC ← PC + 1']})}
+ }
+ if(err)S.push({...S[S.length-1],ph:'halt',rt:'Stopped',ex:err,fl:[],ch:[],node:'start',err:1});
+ return S;
+}
+
+/* ---------- presets ---------- */
+const PRE=[
+ {n:'Python: c = a + b (from the slides)',py:'# add two numbers\na = 5\nb = 7\nc = a + b\nprint(c)'},
+ {n:'Python: d = a + b − c',py:'a = 20\nb = 15\nc = 9\nd = a + b - c\nprint(d)'},
+ {n:'Python: multiply',py:'a = 6\nb = 7\nc = a * b\nprint(c)'},
+ {n:'Python: divide with remainder',py:'a = 23\nb = 5\nq = a // b\nr = a % b\nprint(q)\nprint(r)'},
+ {n:'Python: area = w * h, then add 10',py:'w = 4\nh = 9\narea = w * h\ntotal = area + 10\nprint(total)'},
+ {n:'Assembly: larger of two (JUMP+)',asm:'; max = larger of A and B\n1: LOAD M(500) | SUB M(501)      ; AC = A - B\n2: JUMP+ M(4,0:19) | LOAD M(501) ; if A >= B go to word 4, else AC = B\n3: STOR M(502) | HALT\n4: LOAD M(500) | STOR M(502)\n5: HALT | HALT\n500: 9   ; A\n501: 14  ; B\n502: 0   ; max'},
+ {n:'Assembly: sum 1 to N (loop)',asm:'; sum = N + (N-1) + ... + 1\n1: LOAD M(501) | ADD M(500)    ; AC = sum + n\n2: STOR M(501) | LOAD M(500)   ; sum = AC, AC = n\n3: SUB M(502) | STOR M(500)    ; n = n - 1\n4: SUB M(502) | JUMP+ M(1,0:19) ; loop while n - 1 >= 0\n5: HALT\n500: 4  ; n\n501: 0  ; sum\n502: 1  ; one'},
+ {n:'Assembly: double with shift',asm:'1: LOAD M(500) | LSH\n2: STOR M(501) | RSH\n3: STOR M(502) | HALT\n500: 13 ; x\n501: 0  ; x times 2\n502: 0  ; back to x'}
+];
+$('preset').innerHTML='<option value="">Load an example…</option>'+PRE.map((p,i)=>`<option value="${i}">${esc(p.n)}</option>`).join('');
+
+/* ---------- state ---------- */
+let P=null,S=[],i=0,mode='py',pinned=null,playing=false,timer=null,anim=null,lastGood={py:PRE[0].py,asm:''};
+const srcPy=$('srcPy'),srcAsm=$('srcAsm');
+
+function load(fromMode,silent){
+ $('err').textContent='';
+ try{
+  if(fromMode==='py'){const r=compilePy(srcPy.value);P=r.P;srcAsm.value=r.asm;lastGood={py:srcPy.value,asm:r.asm,m:'py'}}
+  else{P=assemble(srcAsm.value);P.py=null;lastGood={py:srcPy.value,asm:srcAsm.value,m:'asm'}}
+ }catch(e){$('err').textContent=e.message;return false}
+ S=trace(P);stop();if(typeof clearQuiz==='function'){clearQuiz();asked=-1}renderStatic();go(0,false);save();
+ if(!silent&&S[S.length-1].err)$('err').textContent=S[S.length-1].ex;
+ return true;
+}
+
+/* ---------- static renders ---------- */
+function renderStatic(){
+ // python
+ if(P.py)$('pyL').innerHTML=P.py.map((l,j)=>`<div class="ln${l.text.trim().startsWith('#')||!l.text.trim()?' dim':''}" data-py="${j}">${esc(l.text||' ')}</div>`).join('');
+ else $('pyL').innerHTML='<p class="hint">This program was written straight in IAS assembly, so there is no Python layer. Switch the editor to Python to see all four layers.</p>';
+ // ias words
+ const used=[...P.mem.keys()].sort((a,b)=>a-b);
+ buildTL();
+ $('iasL').innerHTML=used.map(a=>{if(P.kind.get(a)==='ins')return `<div class="wd"><b>${a}</b><span data-k="${a}L"></span><span data-k="${a}R"></span></div>`;
+  return `<div class="wd dat"><b>${a}</b><span data-m="${a}"></span></div>`}).join('');
+}
+function memRows(s){return [...new Set([...P.mem.keys(),...s.mem.keys()])].sort((a,b)=>a-b)}
+const wordBits=(v,k)=>{const b=bin(v,40);return k==='ins'?`<i class="f1">${b.slice(0,8)}</i> <i class="f2">${b.slice(8,20)}</i> <i class="f3">${b.slice(20,28)}</i> <i class="f4">${b.slice(28)}</i>`:`<i class="f0">${b[0]}</i>${b.slice(1).replace(/(.{13})/g,'$1 ')}`};
+const meaning=(v,k)=>k==='ins'?halves(v).map(full).join(' | '):String(sgn(v));
+const lbl=a=>P.label.get(a)||'';
+
+/* ---------- show step ---------- */
+function regTxt(s,k){const v=s[k];if(v===null||v===undefined)return '–';
+ if(k==='PC'||k==='MAR')return String(v);
+ if(k==='IR')return bin(v,8)+' '+(BY[v]?.n||'?');
+ if(k==='IBR')return full(v);
+ if(k==='MBR')return s.MBRk==='ins'?halves(v).map(full):String(sgn(v));
+ return String(sgn(v))}
+function fit(t,txt,w,max){t.textContent=txt;t.setAttribute('font-size',Math.min(max,Math.floor(w/(Math.max(txt.length,1)*0.62))))}
+function draw(st,rs){ // st=step (for highlights) rs=register snapshot to display
+ const s=rs.s;
+ for(const k of ['PC','MAR','IR','IBR','AC','MQ'])fit(R[k].v,regTxt(s,k),C[k].w-22,19);
+ const mb=regTxt(s,'MBR');if(Array.isArray(mb)){fit(R.MBR.v,mb[0],C.MBR.w-22,17);fit(R.MBR.v2,mb[1],C.MBR.w-22,17)}else{fit(R.MBR.v,mb,C.MBR.w-22,19);R.MBR.v2.textContent=''}
+ // memory list
+ const rows=memRows(s);const act=st.act;let from=0;const max=12;
+ if(rows.length>max){const ai=Math.max(0,rows.indexOf(act));from=Math.min(Math.max(0,ai-5),rows.length-max)}
+ memG.innerHTML='';
+ rows.slice(from,from+max).forEach((a,j)=>{const y=124+j*29;const g=el('g',{class:'mrow'+(a===st.wr?' wr':a===act?' on':'')},memG);
+  el('rect',{x:28,y:y-19,width:164,height:27,rx:5,fill:'transparent'},g);
+  const k=P.kind.get(a);const v=s.mem.get(a)??0n;
+  const t1=el('text',{x:34,y,'font-size':14,class:'v','font-weight':700},g);t1.textContent=a;
+  const txt=k==='ins'?halves(v).map(h=>BY[h>>12]?.n||'?').join('|'):String(sgn(v))+(lbl(a)?' '+lbl(a):'');
+  const t2=el('text',{x:72,y,class:'v'},g);fit(t2,txt,116,14)});
+ if(rows.length>max){const t=el('text',{x:34,y:500,'font-size':13},memG);t.textContent=`${rows.length-max} more in the table below`;t.style.opacity=.7}
+ // CU
+ const L=R.CU.lines;
+ L[0].textContent=st.ph==='ready'?'waiting to start':st.ph==='halt'?'stopped':'phase: '+st.ph;
+ L[1].textContent=s.IR!==null&&BY[s.IR]?'op: '+BY[s.IR].m.replace('X',s.MAR??'X'):'';
+ fit(L[1],L[1].textContent,170,15);
+ L[2].textContent=st.sig.length?'signals:':'';
+ for(let j=0;j<4;j++){L[3+j].textContent=st.sig[j]?'• '+st.sig[j]:'';fit(L[3+j],L[3+j].textContent,170,15)}
+ // ALU
+ const al=st.alu;const A=R.ALU.lines;
+ A[0].textContent=al?'operating':'idle';
+ A[1].textContent=al?aluShort(al):'';A[2].textContent=al&&al.k==='mul'?`AC=${al.hi} MQ=${al.lo}`:al&&al.k==='div'?`MQ=${al.q} AC=${al.r}`:'';
+ fit(A[1],A[1].textContent,170,17);fit(A[2],A[2].textContent,170,15);
+ // classes
+ const dst=new Set(),on=new Set();st.fl.flat().forEach(f=>{dst.add(f[1]);on.add(f[0]+'-'+f[1])});
+ if(st.sig.some(x=>/memory/.test(x)))on.add('CU-MEM');if(st.alu)on.add('CU-ALU');
+ for(const k in wireEls)wireEls[k].classList.toggle('on',on.has(k));
+ for(const k in R){R[k].g.classList.toggle('dst',dst.has(k));R[k].g.classList.toggle('chg',rs===st&&(st.ch.includes(k)||(k==='MEM'&&st.wr!==undefined)))}
+}
+function aluShort(a){if(a.k==='add')return `${a.a} + ${a.b} = ${a.r}`;if(a.k==='sub')return `${a.a} − ${a.b} = ${a.r}`;if(a.k==='mul')return `${a.a} × ${a.b} = ${a.r}`;if(a.k==='div')return `${a.a} ÷ ${a.b}`;if(a.k==='sh')return `${a.a} ${a.l?'<<':'>>'} 1 = ${a.r}`;return `${a.t} ${a.a} = ${a.r}`}
+
+function panels(){
+ const st=S[i],s=st.s;
+ // narration
+ const ph=$('ph');ph.className='ph '+st.ph;ph.textContent={ready:'Ready',fetch:'Fetch',decode:'Decode',execute:'Execute',halt:'Stopped'}[st.ph];
+ $('rt').textContent=st.rt;$('ex').textContent=st.ex;
+ $('cnt').textContent=`Step ${i} of ${S.length-1}`;
+ const at=st.cur&&P.at.get(st.cur);const h=st.cur?halves(P.mem.get(parseInt(st.cur))??0n)[st.cur.endsWith('R')?1:0]:null;
+ $('cur').textContent=st.cur&&st.ph!=='ready'?`word ${parseInt(st.cur)}, ${st.cur.endsWith('R')?'right':'left'} half`:'';
+ $('prog').firstChild.style.width=(S.length>1?i/(S.length-1)*100:0)+'%';
+ $('bPlay').textContent=playing?'Pause':i>=S.length-1?'Replay':'Play';
+ // python + bytecode
+ const pyi=at&&st.ph!=='ready'?at.py:null;
+ document.querySelectorAll('#pyL .ln').forEach(d=>d.classList.toggle('on',+d.dataset.py===pyi&&pyi!==null));
+ if(P.py){const line=pyi!==null&&pyi!==undefined?P.py[pyi]:null;
+  if(!line){$('bcL').innerHTML=`<p class="hint">${st.ph==='ready'?'Press Play: the bytecode for each Python line appears here as the CPU reaches it.':'This step belongs to the final HALT, which Python adds as the end of the program.'}</p>`;$('stk').innerHTML=''}
+  else{const hi=at.bc||[];$('bcL').innerHTML=`<p class="hint" style="margin-bottom:6px">${esc(line.text.trim())}</p>`+line.bc.map((b,j)=>`<div class="ln${hi.includes(j)?' on':''}">${esc(b.t)}</div>`).join('')+(line.note?`<p class="hint" style="margin-top:6px">${esc(line.note)}</p>`:'');
+   const last=hi.length?line.bc[Math.max(...hi)]:null;$('stk').innerHTML=last?(last.st.length?last.st.map(v=>`<div>${esc(v)}</div>`).join(''):'<em>stack empty</em>')+'<em>value stack (top is up)</em>':''}
+  const notes=P.py.filter(l=>l.text.trim().startsWith('print'));if(notes.length&&st.ph==='halt'&&!line){$('bcL').innerHTML+=`<p class="hint">${esc(notes[0].note)}</p>`}
+ }else{$('bcL').innerHTML='<p class="hint">No Python source, so no bytecode. The assembly you wrote is already the machine level.</p>';$('stk').innerHTML=''}
+ // ias words
+ document.querySelectorAll('#iasL span[data-k]').forEach(sp=>{const k=sp.dataset.k,a=parseInt(k);const v=s.mem.get(a)??0n;sp.textContent=full(halves(v)[k.endsWith('R')?1:0]);sp.classList.toggle('on',k===st.cur&&st.ph!=='ready')});
+ document.querySelectorAll('#iasL span[data-m]').forEach(sp=>{const a=+sp.dataset.m;sp.textContent=String(sgn(s.mem.get(a)??0n))+(lbl(a)?'  '+lbl(a):'');sp.classList.toggle('on',st.act===a&&st.ph!=='fetch')});
+ // flowchart
+ for(const k in FE)FE[k].classList.toggle('on',k===st.node);
+ // bits table
+ const BR=[['PC',12],['MAR',12],['IR',8],['IBR',20],['MBR',40],['AC',40],['MQ',40]];
+ $('bits').innerHTML='<tr><th>Reg.</th><th>Bits</th><th>Value</th></tr>'+BR.map(([k,n])=>{const v=s[k];let b;
+  if(v===null||v===undefined)b='–';else if(k==='MBR')b=wordBits(v,s.MBRk);else if(k==='IBR'){const x=bin(v,20);b=`<i class="f3">${x.slice(0,8)}</i> <i class="f4">${x.slice(8)}</i>`}
+  else if(k==='IR')b=`<i class="f1">${bin(v,8)}</i>`;else if(k==='AC'||k==='MQ')b=wordBits(v,'num');else b=bin(v,n);
+  const val=k==='MBR'&&v!==null?meaning(v,s.MBRk):Array.isArray(regTxt(s,k))?'':regTxt(s,k);
+  return `<tr><td><b>${k}</b><br><span class="hint">${n} bits</span></td><td class="bits${st.ch.includes(k)?' c':''}">${b}</td><td class="m${st.ch.includes(k)?' c':''}">${esc(val)}</td></tr>`}).join('');
+ // ALU panel
+ const la=[...S.slice(0,i+1)].reverse().find(x=>x.alu);$('alu').innerHTML='<h3>Inside the ALU</h3>'+(la?aluPanel(la.alu,la===st):'<p class="hint">No arithmetic yet. When an ADD, SUB, MUL, DIV or shift runs, the ALU shows its work here in binary.</p><p>Numbers are 40-bit two’s complement. Operands come from AC, MQ and MBR; results go back to AC, and to MQ for wide results.</p>');
+ // memory table
+ $('mem').innerHTML='<tr><th>Word</th><th>Name</th><th>Contents (40 bits)</th><th>Meaning</th></tr>'+memRows(s).map(a=>{const k=P.kind.get(a)||'num',v=s.mem.get(a)??0n;
+  return `<tr class="${a===st.act&&a!==st.wr?'on':''}"><td class="m"><b>${a}</b></td><td>${esc(lbl(a)||(k==='ins'?'program':''))}</td><td class="bits${a===st.wr?' c':''}">${wordBits(v,k)}</td><td class="m${a===st.wr?' c':''}">${esc(meaning(v,k))}</td></tr>`}).join('');
+ // log
+ const short2=(s,k)=>{const v=s[k];if(v===null||v===undefined)return '–';if(k==='MBR')return s.MBRk==='ins'?halves(v).map(h=>BY[h>>12]?.n||'?').join('|'):String(sgn(v));if(k==='IR')return BY[v]?.n||'?';if(k==='IBR')return short(v);if(k==='AC'||k==='MQ')return String(sgn(v));return String(v)};
+ const K=['PC','MAR','MBR','IR','IBR','AC','MQ'];
+ $('log').innerHTML='<tr><th>#</th><th>Phase</th><th>Transfer</th>'+K.map(k=>`<th>${k}</th>`).join('')+'</tr>'+S.slice(0,i+1).map((x,j)=>`<tr data-i="${j}" class="${j===i?'on':''}"><td>${j}</td><td>${x.ph}</td><td class="m">${esc(x.rt)}</td>${K.map(k=>`<td class="m${x.ch.includes(k)?' c':''}">${esc(short2(x.s,k))}</td>`).join('')}</tr>`).join('');
+ const lw=$('log').parentElement;lw.scrollTop=lw.scrollHeight;
+ ladder();tlNow();
+ // inspector
+ inspect(pinned||[...(st.fl.flat().map(f=>f[1]))].pop()||null);
+}
+function aluPanel(a,now){
+ const tag=now?'':'<p class="hint">Last operation (earlier step)</p>';
+ if(a.k==='add'||a.k==='sub'){
+  let n=8;for(const w of [8,16,24,32,40]){const lim=1n<<BigInt(w-1);if([a.a,a.b,a.r,-a.b].every(v=>v>=-lim&&v<lim)){n=w;break}n=w}
+  const m=(1n<<BigInt(n))-1n;const x=(a.a%(1n<<BigInt(n))+(1n<<BigInt(n)))&m;const yv=a.k==='add'?a.b:-a.b;const y=(yv%(1n<<BigInt(n))+(1n<<BigInt(n)))&m;
+  const sum=(x+y)&m;let c=0n,cs=[];for(let k=0;k<n;k++){const bx=(x>>BigInt(k))&1n,by=(y>>BigInt(k))&1n;cs[k]=c;c=(bx+by+c)>>1n}
+  const xb=bin(x,n),yb=bin(y,n),sb=bin(sum,n),cb=cs.slice().reverse().map(String).join('');
+  const row=(l,s,cl='')=>`<tr class="${cl}"><th>${l}</th>${[...s].map(ch=>`<td>${ch}</td>`).join('')}</tr>`;
+  return tag+`<div class="big">${a.a} ${a.k==='add'?'+':'−'} ${a.b} = ${a.r}</div>`+(a.k==='sub'?`<p>Subtraction is addition of the two’s complement: the ALU adds ${a.a} and ${-a.b}.</p>`:'<p>The ALU adds bit by bit from the right, passing a carry to the next column.</p>')+
+   `<div class="scroll"><table class="add"><tr><th>bit</th>${[...Array(n)].map((_,k)=>`<td class="hint">${n-1-k}</td>`).join('')}</tr>${row('carry',cb).replace(/<td>1<\/td>/g,'<td class="k">1</td>')}${row('AC',xb)}${row(a.k==='add'?'MBR':'−MBR',yb)}${row('sum',sb,'sum')}</table></div>`+
+   `<p class="hint" style="margin-top:8px">Shown on the low ${n} bits. The real IAS adds all 40 bits at once; the higher bits ${a.r<0n?'are all 1 (negative number)':'are all 0'}. IAS branch instructions test only the sign of AC.</p>`}
+ if(a.k==='mul')return tag+`<div class="big">${a.a} × ${a.b} = ${a.r}</div><p>Two 40-bit numbers can give an 80-bit product, so the result fills the AC:MQ pair.</p><table><tr><th>AC (high 40 bits)</th><th>MQ (low 40 bits)</th></tr><tr><td class="m">${a.hi}</td><td class="m">${a.lo}</td></tr></table><p class="hint" style="margin-top:8px">A small product fits entirely in MQ, which is why the program follows MUL with LOAD MQ.</p>`;
+ if(a.k==='div')return tag+`<div class="big">${a.a} ÷ ${a.b} = ${a.q} r ${a.r}</div><p>The dividend comes from AC and the divisor from MBR. The quotient goes to MQ and the remainder stays in AC.</p><table><tr><th>MQ (quotient)</th><th>AC (remainder)</th></tr><tr><td class="m">${a.q}</td><td class="m">${a.r}</td></tr></table>`;
+ if(a.k==='sh'){const n=16;return tag+`<div class="big">${a.a} → ${a.r}</div><p>${a.l?'Shift left: every bit moves one place left and a 0 enters on the right, which doubles the number.':'Shift right: every bit moves one place right, which halves the number (the sign bit is kept).'}</p><div class="bits">${bin(u40(a.a),n)}<br>${bin(u40(a.r),n)}</div><p class="hint">Low 16 bits shown.</p>`}
+ return tag+`<div class="big">${a.t} ${a.a} = ${a.r}</div><p>The ALU changes the sign or takes the absolute value on the way from MBR to AC.</p>`;
+}
+function inspect(k){const box=$('insp');if(!k||!C[k]){box.innerHTML='<h3>Components</h3><p class="hint">Click any box in the diagram to see what it holds, where its data comes from and where it goes.</p>';return}
+ const c=C[k];box.innerHTML=`<h3>${esc(c.name)}<small>${esc(c.bits)}</small></h3><dl><dt>Holds</dt><dd>${esc(c.holds)}</dd><dt>From</dt><dd>${esc(c.from)}</dd><dt>To</dt><dd>${esc(c.to)}</dd></dl><p class="pic">${esc(c.pic)}</p>${pinned?'<p class="hint" style="margin-top:8px">Pinned. Click the box again to follow each step instead.</p>':''}`;const xb=document.createElement('button');xb.className='x';xb.textContent='Close';xb.onclick=()=>pin(pinned);if(pinned)box.querySelector('h3').before(xb)}
+function pin(k){pinned=pinned===k?null:k;$('stage').classList.toggle('pinned',!!pinned);for(const q in R)R[q].g.classList.toggle('spot',q===pinned);inspect(pinned||k)}
+
+/* ---------- animation ---------- */
+function centre(k){const c=C[k];return [c.x+c.w/2,c.y+c.h/2]}
+function pathFor(f){const k=f[0]+'-'+f[1];if(WIRES[k])return WIRES[k];return null}
+function animate(st,dur,done){
+ cancelAnim();const stages=st.fl.filter(s=>s.length);if(!stages.length||RM.matches||dur<60){done();return}
+ const per=dur/stages.length;const t0=performance.now();let toks=[];
+ const mk=(f)=>{const p=pathFor(f);const g=el('g',{class:'tk'},tokL);let lab=String(f[2]);if($('binv').checked&&/^-?\d+$/.test(lab)){const v=BigInt(lab);lab=v<0n?bin(u40(v),40).replace(/^1+(?=1)/,'1…'):v.toString(2)}lab=lab.slice(-18);const w=lab.length*9+16;
+  el('rect',{x:-w/2,y:-13,width:w,height:26,rx:13},g);const t=el('text',{x:0,y:5,'text-anchor':'middle','font-size':14},g);t.textContent=lab;
+  if(!p){const [x,y]=centre(f[0]);g.setAttribute('transform',`translate(${x},${y-40})`)}
+  let L=0;const seg=[];if(p)for(let j=1;j<p.length;j++){const d=Math.hypot(p[j][0]-p[j-1][0],p[j][1]-p[j-1][1]);seg.push(d);L+=d}
+  return {g,p,seg,L}};
+ let si=-1;
+ const frame=now=>{const t=(now-t0)/per;const s2=Math.min(Math.floor(t),stages.length-1);
+  if(s2!==si){toks.forEach(x=>x.g.remove());toks=stages[s2].map(mk);si=s2}
+  const u=Math.min(1,t-s2);const e=u<.5?2*u*u:1-((-2*u+2)**2)/2;
+  for(const tk of toks){if(!tk.p)continue;let d=e*tk.L,j=0;while(j<tk.seg.length-1&&d>tk.seg[j]){d-=tk.seg[j];j++}
+   const a=tk.p[j],b=tk.p[j+1],r=tk.seg[j]?d/tk.seg[j]:1;tk.g.setAttribute('transform',`translate(${a[0]+(b[0]-a[0])*r},${a[1]+(b[1]-a[1])*r})`)}
+  if(t<stages.length)anim=requestAnimationFrame(frame);else{toks.forEach(x=>x.g.remove());anim=null;done()}};
+ anim=requestAnimationFrame(frame);
+}
+function cancelAnim(){if(anim)cancelAnimationFrame(anim);anim=null;tokL.innerHTML=''}
+
+/* ---------- layer ladder ---------- */
+let ladPrev=[];
+function ladder(){const st=S[i],s=st.s;const at=st.cur&&P.at.get(st.cur);const live=st.ph!=='ready';
+ const pyl=P.py&&at&&live&&at.py!==null&&at.py!==undefined?P.py[at.py]:null;
+ const w=st.cur?parseInt(st.cur):null,hf=st.cur&&st.cur.endsWith('R')?1:0;
+ const h=w!==null&&live?halves(s.mem.get(w)??0n)[hf]:null;
+ const bits=[];
+ st.ch.forEach(k=>{const v=s[k];if(v===null||v===undefined){bits.push(`<b>${k}</b> emptied`);return}
+  let b;if(k==='MBR')b=s.MBRk==='ins'?wordBits(v,'ins'):sbin(sgn(v));else if(k==='IBR'){const x=bin(v,20);b=`<i class="f3">${x.slice(0,8)}</i> <i class="f4">${x.slice(8)}</i>`}else if(k==='IR')b=`<i class="f1">${bin(v,8)}</i>`;else if(k==='PC'||k==='MAR')b=bin(v,12);else b=sbin(sgn(v));
+  bits.push(`<b>${k}</b> <span class="bits">${b}</span>`)});
+ if(st.wr!==undefined)bits.push(`<b>M(${st.wr})</b> <span class="bits">${sbin(sgn(s.mem.get(st.wr)??0n))}</span>`);
+ const R6=[
+  ['Python',pyl?esc(pyl.text.trim()):P.py?(live?'(end of program: HALT)':'not started'):'written directly in assembly',!!pyl],
+  ['Bytecode',pyl?pyl.bc.map((b,j)=>(at.bc||[]).includes(j)?`<b>${esc(b.t)}</b>`:`<span style="opacity:.5">${esc(b.t)}</span>`).join('<br>'):'none',!!pyl],
+  ['IAS instruction',h!==null?`${esc(full(h))} <span class="hint">· word ${w}, ${hf?'right':'left'} half</span><br><span class="bits"><i class="f${hf?3:1}">${bin(h>>12,8)}</i> <i class="f${hf?4:2}">${bin(h&4095,12)}</i></span>`:'waiting for the first fetch',h!==null],
+  ['Cycle phase',`${{ready:'ready',fetch:'fetch',decode:'decode',execute:'execute',halt:'stopped'}[st.ph]} · ${esc(FN[st.node]?.t.join(' ')||'')}`,live],
+  ['Register transfer',esc(st.rt),live],
+  ['Bits that moved',bits.length?bits.join('<br>'):'nothing changed',bits.length>0]];
+ const V=['compiles to','is packed into memory as','runs in the','as the transfer','which moves these bits'];
+ $('lad').innerHTML=R6.map((r,j)=>(j?`<div class="arr">${V[j-1]}</div>`:'')+`<div class="rung${r[2]?' on':' off'}${r[2]&&ladPrev[j]!==r[1]?' new':''}"><small>${j+1} · ${r[0]}</small><span class="m">${r[1]}</span></div>`).join('');
+ ladPrev=R6.map(r=>r[1]);
+}
+const sbin=v=>{const b=bin(u40(v),40);const t=v<0n?b.replace(/^1+(?=1)/,'1…'):b.replace(/^0+(?=.)/,'');return (v<0n?'':'0…')+t+` (${v})`};
+/* ---------- timeline ---------- */
+let tlSegs=[];
+function buildTL(){const G=[];S.forEach((st,j)=>{const p=S[j-1];if(!G.length||st.cur!==p.cur||(st.ph==='fetch'&&p.ph!=='fetch'&&p.ph!=='ready'))G.push({a:j,n:[],lab:''});const g=G[G.length-1];g.n.push(j);if(st.dec!==undefined)g.lab=short((st.dec<<12)|(st.s.MAR??0))});
+ G.forEach(g=>{if(!g.lab)g.lab=g.a===0?'start':S[g.a].ph==='halt'?'stop':'…'});
+ $('tl').innerHTML=G.map(g=>`<div class="grpT" style="flex:${g.n.length} 1 0" data-a="${g.a}" title="${esc(g.lab)}"><div>${g.n.map(j=>`<i class="s ${S[j].ph}" data-i="${j}" title="Step ${j}: ${esc(S[j].rt)}"></i>`).join('')}</div><span>${esc(g.lab)}</span></div>`).join('');
+ tlSegs=[...$('tl').querySelectorAll('i')];
+ $('tl').style.minWidth='';ladPrev=[];
+}
+function tlNow(){tlSegs.forEach(e=>e.classList.toggle('now',+e.dataset.i===i));document.querySelectorAll('.grpT').forEach(g=>g.classList.toggle('cur',!!g.querySelector('.now')));
+ const n=tlSegs[i];if(n){const w=$('tl');const l=n.offsetLeft-w.offsetLeft;if(l<w.scrollLeft||l>w.scrollLeft+w.clientWidth-20)w.scrollLeft=l-w.clientWidth/2}}
+$('tl').addEventListener('click',e=>{const t=e.target.closest('i[data-i]');if(t){stop();clearQuiz();go(+t.dataset.i,false)}});
+/* ---------- predict mode ---------- */
+let asked=-1,score={ok:0,n:0},resume=false;
+const NAMES={MEM:'Memory',MAR:'MAR',MBR:'MBR',PC:'PC',IR:'IR',IBR:'IBR',AC:'AC',MQ:'MQ',ALU:'ALU'};
+const dest=st=>{const d=st.fl.flat().map(f=>f[1]).filter(k=>k!=='CU');return d.length?d[d.length-1]:null};
+function clearQuiz(){$('quiz').hidden=true;$('quiz').innerHTML=''}
+function showScore(){$('score').textContent=$('predict').checked&&score.n?`${score.ok} / ${score.n}`:''}
+function advance(){const n=i+1;if(n>=S.length)return false;const st=S[n];
+ if($('predict').checked&&asked!==n&&dest(st)){ask(n);return false}
+ clearQuiz();go(n,true);return true}
+function ask(n){resume=playing;stop();const st=S[n],ok=dest(st);const cur=S[i];
+ const pool=Object.keys(NAMES).filter(k=>k!==ok).sort(()=>Math.random()-.5).slice(0,3);const opts=[ok,...pool].sort(()=>Math.random()-.5);
+ const ins=cur.s.IR!==null&&BY[cur.s.IR]&&cur.ph!=='fetch'?` while running ${BY[cur.s.IR].m.replace('X',cur.s.MAR)}`:'';
+ const q=$('quiz');q.hidden=false;let first=true;
+ q.innerHTML=`<p>Predict step ${n} (${st.ph} phase${esc(ins)}): which part receives data next?</p><div class="opts">${opts.map(k=>`<button data-k="${k}">${NAMES[k]}</button>`).join('')}</div>`;
+ q.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.k===ok){if(first)score.ok++;score.n+=first?1:0;b.classList.add('good');showScore();asked=n;
+   q.querySelector('p').textContent=`${first?'Right!':'Yes.'} ${st.rt}`;q.querySelectorAll('button').forEach(x=>x.disabled=true);
+   go(n,true);if(resume){playing=true;$('bPlay').textContent='Pause';timer=setTimeout(tick,dur()+600)}}
+  else{if(first){score.n++;first=false;showScore()}b.classList.add('bad');b.disabled=true;q.querySelector('p').textContent=`Not ${NAMES[b.dataset.k]}. Hint: ${hint(st)} Try again.`}})}
+function hint(st){const f=st.fl.flat()[0];if(!f)return '';return st.ph==='fetch'?'During fetch, data heads toward the registers that hold the next instruction.':st.ph==='decode'?'Decoding happens in the control unit.':/memory|MBR ← M/.test(st.sig.join())?'Memory always talks to the CPU through one register.':`It starts from ${NAMES[f[0]]||f[0]}.`}
+$('predict').onchange=()=>{score={ok:0,n:0};asked=-1;clearQuiz();showScore()};
+$('binv').onchange=()=>{};
+/* ---------- navigation ---------- */
+const SPD=[2800,2000,1300,850,450];
+const dur=()=>SPD[$('speed').value-1];
+function go(n,an){n=Math.max(0,Math.min(S.length-1,n));const prev=S[i];const fwd=an&&n===i+1;i=n;
+ if(fwd){draw(S[i],prev);panelsSoft();animate(S[i],dur()*0.6,()=>{draw(S[i],S[i]);panels()})}
+ else{cancelAnim();draw(S[i],S[i]);panels()}
+ save()}
+function panelsSoft(){ladder();tlNow();const st=S[i];$('cnt').textContent=`Step ${i} of ${S.length-1}`;$('prog').firstChild.style.width=(S.length>1?i/(S.length-1)*100:0)+'%';const ph=$('ph');ph.className='ph '+st.ph;ph.textContent={ready:'Ready',fetch:'Fetch',decode:'Decode',execute:'Execute',halt:'Stopped'}[st.ph];$('rt').textContent=st.rt;$('ex').textContent=st.ex;for(const k in FE)FE[k].classList.toggle('on',k===st.node)}
+function play(){clearQuiz();if(i>=S.length-1)go(0,false);playing=true;$('bPlay').textContent='Pause';tick()}
+function tick(){clearTimeout(timer);if(!playing)return;if(i>=S.length-1){stop();return}if(advance())timer=setTimeout(tick,dur())}
+function stop(){playing=false;clearTimeout(timer);$('bPlay').textContent=i>=S.length-1?'Replay':'Play'}
+$('bPlay').onclick=()=>playing?(stop(),panels()):play();
+$('bStep').onclick=()=>{stop();if($('quiz').hidden||asked===i)advance()};
+$('bBack').onclick=()=>{stop();clearQuiz();go(i-1,false)};
+$('bReset').onclick=()=>{stop();clearQuiz();asked=-1;go(0,false)};
+$('speed').oninput=()=>save();
+$('log').addEventListener('click',e=>{const r=e.target.closest('tr[data-i]');if(r){stop();go(+r.dataset.i,false)}});
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.closest?.('.comp'))return;
+ if(e.key==='ArrowRight'){e.preventDefault();$('bStep').click()}else if(e.key==='ArrowLeft'){e.preventDefault();$('bBack').click()}
+ else if(e.key===' '&&e.target===document.body){e.preventDefault();$('bPlay').click()}else if(e.key==='Home'){$('bReset').click()}});
+
+/* ---------- editor ---------- */
+function setMode(m){mode=m;$('tPy').setAttribute('aria-selected',m==='py');$('tAsm').setAttribute('aria-selected',m==='asm');srcPy.hidden=m!=='py';srcAsm.hidden=m!=='asm';$('asmHelp').hidden=m!=='asm';save()}
+$('tPy').onclick=()=>setMode('py');$('tAsm').onclick=()=>setMode('asm');
+$('bRun').onclick=()=>{if(load(mode)){document.getElementById('stage').scrollIntoView({behavior:RM.matches?'auto':'smooth'});setTimeout(play,RM.matches?0:500)}};
+$('bUndo').onclick=()=>{srcPy.value=lastGood.py;srcAsm.value=lastGood.asm;$('err').textContent='';save()};
+srcPy.oninput=srcAsm.oninput=()=>save();
+$('preset').onchange=e=>{const p=PRE[e.target.value];if(!p)return;if(p.py){srcPy.value=p.py;setMode('py');load('py')}else{srcAsm.value=p.asm;setMode('asm');load('asm')}e.target.value=''};
+$('isa').innerHTML='<thead><tr><th>Opcode</th><th>Instruction</th><th>What it does</th></tr></thead><tbody>'+OPS.map(o=>`<tr data-m="${esc(o.m.replace('−','-').replace('X','500').replace(',500,',',1,'))}"><td class="m">${bin(o.op,8)}</td><td class="m"><b>${esc(o.m)}</b></td><td>${esc(o.d)}</td></tr>`).join('')+'</tbody>';
+$('isa').addEventListener('click',e=>{const r=e.target.closest('tr[data-m]');if(!r)return;setMode('asm');let t=r.dataset.m;if(/JUMP/.test(t))t=t.replace(/M\(500/,'M(1');
+ const p=srcAsm.selectionStart??srcAsm.value.length;const v=srcAsm.value;const pre=v.slice(0,p)+(p&&v[p-1]!=='\n'?'\n':'');srcAsm.value=pre+t+'\n'+v.slice(p);srcAsm.focus();srcAsm.selectionStart=srcAsm.selectionEnd=pre.length+t.length+1;save()});
+
+/* ---------- component cards ---------- */
+$('cards').innerHTML=Object.keys(C).map(k=>{const c=C[k];return `<div class="cc" data-k="${k}" tabindex="0" role="button"><h3>${esc(k==='MEM'?'Memory':k==='CU'?'Control unit':k)}<small>${esc(c.name)} · ${esc(c.bits)}</small></h3><p>${esc(c.holds)}</p><p><b>From</b> ${esc(c.from)}</p><p><b>To</b> ${esc(c.to)}</p><p class="pic">${esc(c.pic)}</p></div>`}).join('');
+$('cards').addEventListener('click',e=>{const d=e.target.closest('.cc');if(!d)return;pinned=null;pin(d.dataset.k);$('stage').scrollIntoView({behavior:RM.matches?'auto':'smooth'})});
+$('cards').addEventListener('keydown',e=>{if(e.key==='Enter'){const d=e.target.closest('.cc');if(d)d.click()}});
+
+/* ---------- guided tour ---------- */
+const firstIdx=f=>Math.max(0,S.findIndex(f));
+const TOUR=[
+ {sel:'#pyCol',t:'Layer 1 · Python',x:'This is the program as a programmer writes it. Each assignment like a = 5 makes a value and binds a name to it; c = a + b looks up a and b, adds them and binds c to the result. Everything below is this same program, one layer further down.',go:()=>firstIdx(s=>s.ph==='execute')},
+ {sel:'#bcCol',t:'Layer 2 · Bytecode',x:'Python compiles each line to bytecode and runs it on a value stack. LOAD_NAME pushes a value, BINARY_OP pops two and pushes the result, STORE_NAME pops it into a name. BINARY_OP is where the CPU’s ADD instruction finally runs.',go:()=>firstIdx(s=>s.alu)},
+ {sel:'#iasCol',t:'Layer 3 · IAS instructions in memory',x:'The same job as machine words. Each 40-bit word packs two 20-bit instructions, left and right. Data words such as 500 and 501 sit in the same memory as the program: that is the stored-program idea.',go:()=>0},
+ {sel:'#memPanel',t:'Layer 3 · The memory map in binary',x:'Every instruction is an 8-bit opcode plus a 12-bit address. LOAD is 00000001 and ADD is 00000101; address 500 is 000111110100. Data words are plain 40-bit two’s complement numbers.',go:()=>0},
+ {sel:'#dp',t:'Layer 4 · Inside the CPU',x:'The CPU is the control unit, the ALU and seven registers, wired to main memory. MAR and MBR are the memory interface; PC, IR and IBR handle control; AC and MQ hold data for the ALU.',go:()=>0},
+ ...['MEM','MAR','MBR','PC','IR','IBR','AC','MQ','CU','ALU'].map(k=>({comp:k,t:`Component · ${C[k].name}`,x:`${C[k].holds} It is loaded from ${C[k].from.replace(/\.$/,'')}, and read by ${C[k].to.replace(/^([A-Z])(?=[a-z])/,c=>c.toLowerCase()).replace(/\.$/,'')}. ${C[k].pic}`})),
+ {sel:'#bitsPanel',t:'Layer 5 · The word is split',x:'One memory read fills MBR with two instructions. The left opcode (green) goes to IR, the left address to MAR, and the whole right instruction (pink) is parked in IBR, ready for the next cycle without another memory read.',go:()=>firstIdx(s=>s.split)},
+ {sel:'#flowCol',t:'Layer 6 · The fetch–execute loop',x:'The control unit runs this loop forever. If IBR already holds an instruction it skips the memory read; otherwise it fetches a new word through MAR and MBR. After the right-hand instruction, PC ← PC + 1.',go:()=>firstIdx(s=>s.node==='ibr')},
+ {sel:'#alu',t:'Layer 7 · The ALU adds in binary',x:'The ALU works on all 40 bits in parallel, adding bit by bit with carries. Subtraction is addition of the two’s complement.',go:()=>firstIdx(s=>s.alu)},
+ {sel:'#ladder',t:'Side by side: one step through every layer',x:'This panel follows each step down the layers at once: the Python line, its bytecode, the 20-bit IAS instruction, the phase of the cycle, the register transfer and the exact bits that moved. A rung flashes pink when it changes.',go:()=>firstIdx(s=>s.alu)},
+ {sel:'.a-tl',t:'The timeline',x:'Every step as a coloured block: green is fetch, pink is decode, black is execute. Blocks are grouped by instruction, so you can see that an instruction from IBR skips the memory read. Click any block to jump there.',go:()=>firstIdx(s=>s.alu)},
+ {sel:'.tgs',t:'Test yourself',x:'Turn on Predict mode and the machine stops before each step to ask which part receives data next. Your score is kept as you go. Binary mode shows the moving values as bit patterns.',go:()=>0},
+ {sel:'#stage',t:'Now watch it run',x:'The machine now runs the program one register transfer at a time. Use Step and Back to go at your own pace, click any box to read about it, or write a new program below.',go:()=>0,end:1}
+];
+let tI=0,tOn=false,tPause=false,tTimer=null,tStart=0,tLen=0;
+const tb=$('tbar').firstChild;
+function tourShow(){const t=TOUR[tI];document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));for(const q in R)R[q].g.classList.remove('spot');
+ stop();if(t.go)go(t.go(),false);
+ let target;if(t.comp){pinned=null;R[t.comp].g.classList.add('spot');inspect(t.comp);target=$('dp')}else{target=document.querySelector(t.sel);target.classList.add('spot')}
+ target.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:t.comp||t.sel==='#dp'||t.sel==='#stage'?'start':'center'});
+ $('tT').textContent=t.t;$('tX').textContent=t.x;$('tN').textContent=`${tI+1} / ${TOUR.length}`;
+ tLen=4500+t.x.length*42;tStart=performance.now();clearTimeout(tTimer);if(!tPause)tTimer=setTimeout(tourNext,tLen);
+}
+function tourNext(){if(TOUR[tI].end){tourClose();play();return}tI=Math.min(TOUR.length-1,tI+1);tourShow()}
+function tourClose(){tOn=false;clearTimeout(tTimer);$('tour').classList.remove('open');document.querySelectorAll('.spot').forEach(e=>e.classList.remove('spot'));for(const q in R)R[q].g.classList.remove('spot');inspect(null)}
+function bar(){if(!tOn)return;const f=tPause?null:Math.min(1,(performance.now()-tStart)/tLen);if(f!==null)tb.style.width=f*100+'%';requestAnimationFrame(bar)}
+$('tourBtn').onclick=()=>{tOn=true;tI=0;tPause=false;$('tPause').textContent='Pause';$('tour').classList.add('open');tourShow();bar()};
+$('tNext').onclick=()=>tourNext();
+$('tPrev').onclick=()=>{tI=Math.max(0,tI-1);tourShow()};
+$('tPause').onclick=()=>{tPause=!tPause;$('tPause').textContent=tPause?'Resume':'Pause';if(tPause)clearTimeout(tTimer);else{tStart=performance.now();tTimer=setTimeout(tourNext,tLen)}};
+$('tClose').onclick=tourClose;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tOn)tourClose()});
+
+/* ---------- fit to screen ---------- */
+const topRO=new ResizeObserver(()=>document.documentElement.style.setProperty('--toph',$('top').offsetHeight+'px'));topRO.observe($('top'));
+/* ---------- persistence ---------- */
+let ready=false;
+function state(){return {mode,py:srcPy.value,asm:srcAsm.value,run:lastGood,step:i,speed:+$('speed').value}}
+function save(){if(!ready)return;try{localStorage.setItem('ias-vis',JSON.stringify(state()))}catch(e){}}
+window.claude?.hot?.snapshot?.(()=>state());
+function start(d){
+ if(!d||!d.py){try{d=JSON.parse(localStorage.getItem('ias-vis')||'null')}catch(e){d=null}}
+ srcPy.value=d?.run?.py??PRE[0].py;srcAsm.value=d?.run?.asm??'';
+ const m=d?.run?.m==='asm'&&d.run.asm?'asm':'py';
+ if(d?.speed)$('speed').value=d.speed;
+ if(!load(m,true)){srcPy.value=PRE[0].py;load('py',true)}
+ if(d){srcPy.value=d.py??srcPy.value;srcAsm.value=d.asm??srcAsm.value}
+ setMode(d?.mode||'py');
+ ready=true;go(Math.min(d?.step||0,S.length-1),false);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script>
+</body>
+</html>

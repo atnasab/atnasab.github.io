@@ -102,6 +102,13 @@ h3 { font-size: 17px; font-weight: 600; }
 .card p { margin: 0; font-size: 15px; color: var(--mut); }
 .card .pl { margin-top: auto; }
 
+.card.anim { color: var(--ink); padding: 0 0 20px; overflow: hidden; transition: border-color .15s; }
+.card.anim > *:not(img) { margin-left: 20px; margin-right: 20px; }
+.card.anim img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--line); display: block; }
+.card.anim:hover { text-decoration: none; border-color: var(--acc); }
+.card.anim .cc { font-size: 13px; }
+.card.anim:hover h3, .card.anim .go { color: var(--acc); }
+
 /* blog */
 .posts { list-style: none; padding: 0; margin: 0; }
 .posts > li { padding: 20px 0; border-bottom: 1px solid var(--line); }
