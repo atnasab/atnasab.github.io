@@ -1,0 +1,19 @@
+[
+  {
+    "group": "Computer architecture",
+    "items": [
+      {
+        "title": "IAS machine visualizer",
+        "text": "Step through von Neumann's IAS computer one register transfer at a time. Students type a line of Python or IAS assembly and watch it move through memory, the registers, the control unit and the ALU, with a guided layer-by-layer tour and a predict-the-next-step quiz.",
+        "image": "animations/ias/preview.png",
+        "href": "animations/ias/",
+        "course": "Computer Architecture and Design",
+        "tags": [
+          "IAS machine",
+          "Fetch–execute cycle",
+          "Interactive"
+        ]
+      }
+    ]
+  }
+]

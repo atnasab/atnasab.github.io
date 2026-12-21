@@ -13,6 +13,7 @@ It is a plain static site with no build step. Every page is drawn in the browser
 | `projects.html` | `projects.json` |
 | `teaching.html`, `course.html?c=<slug>` | `courses.json` and `courses/<slug>/course.json` |
 | `blog.html`, `post.html?p=<slug>` | `posts.json` and `blog/<slug>.md` |
+| `animations.html` | `animations.json`; each animation is a self-contained page in `animations/<slug>/` |
 | `cv.html` | `cv.json`, plus `site.json` and `publications.json` |
 | `404.html` | Static page for missing URLs |
 

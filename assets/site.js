@@ -106,6 +106,22 @@ async function renderProjects() {
     </div></section>`;
 }
 
+// ---------- animations ----------
+async function renderAnimations() {
+  await renderChrome('Animations');
+  const groups = await getJSON('animations.json');
+  $('main').innerHTML = `<section class="sec top"><div class="wrap">
+      <p class="label">Animations</p><h1>See the ideas move.</h1>
+      <p class="lead">Interactive animations I build for my courses. Each one runs in the browser: students can change the input and step through what happens, one layer at a time.</p>
+      ${groups.map(g => `<h2 class="gh">${esc(g.group)}</h2><div class="cards">${g.items.map(a => `<a class="card anim" href="${esc(a.href)}">
+        ${a.image ? `<img src="${esc(a.image)}" alt="" loading="lazy">` : ''}
+        <h3>${esc(a.title)}</h3>${a.course ? `<p class="cc">${esc(a.course)}</p>` : ''}<p>${esc(a.text)}</p>
+        <ul class="chips">${(a.tags || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+        <p class="pl"><span class="go">Open the animation →</span></p>
+      </a>`).join('')}</div>`).join('')}
+    </div></section>`;
+}
+
 // ---------- CV page ----------
 async function renderCV() {
   await renderChrome('CV');
