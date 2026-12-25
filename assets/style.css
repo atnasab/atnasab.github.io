@@ -109,6 +109,9 @@ h3 { font-size: 17px; font-weight: 600; }
 .card.anim .cc { font-size: 13px; }
 .card.anim:hover h3, .card.anim .go { color: var(--acc); }
 
+.card.pic { overflow: hidden; }
+.card.pic img { width: calc(100% + 40px); margin: -20px -20px 6px; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 1px solid var(--line); }
+
 /* blog */
 .posts { list-style: none; padding: 0; margin: 0; }
 .posts > li { padding: 20px 0; border-bottom: 1px solid var(--line); }

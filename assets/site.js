@@ -98,10 +98,10 @@ async function renderProjects() {
   $('main').innerHTML = `<section class="sec top"><div class="wrap">
       <p class="label">Projects</p><h1>Machine learning outside the lab.</h1>
       <p class="lead">Before and alongside research, I have built models that had to work for real users. Research papers are on the <a href="publications.html">publications page</a>.</p>
-      ${groups.map(g => `<h2 class="gh">${esc(g.group)}</h2><div class="cards">${g.items.map(p => `<article class="card">
-        <h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>
+      ${groups.map(g => `<h2 class="gh">${esc(g.group)}</h2><div class="cards">${g.items.map(p => `<article class="card${p.image ? ' pic' : ''}">
+        ${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ''}<h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>
         <ul class="chips">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-        ${(p.links || []).filter(live).length ? `<p class="pl">${p.links.filter(live).map(l => `<a href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)} ↗</a>`).join('')}</p>` : ''}
+        ${(p.links || []).filter(live).length ? `<p class="pl">${p.links.filter(live).map(l => `<a href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)} ${/^https?:/.test(l.href) ? '↗' : '→'}</a>`).join('')}</p>` : ''}
       </article>`).join('')}</div>`).join('')}
     </div></section>`;
 }
