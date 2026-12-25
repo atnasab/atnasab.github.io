@@ -21,6 +21,27 @@
             "href": "flood.html"
           }
         ]
+      },
+      {
+        "title": "Can AI admit it can't see Nepal?",
+        "text": "Three small open vision models look at satellite pictures of Nepal, some hidden by monsoon cloud. Do they say “I cannot tell”? One mostly did, until the wording of the question changed. A pilot checked against land cover maps, not field visits.",
+        "image": "assets/uncertainty/card.jpg",
+        "tags": [
+          "Vision models",
+          "Abstention",
+          "Sentinel-2",
+          "Nepal"
+        ],
+        "links": [
+          {
+            "label": "read the post",
+            "href": "post.html?p=when-ai-cannot-see-nepal"
+          },
+          {
+            "label": "explore the places",
+            "href": "nepal-uncertainty/index.html"
+          }
+        ]
       }
     ]
   },

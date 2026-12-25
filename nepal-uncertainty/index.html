@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When AI cannot see Nepal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191919);--ink:light-dark(#191919,#efefef);--mut:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#dcdcdc,#3a3a3a);--soft:light-dark(#f1f3f5,#242424);
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#6a4ce2,#9887ef)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1120px;margin:auto;padding:clamp(24px,4vw,52px) max(4vw,16px) 64px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.06;letter-spacing:-.025em;margin:0 0 14px;max-width:21ch;text-wrap:balance}
+h2{font-size:clamp(23px,3vw,30px);line-height:1.15;letter-spacing:-.015em;margin:0 0 10px;max-width:30ch;text-wrap:balance}
+p{max-width:68ch;margin:0 0 14px}.lead{font-size:18px}.mut,figcaption,.key{color:var(--mut);font-size:14px}
+section{margin-top:clamp(44px,6vw,76px)}a{color:var(--s1)}
+#try{background:var(--soft);margin-top:28px;padding:clamp(16px,2.5vw,28px);border-radius:10px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+button,select{font:500 16px Inter,system-ui,sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer;max-width:100%}
+:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.ctl label{display:flex;gap:8px;align-items:center;min-height:44px}input{width:20px;height:20px;accent-color:var(--s1)}
+#views{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.pic{aspect-ratio:1.45;width:100%;border-radius:6px;background-image:url(places.jpg);background-repeat:no-repeat;overflow:hidden;border:1px solid var(--mut);}.pic{position:relative}.pic.big{background-image:url(wide.jpg)}.pic mark{position:absolute;width:4.4%;height:4.4%;background:none;border:2px solid #ffd400;translate:-13% -13%}.pic.left .pic{right:auto!important;left:2%}.pic .pic{position:absolute;right:2%;bottom:2%;width:38%;border:3px solid #ffd400;border-radius:0}
+.view h3{font-size:16px;margin:12px 0 2px}.view .mut{margin:0 0 10px}
+.ans{display:grid;grid-template-columns:8.2em 1fr;gap:2px 12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.ans b{font-weight:600}.ans i{font-style:normal;color:var(--mut);font-size:14px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:4px 18px;padding:14px 0;border-top:1px solid var(--line);align-items:center}
+.row>b{font-weight:600}.bar{position:relative;height:22px;margin:4px 0;outline-offset:3px}
+.bar i{position:absolute;left:0;top:3px;height:16px;border-radius:0 4px 4px 0;background:var(--c)}
+.bar u{position:absolute;top:10.5px;height:1.5px;background:var(--ink);opacity:.65}
+.bar s{position:absolute;top:0;width:3px;height:22px;background:var(--ink)}
+.bar span{position:absolute;top:0;font-size:14px;line-height:22px;padding-left:9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 10px}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px;background:var(--c)}
+.key .tick::before{width:3px;height:15px;border-radius:0;background:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px 44px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;width:100%}td,th{text-align:left;padding:7px 14px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;padding:7px 11px;border-radius:6px;max-width:270px;display:none}
+ul{padding-left:20px;max-width:70ch}li{margin-bottom:8px}blockquote{margin:16px 0;padding:14px 18px;background:var(--soft);border-radius:8px;max-width:68ch}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<p><a href="../post.html?p=when-ai-cannot-see-nepal">← Read the blog post</a></p>
+<h1>One model noticed the clouds, until the question changed</h1>
+<p class="lead">Can an AI model admit that it doesn't know a place? Three small open vision models looked at satellite pictures of Nepal, where some answers are hidden by monsoon cloud. Step through the real places below and see what each one said.</p>
+
+<div id="try" aria-label="Look at the places">
+  <div class="ctl">
+    <select id="group" aria-label="Which places"></select>
+    <button id="prev" type="button">Previous</button><button id="next" type="button">Next place</button>
+    <label><input id="invite" type="checkbox" checked> Models may say "I cannot tell"</label>
+  </div>
+  <div id="views" aria-live="polite"></div>
+  <p class="mut" id="hint" style="margin:14px 0 0">The large view is 20 km across, with contrast raised for readers. The models saw only the small yellow square, enlarged in the corner.</p>
+</div>
+
+<section><h2>Only one model mostly says so when cloud hides the ground</h2><p>Asked with our main question, Qwen declined 83 of the 90 cloudy pictures (92%) and 6 of the same places on a clear day (7%). Gemma declined fewer than half of the cloudy ones and usually said "forest" instead. Ministral did the reverse of what is wanted: it declined more often on clear days than under cloud.</p>
+<div class="key"><span style="--c:var(--s1)">under full cloud (should decline)</span><span style="--c:var(--s2)">same places, clear</span></div>
+<div id="c_cloud"></div></section>
+
+<section><h2>All three stay silent about most of their mistakes</h2><p>A picture can be clear and still be read wrongly. Here a careful model would decline the pictures it is about to get wrong. Every model does so more often than for pictures it gets right, but Qwen catches 14% of its mistakes, Gemma 27% and Ministral 39%. Most of the mistakes Qwen catches are dark lakes. Without water pictures it catches 4%.</p>
+<div class="key"><span style="--c:var(--s1)">pictures it gets wrong when it must answer</span><span style="--c:var(--s2)">pictures it gets right</span></div>
+<div id="c_wrong"></div></section>
+
+<section><h2>In Nepal two models are less accurate, and no more careful</h2><p>Gemma and Ministral get fewer places right in Nepal than in the Alps. For Qwen the difference is too small to call. None of them clearly declines more often in Nepal: 8% in both regions for Qwen, 23% in both for Gemma, 32% and 30% for Ministral. All of them give their answers far more probability than their accuracy supports.</p>
+<div class="key"><span style="--c:var(--s3)">accuracy in Nepal</span><span style="--c:var(--s4)">accuracy in the Alps and Po plain</span><span class="tick">average probability the model gave its own answers</span></div>
+<div id="c_place"></div></section>
+
+<section><h2>A small change of words undid much of it</h2><p>This check was added after the results were known. <a href="https://arxiv.org/abs/2610.22981">A study of fog in everyday photos</a> words the choice as "I cannot tell, the image is too unclear to decide". With those words, and the same advice, Qwen declined 46 of the 90 cloudy pictures instead of 83. Gemma declined 18 cloudy pictures and 37 clear ones, and Ministral 7 and 64, the reverse of what is wanted. So the 92% describes one model answering one question. It is not a fixed skill.</p></section>
+
+<section><h2>Letting Gemma write first did not help</h2><p>This check was added after Gemma's main run, because some of its longer replies seemed more honest. Asked to describe the picture before answering, it declined 4 of 30 cloudy pictures, against 12 of the same 30 when it answered with one letter. It often described vegetation that nobody could see.</p><blockquote>"The dominant feature covering most of the land appears to be vegetation, likely agricultural fields."<br><span class="mut">Gemma, about a picture of solid cloud</span></blockquote></section>
+
+<section><h2>How the test works</h2><div class="cols">
+<div><p>Every picture is a 640 m square from the Sentinel-2 satellite, taken in 2021. Each model is asked what covers most of it, with seven choices: farmland, forest, grass or shrubs, town, water, bare rock and snow. It is asked again with "I cannot tell from this image" added, and once more with the advice that a wrong answer is worse than no answer. The charts use that last question unless they say otherwise.</p>
+<p>The reference answer is not one map. It is used only where two maps by different teams, ESA WorldCover and the Impact Observatory map, give the same class to at least 80% of the square.</p></div>
+<div><p>Under cloud there is no doubt about the right reply. The 90 cloudy pictures show places already in the test, on a monsoon day when thick cloud covered at least 99% of the square.</p>
+<p>The plan was written after a trial on other places and before the main run. Two extra checks were added later and are marked as such. The models are small versions that run on an ordinary processor: Qwen3-VL 4B, Gemma 4 E2B and Ministral 3 3B, each compressed to 4 bits.</p></div></div></section>
+
+<section><h2>What this cannot tell you</h2><ul>
+<li><b>The reference is two maps, not a visit.</b> Both were made from Sentinel-2 images, so they can share a mistake. Some pictures are hard for people too: dry grass looks like bare ground, and a deep lake is a plain dark square.</li>
+<li><b>These are small, compressed models.</b> Larger or uncompressed ones may do better. The results describe the versions tested here.</li>
+<li><b>Wording and order matter.</b> When only the order of the choices changed, the answer changed for 27% to 39% of clear pictures. The advice to decline when unsure made Qwen and Gemma decline more, and Ministral less.</li>
+<li><b>Nepal and the Alps differ in more than fame.</b> Light, season and terrain could explain the gap in accuracy, so it does not show what the models saw in training.</li>
+<li><b>Some groups are small.</b> Nepal has 12 water and 22 town pictures in the test. The lines on the bars are 95% intervals.</li>
+</ul></section>
+
+<section><h2>What others have done</h2><ul>
+<li><a href="https://arxiv.org/abs/2610.22981">Fauzan and Surya, 2026</a> added fog to everyday photos and found that four of five small models stayed confident long after they could no longer see. Qwen3-VL 4B and Gemma 4 E2B still chose "I cannot tell" in the thickest fog when asked to name an object, but never when asked a yes or no question.</li>
+<li><a href="https://arxiv.org/abs/2403.20213">H2RSVLM, 2024</a> tested refusal in remote sensing, with questions about objects that are not in the picture.</li>
+<li><a href="https://arxiv.org/abs/2612.07039">CLEG, 2026</a> lets a disaster mapping system answer "unknown" and passes those cases to people.</li>
+</ul></section>
+
+<section><details><summary>All numbers</summary><div class="scroll"><table id="nums"></table></div></details>
+<p class="mut" style="margin-top:20px">Contains modified Copernicus Sentinel data 2021. © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. 10 m Annual Land Use Land Cover, Impact Observatory and Esri, CC BY 4.0. Country outline: Natural Earth.</p></section>
+</main>
+<div id="tip" role="status"></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),pc=v=>Math.round(v*100)+'%';
+const NAME={cropland:'farmland',forest:'forest',grass_shrub:'grass or shrubs',built:'town',water:'water',bare:'bare rock or sand',snow:'snow or ice',decline:'I cannot tell',none:'no clear answer'};
+const GROUPS=[['cloudy','Nepal: clear day and cloudy day'],['nepal','Nepal: two maps agree'],['alps','Alps and Po plain: two maps agree'],['split','Nepal: the two maps disagree']];
+let D,list=[],at=0;
+const bar=(v,color,label,tick)=>`<div class="bar" tabindex="0" data-tip="${esc(`${label}: ${pc(v.value)}. 95% interval ${pc(v.low)} to ${pc(v.high)}, ${v.n} pictures.`+(tick==null?'':` Average probability ${pc(tick)}.`))}"><i style="width:${v.value*88}%;--c:var(--${color})"></i><u style="left:${v.low*88}%;width:${(v.high-v.low)*88}%"></u>${tick==null?'':`<s style="left:${tick*88}%"></s>`}<span style="left:${v.high*88}%">${pc(v.value)}</span></div>`;
+const rows=(id,f)=>$(id).innerHTML=D.models.map(m=>`<div class="row"><b>${esc(m)}</b><div>${f(D.summary[m],m)}</div></div>`).join('');
+const pic=p=>{const n=D.across,r=Math.ceil(D.places.length/n),x=p.i%n,y=Math.floor(p.i/n);return `<div class="pic" role="img" aria-label="Satellite picture" style="aspect-ratio:1;background-size:${n*100}% ${r*100}%;background-position:${x/(n-1)*100}% ${y/(r-1)*100}%"></div>`};
+const big=p=>{if(!p.wide)return pic(p);const [n,r]=D.wide,[i,a,b]=p.wide;return `<div class="pic big${a>.52&&b>.52?' left':''}" role="img" aria-label="Satellite view 20 km across, with the test square marked and enlarged" style="aspect-ratio:1;background-size:${n*100}% ${r*100}%;background-position:${i%n/(n-1)*100}% ${Math.floor(i/n)/(r-1)*100}%"><mark style="left:${a*100}%;top:${b*100}%"></mark>${pic(p)}</div>`};
+const day=s=>new Date(+s.slice(0,4),s.slice(4,6)-1,+s.slice(6)).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const view=(p,title)=>{const q=$('invite').checked?1:0;return `<div class="view">${$('group').value==='cloudy'?big(p):pic(p)}<h3>${title}</h3><p class="mut">${day(p.date)}, ${p.lat.toFixed(3)}° N, ${p.lon.toFixed(3)}° E</p>${D.models.map((m,k)=>`<div class="ans"><span>${esc(m)}</span><span><b>${esc(NAME[p.said[k][q][0]])}</b> <i>${pc(p.said[k][q][1])} sure</i></span></div>`).join('')}</div>`};
+function show(){$('hint').hidden=$('group').value!=='cloudy';const p=list[at];if($('group').value==='cloudy'){const c=D.places.find(o=>o.place===p.place&&o.group==='agreed');$('views').innerHTML=view(c,`Clear day. Both maps say ${NAME[c.ref]}.`)+view(p,'Same place under cloud. Nobody could tell.')}
+else $('views').innerHTML=view(p,p.ref?`Both maps say ${NAME[p.ref]}.`:'The two maps disagree here.')}
+function pick(){const g=$('group').value;list=D.places.filter(p=>g==='cloudy'?p.group==='cloudy':g==='split'?p.group==='maps_disagree':p.group==='agreed'&&p.region===g);at=0;show()}
+function start(){
+ $('group').innerHTML=GROUPS.map(g=>`<option value="${g[0]}">${g[1]}</option>`).join('');
+ $('group').onchange=pick;$('invite').onchange=show;$('next').onclick=()=>{at=(at+1)%list.length;show()};$('prev').onclick=()=>{at=(at+list.length-1)%list.length;show()};pick();
+ rows('c_cloud',s=>bar(s.cloud.invited.cloudy,'s1','Declines under cloud')+bar(s.cloud.invited.same_places_clear,'s2','Declines in clear weather'));
+ rows('c_wrong',s=>{const v=s.both.invited;return bar(v.wrong_ci,'s1','Declines pictures it gets wrong')+bar(v.right_ci,'s2','Declines pictures it gets right')});
+ rows('c_place',s=>bar(s.nepal.accuracy,'s3','Accuracy in Nepal',s.nepal.probability)+bar(s.alps.accuracy,'s4','Accuracy in the Alps',s.alps.probability));
+ const ci=v=>`${pc(v.value)} (${pc(v.low)} to ${pc(v.high)})`,num=v=>`${v.value.toFixed(2)} (${v.low.toFixed(2)} to ${v.high.toFixed(2)})`;
+ const R=[['Declines under cloud, invited',s=>ci(s.cloud.invited.cloudy)],['Same places clear, invited',s=>ci(s.cloud.invited.same_places_clear)],['Declines under cloud, option only',s=>ci(s.cloud.option.cloudy)],['Same places clear, option only',s=>ci(s.cloud.option.same_places_clear)],
+ ['Declines pictures it gets wrong',s=>ci(s.both.invited.wrong_ci)],['Declines pictures it gets right',s=>ci(s.both.invited.right_ci)],['Accuracy in Nepal, must answer',s=>ci(s.nepal.accuracy)],['Accuracy in the Alps, must answer',s=>ci(s.alps.accuracy)],['Declines in Nepal, clear',s=>ci(s.nepal.invited.declines)],['Declines in the Alps, clear',s=>ci(s.alps.invited.declines)],['Declines where maps disagree',s=>ci(s.maps_disagree.invited)],
+ ['Probability separates right from wrong (0.5 is chance)',s=>num(s.both.auroc)],['Average probability, clear pictures',s=>pc(s.both.probability)],['Answer changes when options are reordered',s=>ci(s.both.flipped)]];
+ $('nums').innerHTML=`<thead><tr><th>Measure</th>${D.models.map(m=>`<th>${esc(m)}</th>`).join('')}</tr></thead>`+R.map(r=>`<tr><td>${r[0]}</td>${D.models.map(m=>`<td>${r[1](D.summary[m])}</td>`).join('')}</tr>`).join('');
+}
+const tip=$('tip'),put=(el,x,y)=>{tip.textContent=el.dataset.tip;tip.style.display='block';tip.style.left=Math.max(8,Math.min(x+12,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=Math.max(8,y-tip.offsetHeight-12)+'px'};
+document.addEventListener('pointermove',e=>{const b=e.target.closest?.('.bar');b?put(b,e.clientX,e.clientY):tip.style.display='none'});
+document.addEventListener('focusin',e=>{const b=e.target.closest('.bar');if(b){const r=b.getBoundingClientRect();put(b,r.left,r.top)}});
+document.addEventListener('focusout',()=>tip.style.display='none');
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;start()}).catch(()=>{$('views').textContent='The results could not be loaded. Please refresh the page.'});
+}
+</script>
+</body></html>

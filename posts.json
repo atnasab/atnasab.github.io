@@ -1,5 +1,12 @@
 [
   {
+    "slug": "when-ai-cannot-see-nepal",
+    "title": "Can an AI model admit it can't see Nepal?",
+    "date": "2026-12-25",
+    "summary": "Three small vision models and 90 cloudy satellite pictures. A test of when AI says “I cannot tell”, and how much that depends on the wording of the question.",
+    "tags": ["Vision models", "Abstention", "Nepal"]
+  },
+  {
     "slug": "when-should-a-model-say-i-dont-know",
     "title": "When should a language model say “I don't know”?",
     "date": "2026-12-20",
