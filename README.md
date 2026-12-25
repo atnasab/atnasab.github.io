@@ -11,6 +11,8 @@ It is a plain static site with no build step. Every page is drawn in the browser
 | `index.html` | Home: bio, news, research themes, selected papers, latest posts, courses, contact. All from `site.json`, plus `publications.json`, `posts.json`, `courses.json` |
 | `publications.html` | `publications.json`, grouped into peer-reviewed, preprints and work in progress |
 | `projects.html` | `projects.json` |
+| `flood.html` | Flood pilot, interactive map and charts: `assets/flood/data.json` |
+| `flood-story.html` | Flood pilot as a scrolling story: text in the page, map from `assets/flood/story.json` |
 | `teaching.html`, `course.html?c=<slug>` | `courses.json` and `courses/<slug>/course.json` |
 | `blog.html`, `post.html?p=<slug>` | `posts.json` and `blog/<slug>.md` |
 | `animations.html` | `animations.json`; each animation is a self-contained page in `animations/<slug>/` |

@@ -1,5 +1,30 @@
 [
   {
+    "group": "Research pilots",
+    "items": [
+      {
+        "title": "Farmland in the flood path",
+        "text": "The August 2026 Trishuli flash flood, seen from space. How much farmland did it take, and would a global field map have shown it? An open pilot with an interactive map; checking by eye is still to come.",
+        "image": "assets/flood/after.jpg",
+        "tags": [
+          "Sentinel-2",
+          "Fields of The World",
+          "Nepal"
+        ],
+        "links": [
+          {
+            "label": "read the story",
+            "href": "flood-story.html"
+          },
+          {
+            "label": "explore the data",
+            "href": "flood.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "group": "Applied machine learning",
     "items": [
       {
