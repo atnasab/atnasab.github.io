@@ -15,7 +15,7 @@
         }
       ],
       "tutorial": "tutorials/Tutorial01.pdf",
-      "workshop": "workshops/Workshop01.pdf",
+      "workshop": "",
       "files": [
         {
           "label": "Lab sheet",
