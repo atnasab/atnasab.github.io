@@ -1,10 +1,4 @@
 {
-  "code": "BCE8822",
-  "title": "Introduction to Data Science",
-  "term": "B.E. Computer · Year IV, Semester VIII",
-  "description": "",
-  "prerequisites": [],
-  "textbooks": [],
   "weeks": [
     {
       "topic": "Introduction to Data Science",
@@ -32,5 +26,15 @@
       ],
       "note": "To run the notebook, put the data file in a folder named data beside it."
     }
-  ]
+  ],
+  "description": "The principles and practice of turning data into decisions. Students learn to frame a problem, collect and prepare data, explore it, and apply statistics and machine learning, including classification, regression, clustering and pattern mining. The course also covers evaluation, deployment and ethics, with weekly Python labs and case studies drawn from Nepal.",
+  "prerequisites": [
+    "Python Programming",
+    "Linear Algebra",
+    "Probability and Statistics"
+  ],
+  "textbooks": [],
+  "code": "BCE8822",
+  "title": "Introduction to Data Science",
+  "term": "B.E. Computer · Year IV, Semester VIII"
 }
