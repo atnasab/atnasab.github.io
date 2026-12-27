@@ -1,0 +1,130 @@
+content:
+  - name: site-data
+    label: Site data
+    type: file
+    path: site.json
+  - name: cv-data
+    label: CV data
+    type: file
+    path: cv.json
+  - name: projects-data
+    label: Projects data
+    type: file
+    path: projects.json
+  - name: publications-data
+    label: Publications data
+    type: file
+    path: publications.json
+  - name: posts
+    label: Posts
+    type: file
+    path: posts.json
+    list: true
+    fields:
+      - name: slug
+        type: string
+      - name: title
+        type: string
+      - name: date
+        type: date
+      - name: summary
+        type: text
+      - name: tags
+        type: string
+        list: true
+      - name: draft
+        type: boolean
+  - name: courses-index
+    label: Courses index
+    type: file
+    path: courses.json
+    list: true
+    fields:
+      - name: slug
+        type: string
+      - name: code
+        type: string
+      - name: title
+        type: string
+      - name: term
+        type: string
+      - name: status
+        type: string
+  - name: course-content
+    label: Course content
+    type: collection
+    path: courses
+    operations: false
+    fields:
+      - name: code
+        type: string
+      - name: title
+        type: string
+      - name: term
+        type: string
+      - name: description
+        type: text
+      - name: prerequisites
+        type: string
+        list: true
+      - name: textbooks
+        type: string
+        list: true
+      - name: weeks
+        type: object
+        list: true
+        fields:
+          - name: topic
+            type: string
+          - name: items
+            type: object
+            list: true
+            fields:
+              - name: title
+                type: string
+              - name: slides
+                type: file
+          - name: tutorial
+            type: file
+          - name: workshop
+            type: file
+      - name: files
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+          - name: file
+            type: file
+      - name: note
+        type: text
+  - name: animations-data
+    label: Animations data
+    type: file
+    path: animations.json
+    list: true
+    fields:
+      - name: group
+        type: string
+      - name: items
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+          - name: text
+            type: text
+          - name: image
+            type: image
+          - name: href
+            type: string
+          - name: course
+            type: string
+          - name: tags
+            type: string
+            list: true
+  - name: blog
+    label: Blog posts
+    type: collection
+    path: blog
+    operations: false
