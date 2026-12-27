@@ -191,7 +191,7 @@ async function renderTeaching() {
       <h2 class="gh">Animations</h2>
       <p>Interactive lessons that students can step through at their own pace. <a href="animations.html">See the animations</a></p>
       <h2 class="gh">Supervision</h2>
-      <p>I supervise undergraduate and postgraduate projects and theses, from research question to written results, and previously supervised final-year projects in applied machine learning on the BSc (Hons) Computer Science programme at Biratnagar International College.</p>
+      <p>I supervise undergraduate and postgraduate projects and theses, from research question to written results.</p>
     </div></section>`;
 }
 
