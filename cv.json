@@ -1,8 +1,8 @@
 {
   "pdf": "",
   "education": [
-    { "when": "2019", "what": "M.Sc. Computer Science, specialisation in Artificial Intelligence", "where": "South Asian University, New Delhi, India" },
-    { "when": "2017", "what": "B.C.A. (Bachelor in Computer Application)", "where": "Bapuji Institute of Hi-Tech Education, Davangere, India" }
+    { "when": "2019", "what": "M.Sc. Computer Science", "where": "South Asian University, New Delhi, India" },
+    { "when": "2017", "what": "Bachelor of Computer Applications (BCA)", "where": "Davangere University, India (Bapuji Institute of Hi-Tech Education)" }
   ],
   "experience": [
     {
@@ -42,8 +42,8 @@
       "what": "Engineer (IT), previously Engineer Trainee and Apprenticeship Trainee",
       "where": "SJVN Arun-3 Power Development Company, Nepal",
       "points": [
-        "Built predictive maintenance and anomaly detection models, reducing downtime by 18%.",
-        "Engineered automated smart-meter data pipelines, reducing manual reporting by 20%.",
+        "Built predictive maintenance and anomaly detection models for plant equipment.",
+        "Engineered automated smart-meter data pipelines.",
         "Developed and tested ERP code across finance, procurement, project management and HR modules."
       ]
     },
@@ -51,7 +51,7 @@
       "when": "May 2018 – Jun 2019",
       "what": "Research Assistant, Data Science & Analytics Lab",
       "where": "South Asian University, New Delhi, India",
-      "points": ["Implemented deep learning models for rumour detection and sentiment analysis on large-scale Twitter data; co-authored a peer-reviewed paper (WI '19)."]
+      "points": ["Worked on rumour detection and sentiment analysis on large-scale Twitter data; co-authored a peer-reviewed paper (WI '19)."]
     }
   ],
   "awards": [

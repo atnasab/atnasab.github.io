@@ -27,7 +27,7 @@ It is a plain static site with no build step. Every page is drawn in the browser
 
 **Add a link (Google Scholar, ORCID).** Fill in the empty `href` in `site.json` > `links`. Links with an empty `href` are hidden.
 
-**Add a paper.** Add an entry to `publications.json`. `type` is `conference`, `journal`, `preprint` or `progress`; `selected: true` puts it on the home page. BibTeX is generated automatically.
+**Add a paper.** Add an entry to `publications.json`. `type` is `conference`, `journal`, `preprint` or `progress`; `selected: true` puts it on the home page. An optional `label` (for example `Technical note`) replaces the default tag there. BibTeX is generated automatically.
 
 **Write a blog post.** Add `blog/<slug>.md` and an entry in `posts.json` (`slug`, `title`, `date` as `YYYY-MM-DD`, `summary`, `tags`). Posts with `"draft": true` are not listed; preview one at `post.html?p=<slug>&preview`. Set `draft` to `false` to publish.
 
