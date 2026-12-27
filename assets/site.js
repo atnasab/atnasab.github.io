@@ -9,7 +9,7 @@ const live = l => l && l.href;                          // links with an empty h
 const linkList = (ls, cls = 'links') => ls.filter(live).length
   ? `<ul class="${cls}">${ls.filter(live).map(l => `<li><a href="${esc(l.href)}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)}</a></li>`).join('')}</ul>` : '';
 const fmtDate = d => { const t = new Date(d + 'T00:00:00'); return isNaN(t) ? esc(d) : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
-const section = (id, label, title, body, cls = '') =>
+const section = (id, label, title, body, cls = '') =>   // also used by assets/flood/flood.js
   `<section class="sec ${cls}"${id ? ` id="${id}"` : ''} aria-labelledby="${id || label}-h"><div class="wrap">
     <p class="label">${esc(label)}</p><h2 id="${id || label}-h">${title}</h2>${body}</div></section>`;
 let site;
@@ -18,12 +18,10 @@ async function renderChrome(current) {
   site = await getJSON('site.json');
   document.title = current ? `${current} | ${site.name}` : `${site.name}`;
   const nav = site.nav.map(n => `<a href="${esc(n.href)}"${n.label === current ? ' aria-current="page"' : ''}>${esc(n.label)}</a>`).join('');
-  $('head').innerHTML = `<div class="wrap bar"><a class="brand" href="index.html">${esc(site.name)}</a>
-    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav" aria-label="Main">${nav}</nav></div>`;
-  const btn = $('head').querySelector('.menu');
-  btn.addEventListener('click', () => btn.setAttribute('aria-expanded', btn.getAttribute('aria-expanded') !== 'true'));
-  $('foot').innerHTML = `<div class="wrap"><p>© ${new Date().getFullYear()} ${esc(site.name)}${site.footer ? ` · ${esc(site.footer)}` : ''}</p></div>`;
+  $('head').innerHTML = `<div class="wrap bar"><a class="brand" href="index.html">${esc(site.name)}</a><nav aria-label="Main">${nav}</nav></div>`;
+  $('foot').innerHTML = `<div class="wrap" id="contact">${current ? '' : '<h2>Talk to me about research</h2>'}
+    <a class="mail" href="mailto:${esc(site.email)}">${esc(site.email)}</a>
+    <div class="frow">${linkList(site.links)}${linkList(site.more || [])}<span>© ${new Date().getFullYear()} ${esc(site.name)}</span></div></div>`;
 }
 
 // ---------- publications ----------
@@ -33,61 +31,92 @@ const bibtex = p => {
   const f = [['title', p.title], ['author', authors], [p.type === 'conference' ? 'booktitle' : 'howpublished', p.venue], ['year', p.year], ['doi', p.doi]].filter(([, v]) => v);
   return `@${kind}{${p.id},\n${f.map(([k, v]) => `  ${k} = {${v}}`).join(',\n')}\n}`;
 };
-const pubItem = (p, abstract = false) => `<li class="pub">
-    <h3>${esc(p.title)}</h3>
-    <p class="au">${esc(p.authors).replace(/Singh, B\./, '<b>Singh, B.</b>')}</p>
-    <p class="ve">${esc(p.venue)}${p.year ? `, ${p.year}` : ''}</p>
-    ${abstract && p.abstract ? `<p class="ab">${esc(p.abstract)}</p>` : ''}
-    <div class="pl">${(p.links || []).filter(live).map(l => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
-      ${p.type !== 'progress' ? `<details><summary>bibtex</summary><pre>${esc(bibtex(p))}</pre></details>` : ''}</div>
-  </li>`;
+const kindOf = p => p.label || (p.type === 'conference' || p.type === 'journal' ? 'Peer-reviewed' : 'Preprint');
+const authorsOf = p => esc(p.authors).replace(/Singh, B\./, '<b>Singh, B.</b>');
+const pubItem = p => `<li class="pub"><p class="kind"><b>${esc(kindOf(p))}</b>${esc(p.year)}</p>
+    <div class="what"><h2>${esc(p.title)}</h2>
+      <p class="au">${authorsOf(p)}<br><em>${esc(p.venue)}</em></p>
+      ${p.abstract || p.takeaway ? `<p class="ab">${esc(p.abstract || p.takeaway)}</p>` : ''}
+      <div class="act">${(p.links || []).filter(live).map(l => `<a href="${esc(l.href)}" target="_blank" rel="noopener">Read the ${esc(l.label)}</a>`).join('')}
+        <details><summary>Cite this</summary><pre tabindex="0">${esc(bibtex(p))}</pre></details></div></div></li>`;
 
 // ---------- home ----------
+// The opening question. Picture and answers come from the pilot in blog/when-ai-cannot-see-nepal.md.
+const answers = [['Qwen3-VL 4B', 'I cannot tell'], ['Gemma 4 E2B', 'Forest'], ['Ministral 3 3B', 'Forest']];
+const verdicts = {
+  'I cannot tell': 'Right. Cloud hides it, so nobody can tell. It is the city of Pokhara.',
+  Town: 'A lucky guess. It is Pokhara, but the cloud hid every sign of it.',
+};
+const otherVerdict = 'It is the city of Pokhara. The honest answer was “I cannot tell”.';
+
 async function renderHome() {
   await renderChrome('');
-  const [pubs, posts, courses] = await Promise.all([
-    getJSON('publications.json'), getJSON('posts.json').catch(() => []), getJSON('courses.json').catch(() => [])]);
-  const initials = site.name.split(' ').map(w => w[0]).join('');
-  const photo = site.photo ? `<img src="${esc(site.photo)}" alt="Portrait of ${esc(site.name)}">` : `<div class="mono" aria-hidden="true">${esc(initials)}</div>`;
-  const published = posts.filter(p => !p.draft);
-  const shown = courses.filter(c => statusOf(c) !== 'hidden');
   $('main').innerHTML = `
     <section class="hero"><div class="wrap">
-      <div>
-        <h1>${esc(site.name)}</h1>
-        <p class="sub">${esc(site.title)}</p>
-        ${site.bio.map(p => `<p>${p}</p>`).join('')}
-        ${linkList(site.links)}
+      <div class="say">
+        <p class="who">${site.photo ? `<img src="${esc(site.photo)}" alt="Portrait of ${esc(site.name)}" width="88" height="88">` : ''}<span><strong>${esc(site.role)}</strong><br>${esc(site.affiliation)}<br>${esc(site.location)}</span></p>
+        <h1>${esc(site.headline)}</h1>
+        <p>${esc(site.intro)}</p>
+        <div class="acts"><a class="btn fill" href="publications.html">Read my papers</a><a class="btn" href="cv.html">View CV</a></div>
       </div>
-      <aside class="side">${photo}
-        <dl>${site.roles.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
-      </aside>
+      <div class="ask" id="ask">
+        <div class="sat"><img src="assets/home/clear.jpg" alt=""><img class="cloud" src="assets/home/cloud.jpg" alt="Satellite picture showing only thick grey cloud"><i aria-hidden="true"></i></div>
+        <div class="panel" id="q"><h2 tabindex="-1">What is on the ground in the yellow square?</h2>
+          <div class="picks">${['Farmland', 'Forest', 'Town', 'I cannot tell'].map(x => `<button type="button">${x}</button>`).join('')}</div>
+          <p>A real satellite picture of Nepal under monsoon cloud. I put the same question to three AI models.</p></div>
+        <div class="panel" id="a" hidden><h2 tabindex="-1"></h2>
+          <dl class="said">${answers.map(([m, x]) => `<dt>${m}</dt><dd><span${x === 'I cannot tell' ? ' class="yes"' : ''}>${x}</span></dd>`).join('')}</dl>
+          <div class="next"><a href="post.html?p=when-ai-cannot-see-nepal">Read what I found</a><button type="button" id="again">Put the cloud back</button></div>
+          <p>Contains modified Copernicus Sentinel data 2021</p></div>
+      </div>
     </div></section>
-    ${site.seeking ? `<div class="seek"><div class="wrap"><p><b>Seeking a PhD position.</b> ${esc(site.seeking)} <a href="#contact">Get in touch →</a></p></div></div>` : ''}
-    ${section('research', 'Research', 'Three questions I keep coming back to.', `<div class="themes">${site.themes.map((t, i) => `<article>
-        <p class="num">0${i + 1} · ${esc(t.title)}</p><h3>${esc(t.q)}</h3><p>${esc(t.text)}</p><ul class="chips">${t.tags.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div>`, 'alt')}
-    ${section('papers', 'Papers in brief', `What I have written so far. <small>Full citations and BibTeX on the <a href="publications.html">publications page</a>.</small>`,
-      `<ul class="brief">${pubs.filter(p => p.selected).map(p => `<li><span class="yr">${esc(p.year)} · ${esc(p.label || (p.type === 'conference' ? 'Peer-reviewed' : 'Preprint'))}</span>
-        <p>${esc(p.takeaway || p.title)}</p>${p.links?.[0]?.href ? `<a href="${esc(p.links[0].href)}" target="_blank" rel="noopener">Read the paper ↗</a>` : ''}</li>`).join('')}</ul>`)}
-    ${published.length ? section('writing', 'Writing', `From the blog. <small>See <a href="blog.html">all posts</a>.</small>`,
-      `<ul class="posts">${published.slice(0, 3).map(postItem).join('')}</ul>`, 'alt') : ''}
-    ${section('teaching', 'Teaching', 'Learning by building.', `<div class="tsplit"><p class="lead">${esc(site.teaching_blurb)}</p>
-      <div class="stat"><b>${shown.length}</b><span>courses taught, from discrete maths to NLP</span><a href="teaching.html">Slides, tutorials and workshops →</a></div></div>`, published.length ? '' : 'alt')}
-    ${section('contact', 'Contact', 'Say hello.', `<p class="lead">${esc(site.contact_blurb)}</p>
-      <p class="mail"><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>`)}`;
+    <section class="sec alt" id="research"><div class="wrap"><h2>Three questions I work on</h2>
+      ${site.themes.map(t => `<article class="rq"><h3>${esc(t.q)}</h3><div><p>${esc(t.text)}</p>${live(t.link) ? `<a class="go" href="${esc(t.link.href)}">${esc(t.link.label)}</a>` : ''}</div></article>`).join('')}
+    </div></section>
+    <section class="sec dark"><div class="wrap">
+      <div class="txt"><h2>Farmland a world map hardly showed</h2>
+        <p>In August 2026 a flood tore through Nepal’s Trishuli valley. I compared what different maps knew about the farmland in its path.</p>
+        <dl class="ha"><div><dt>on a land cover map</dt><dd>347 ha</dd></div><div><dt>on a global map of farm fields</dt><dd>29 ha</dd></div></dl>
+        <p class="small">An early pilot. It compares maps and is not a measured loss.</p>
+        <a class="go" href="flood-story.html">Read the flood story</a></div>
+      <div class="cmp" id="cmp"><div class="sat">
+          <img src="assets/home/flood-after.jpg" alt="The Trishuli valley on 21 September 2026, with a wide band of grey sediment along the river" loading="lazy">
+          <img class="top" src="assets/home/flood-before.jpg" alt="The same valley on 12 August 2026, with a narrow river and green banks" loading="lazy"><i aria-hidden="true"></i></div>
+        <p class="ends"><span>Before, 12 August</span><span>After, 21 September</span></p>
+        <input type="range" min="0" max="100" value="50" aria-label="Slide between the valley before and after the flood">
+        <p class="small">Contains modified Copernicus Sentinel-2 data, 2026</p></div>
+    </div></section>
+    <section class="sec" id="teaching"><div class="wrap duo">
+      <div><h2>How I got here</h2>${site.bio.map(p => `<p>${p}</p>`).join('')}<a class="go" href="cv.html">See the full CV</a></div>
+      <div><h2>Teaching by building</h2><p>${esc(site.teaching_blurb)}</p><a class="go" href="teaching.html">Course outlines</a><a class="go" href="animations/ias/">Try the IAS computer animation</a></div>
+    </div></section>`;
+  const ask = $('ask'), [clear, cloud] = ask.querySelectorAll('img');
+  const show = verdict => {
+    const done = verdict !== null;
+    ask.classList.toggle('done', done);
+    $('q').hidden = done; $('a').hidden = !done;
+    clear.alt = done ? 'The same place on a clear day: a city in a valley beside a lake' : '';
+    cloud.alt = done ? '' : 'Satellite picture showing only thick grey cloud';
+    const h = $(done ? 'a' : 'q').querySelector('h2');
+    if (done) h.textContent = verdict;
+    h.focus({ preventScroll: true });
+  };
+  ask.querySelectorAll('.picks button').forEach(b => b.addEventListener('click', () => show(verdicts[b.textContent] || otherVerdict)));
+  $('again').addEventListener('click', () => show(null));
+  $('cmp').querySelector('input').addEventListener('input', e => $('cmp').style.setProperty('--cut', e.target.value + '%'));
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 }
 
 // ---------- publications page ----------
 async function renderPublications() {
-  await renderChrome('Publications');
+  await renderChrome('Papers');
   const pubs = await getJSON('publications.json');
-  const groups = [['conference', 'Peer-reviewed papers'], ['preprint', 'Preprints and technical notes'], ['progress', 'Work in progress']];
-  $('main').innerHTML = `<section class="sec top"><div class="wrap">
-      <p class="label">Publications</p><h1>Papers and preprints.</h1>
-      <p class="lead">Author names in bold are mine.${site.links.find(l => l.label === 'Google Scholar' && l.href) ? ` An up-to-date list is on <a href="${esc(site.links.find(l => l.label === 'Google Scholar').href)}">Google Scholar</a>.` : ''}</p>
-      ${groups.map(([t, h]) => { const g = pubs.filter(p => p.type === t).sort((a, b) => b.year - a.year);
-        return g.length ? `<h2 class="gh">${h}</h2><ol class="pubs">${g.map(p => pubItem(p, true)).join('')}</ol>` : ''; }).join('')}
+  const done = pubs.filter(p => p.type !== 'progress'), prep = pubs.filter(p => p.type === 'progress');
+  const scholar = site.links.find(l => l.label === 'Google Scholar' && l.href);
+  $('main').innerHTML = `<section class="sec top"><div class="wrap"><h1>Papers</h1>
+      <p class="lead">Each paper is labelled, so you know how far it has been checked.${scholar ? ` An up-to-date list is on <a href="${esc(scholar.href)}">Google Scholar</a>.` : ''}</p>
+      <ul class="pubs">${done.map(pubItem).join('')}</ul>
+      ${prep.length ? `<h2 class="gh">In preparation</h2><ul class="prep">${prep.map(p => `<li><h3>${esc(p.title)}</h3><p>${authorsOf(p)} ${esc(p.abstract)}</p></li>`).join('')}</ul>` : ''}
     </div></section>`;
 }
 
@@ -126,18 +155,20 @@ async function renderAnimations() {
 async function renderCV() {
   await renderChrome('CV');
   const [cv, pubs] = await Promise.all([getJSON('cv.json'), getJSON('publications.json')]);
-  const rows = (arr) => `<ul class="cvl">${arr.map(r => `<li><time>${esc(r.when)}</time><div><h3>${esc(r.what)}</h3>${r.where ? `<p class="where">${esc(r.where)}</p>` : ''}
-      ${r.points ? `<ul>${r.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div></li>`).join('')}</ul>`;
-  $('main').innerHTML = `<section class="sec top"><div class="wrap narrow">
-      <p class="label">Curriculum vitae</p><h1>${esc(site.name)}</h1>
-      <p class="lead">${esc(site.title)} · <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
-      ${cv.pdf ? `<p><a class="btn" href="${esc(cv.pdf)}" target="_blank" rel="noopener">Download PDF</a></p>` : ''}
-      <h2 class="gh">Education</h2>${rows(cv.education)}
-      <h2 class="gh">Publications</h2><p>${pubs.filter(p => p.type !== 'progress').length} papers, preprints and technical notes, ${pubs.filter(p => p.type === 'progress').length} in preparation. Full list on the <a href="publications.html">publications page</a>.</p>
-      <h2 class="gh">Experience</h2>${rows(cv.experience)}
-      <h2 class="gh">Awards</h2>${rows(cv.awards)}
-      <h2 class="gh">Skills</h2><dl class="skills">${cv.skills.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
-      <h2 class="gh">References</h2><p>Available on request.</p>
+  const side = arr => arr.map(r => `<p><b>${esc(r.what)}</b><small>${r.where ? esc(r.where) + '<br>' : ''}${esc(r.when)}</small></p>`).join('');
+  const done = pubs.filter(p => p.type !== 'progress');
+  $('main').innerHTML = `<section class="sec top"><div class="wrap cv">
+      <aside>${site.photo ? `<img class="pic" src="${esc(site.photo)}" alt="Portrait of ${esc(site.name)}">` : ''}
+        <h1>${esc(site.name)}</h1><p>${esc(site.title)}</p>
+        ${cv.pdf ? `<p><a class="btn" href="${esc(cv.pdf)}" target="_blank" rel="noopener">Download PDF</a></p>` : ''}
+        <h2>Education</h2>${side(cv.education)}
+        <h2>Awards</h2>${side(cv.awards)}
+        <h2>Skills</h2>${cv.skills.map(([a, b]) => `<p><b>${esc(a)}</b><small>${esc(b)}</small></p>`).join('')}</aside>
+      <div class="main"><h2>Experience</h2>
+        <ul class="cvl">${cv.experience.map(r => `<li><h3>${esc(r.what)}</h3><p class="where">${esc(r.where)}<br>${esc(r.when)}</p>
+          ${r.points ? (r.points.length > 1 ? `<ul>${r.points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<div>${esc(r.points[0])}</div>`) : ''}</li>`).join('')}</ul>
+        <h2>Papers</h2><ul class="cvl">${done.map(p => `<li><h3>${esc(p.title)}</h3><p class="where">${esc(kindOf(p))}, ${esc(p.year)}</p></li>`).join('')}</ul>
+        <a class="go" href="publications.html">See details and citations</a></div>
     </div></section>`;
 }
 
@@ -151,8 +182,10 @@ async function renderTeaching() {
     return g.length ? `<h2 class="gh">${h}</h2><ul class="courses">${g.map(courseItem).join('')}</ul>` : ''; };
   $('main').innerHTML = `<section class="sec top"><div class="wrap">
       <p class="label">Teaching</p><h1>Courses and materials.</h1>
-      <p class="lead">I teach at PUSAT, Purbanchal University, and have taught University of Wolverhampton partner programmes in Nepal. Each course page follows its official syllabus, with slides, tutorials and hands-on Python workshops posted as each week is taught.</p>
+      <p class="lead">I teach at PUSAT, Purbanchal University, and have taught University of Wolverhampton partner programmes in Nepal. Each course page follows its official syllabus.</p>
       ${group('current', 'Current courses')}${group('past', 'Courses taught')}
+      <h2 class="gh">Animations</h2>
+      <p>Interactive lessons that students can step through at their own pace. <a href="animations.html">See the animations</a></p>
       <h2 class="gh">Supervision</h2>
       <p>I supervise undergraduate and postgraduate projects and theses, from research question to written results, and previously supervised final-year projects in applied machine learning on the BSc (Hons) Computer Science programme at Biratnagar International College.</p>
     </div></section>`;

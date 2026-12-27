@@ -1,5 +1,23 @@
 [
   {
+    "id": "singh2026medeval",
+    "type": "preprint",
+    "selected": true,
+    "year": 2026,
+    "title": "Evaluation Frameworks and Benchmarks for Health and Medical Large Language Models: A Comparative Review",
+    "authors": "Singh, B., Dhakal, S., and Mandal, N.",
+    "venue": "Zenodo preprint",
+    "doi": "10.5281/zenodo.24435159",
+    "abstract": "A structured narrative review of 17 medical LLM evaluation studies and resources covering knowledge, communication and safety benchmarks. It identifies three recurring evaluation gaps and proposes a six-stage, risk-gated protocol with operational metrics and a reporting checklist for use-case-specific clinical utility claims.",
+    "links": [
+      {
+        "label": "paper",
+        "href": "https://doi.org/10.5281/zenodo.24435159"
+      }
+    ],
+    "takeaway": "Most medical LLM benchmarks test what a model knows, not whether it is safe to use. This review maps 17 of them, names three recurring gaps, and proposes a six-stage way to close them."
+  },
+  {
     "id": "singh2026kan",
     "type": "preprint",
     "selected": true,
@@ -17,24 +35,6 @@
       }
     ],
     "takeaway": "Can a different kind of neural layer help a language model learn Nepali from less text? A first baseline run, and a plan for a controlled test."
-  },
-  {
-    "id": "singh2026medeval",
-    "type": "preprint",
-    "selected": true,
-    "year": 2026,
-    "title": "Evaluation Frameworks and Benchmarks for Health and Medical Large Language Models: A Comparative Review",
-    "authors": "Singh, B., Dhakal, S., and Mandal, N.",
-    "venue": "Zenodo preprint",
-    "doi": "10.5281/zenodo.24435159",
-    "abstract": "A structured narrative review of 17 medical LLM evaluation studies and resources covering knowledge, communication and safety benchmarks. It identifies three recurring evaluation gaps and proposes a six-stage, risk-gated protocol with operational metrics and a reporting checklist for use-case-specific clinical utility claims.",
-    "links": [
-      {
-        "label": "paper",
-        "href": "https://doi.org/10.5281/zenodo.24435159"
-      }
-    ],
-    "takeaway": "Most medical LLM benchmarks test what a model knows, not whether it is safe to use. This review maps 17 of them, names three recurring gaps, and proposes a six-stage way to close them."
   },
   {
     "id": "abulaish2019rumor",
