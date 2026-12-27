@@ -1,5 +1,12 @@
 [
   {
+    "slug": "introduction-to-data-science",
+    "code": "BCE8828",
+    "title": "Introduction to Data Science",
+    "term": "",
+    "status": "current"
+  },
+  {
     "slug": "ai-programming",
     "code": "BT254CO",
     "title": "AI Programming",

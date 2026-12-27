@@ -212,11 +212,11 @@ async function renderCourse() {
       <div class="ex">${file(w.tutorial, 'Tutorial', w.topic)}${file(w.workshop, 'Workshop', w.topic)}</div></li>`;
   $('main').innerHTML = `<section class="sec top"><div class="wrap">
       <p><a class="back" href="teaching.html">← All courses</a></p>
-      <p class="label">${esc(c.code)} · ${esc(c.term)}</p><h1>${esc(c.title)}</h1>
-      <div class="csplit"><div>${c.description ? `<p class="lead">${esc(c.description)}</p>` : ''}</div>
+      <p class="label">${[c.code, c.term].filter(Boolean).map(esc).join(' · ')}</p><h1>${esc(c.title)}</h1>
+      ${c.weeks.length ? `<div class="csplit"><div>${c.description ? `<p class="lead">${esc(c.description)}</p>` : ''}</div>
         <aside class="box">${list('Prerequisites', c.prerequisites)}${list('Textbooks and readings', c.textbooks)}</aside></div>
       <h2 class="gh" id="schedule">Weekly schedule</h2>
-      <ol class="weeks">${c.weeks.map(week).join('')}</ol>
+      <ol class="weeks">${c.weeks.map(week).join('')}</ol>` : '<p class="lead">Slides will be posted here.</p>'}
     </div></section>`;
 }
 
