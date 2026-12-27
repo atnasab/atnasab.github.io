@@ -50,7 +50,7 @@
     "items": [
       {
         "title": "Transformer NLP for industry clients",
-        "text": "Fine-tuned BERT and RoBERTa models for sentiment analysis, topic modelling and rumour detection for clients in healthcare, energy, finance and social media, averaging 92% accuracy.",
+        "text": "Fine-tuned BERT and RoBERTa models for sentiment analysis, topic modelling and rumour detection for clients in healthcare, energy, finance and social media.",
         "tags": [
           "BERT",
           "RoBERTa",
@@ -60,7 +60,7 @@
       },
       {
         "title": "Predictive maintenance for a hydropower project",
-        "text": "Anomaly detection and predictive maintenance models for plant equipment, cutting downtime by 18%, with automated smart-meter data pipelines that cut manual reporting by 20%.",
+        "text": "Anomaly detection and predictive maintenance models for plant equipment, with automated smart-meter data pipelines.",
         "tags": [
           "Anomaly detection",
           "Scikit-learn",

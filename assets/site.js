@@ -66,8 +66,8 @@ async function renderHome() {
     ${site.seeking ? `<div class="seek"><div class="wrap"><p><b>Seeking a PhD position.</b> ${esc(site.seeking)} <a href="#contact">Get in touch →</a></p></div></div>` : ''}
     ${section('research', 'Research', 'Three questions I keep coming back to.', `<div class="themes">${site.themes.map((t, i) => `<article>
         <p class="num">0${i + 1} · ${esc(t.title)}</p><h3>${esc(t.q)}</h3><p>${esc(t.text)}</p><ul class="chips">${t.tags.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div>`, 'alt')}
-    ${section('papers', 'Papers in brief', `What I have found so far. <small>Full citations and BibTeX on the <a href="publications.html">publications page</a>.</small>`,
-      `<ul class="brief">${pubs.filter(p => p.selected).map(p => `<li><span class="yr">${esc(p.year)} · ${p.type === 'conference' ? 'Peer-reviewed' : 'Preprint'}</span>
+    ${section('papers', 'Papers in brief', `What I have written so far. <small>Full citations and BibTeX on the <a href="publications.html">publications page</a>.</small>`,
+      `<ul class="brief">${pubs.filter(p => p.selected).map(p => `<li><span class="yr">${esc(p.year)} · ${esc(p.label || (p.type === 'conference' ? 'Peer-reviewed' : 'Preprint'))}</span>
         <p>${esc(p.takeaway || p.title)}</p>${p.links?.[0]?.href ? `<a href="${esc(p.links[0].href)}" target="_blank" rel="noopener">Read the paper ↗</a>` : ''}</li>`).join('')}</ul>`)}
     ${published.length ? section('writing', 'Writing', `From the blog. <small>See <a href="blog.html">all posts</a>.</small>`,
       `<ul class="posts">${published.slice(0, 3).map(postItem).join('')}</ul>`, 'alt') : ''}
@@ -82,7 +82,7 @@ async function renderHome() {
 async function renderPublications() {
   await renderChrome('Publications');
   const pubs = await getJSON('publications.json');
-  const groups = [['conference', 'Peer-reviewed papers'], ['preprint', 'Preprints'], ['progress', 'Work in progress']];
+  const groups = [['conference', 'Peer-reviewed papers'], ['preprint', 'Preprints and technical notes'], ['progress', 'Work in progress']];
   $('main').innerHTML = `<section class="sec top"><div class="wrap">
       <p class="label">Publications</p><h1>Papers and preprints.</h1>
       <p class="lead">Author names in bold are mine.${site.links.find(l => l.label === 'Google Scholar' && l.href) ? ` An up-to-date list is on <a href="${esc(site.links.find(l => l.label === 'Google Scholar').href)}">Google Scholar</a>.` : ''}</p>
@@ -133,7 +133,7 @@ async function renderCV() {
       <p class="lead">${esc(site.title)} · <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>
       ${cv.pdf ? `<p><a class="btn" href="${esc(cv.pdf)}" target="_blank" rel="noopener">Download PDF</a></p>` : ''}
       <h2 class="gh">Education</h2>${rows(cv.education)}
-      <h2 class="gh">Publications</h2><p>${pubs.filter(p => p.type !== 'progress').length} papers and preprints, ${pubs.filter(p => p.type === 'progress').length} in preparation. Full list on the <a href="publications.html">publications page</a>.</p>
+      <h2 class="gh">Publications</h2><p>${pubs.filter(p => p.type !== 'progress').length} papers, preprints and technical notes, ${pubs.filter(p => p.type === 'progress').length} in preparation. Full list on the <a href="publications.html">publications page</a>.</p>
       <h2 class="gh">Experience</h2>${rows(cv.experience)}
       <h2 class="gh">Awards</h2>${rows(cv.awards)}
       <h2 class="gh">Skills</h2><dl class="skills">${cv.skills.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
