@@ -1,130 +1,1004 @@
+# Settings for the content editor at app.pagescms.org. Saves there go straight to the main branch.
+media:
+- name: course-files
+  label: Course files
+  input: courses
+  output: /courses
+  rename: safe
+settings:
+  content:
+    merge: true
 content:
-  - name: site-data
-    label: Site data
+- name: course-pages
+  label: Course pages
+  type: group
+  items:
+  - name: introduction-to-data-science
+    label: Introduction to Data Science
     type: file
-    path: site.json
-  - name: cv-data
-    label: CV data
-    type: file
-    path: cv.json
-  - name: projects-data
-    label: Projects data
-    type: file
-    path: projects.json
-  - name: publications-data
-    label: Publications data
-    type: file
-    path: publications.json
-  - name: posts
-    label: Posts
-    type: file
-    path: posts.json
-    list: true
+    path: courses/introduction-to-data-science/course.json
+    operations:
+      create: false
+      delete: false
     fields:
-      - name: slug
+    - name: weeks
+      label: Weeks
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: 'Week {index}: {topic}'
+      fields:
+      - name: topic
+        label: Topic
         type: string
-      - name: title
-        type: string
-      - name: date
-        type: date
-      - name: summary
-        type: text
-      - name: tags
-        type: string
-        list: true
-      - name: draft
-        type: boolean
-  - name: courses-index
-    label: Courses index
-    type: file
-    path: courses.json
-    list: true
-    fields:
-      - name: slug
-        type: string
-      - name: code
-        type: string
-      - name: title
-        type: string
-      - name: term
-        type: string
-      - name: status
-        type: string
-  - name: course-content
-    label: Course content
-    type: collection
-    path: courses
-    operations: false
-    fields:
-      - name: code
-        type: string
-      - name: title
-        type: string
-      - name: term
-        type: string
-      - name: description
-        type: text
-      - name: prerequisites
-        type: string
-        list: true
-      - name: textbooks
-        type: string
-        list: true
-      - name: weeks
-        type: object
-        list: true
-        fields:
-          - name: topic
-            type: string
-          - name: items
-            type: object
-            list: true
-            fields:
-              - name: title
-                type: string
-              - name: slides
-                type: file
-          - name: tutorial
-            type: file
-          - name: workshop
-            type: file
-      - name: files
-        type: object
-        list: true
-        fields:
-          - name: label
-            type: string
-          - name: file
-            type: file
-      - name: note
-        type: text
-  - name: animations-data
-    label: Animations data
-    type: file
-    path: animations.json
-    list: true
-    fields:
-      - name: group
-        type: string
+        required: true
       - name: items
+        label: Lectures
         type: object
-        list: true
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{title}'
         fields:
-          - name: title
-            type: string
-          - name: text
-            type: text
-          - name: image
-            type: image
-          - name: href
-            type: string
-          - name: course
-            type: string
-          - name: tags
-            type: string
-            list: true
-  - name: blog
-    label: Blog posts
-    type: collection
-    path: blog
-    operations: false
+        - name: title
+          label: Lecture title
+          type: string
+          required: true
+        - name: slides
+          label: Slides
+          type: file
+          options:
+            media: course-files
+            path: courses/introduction-to-data-science/slides
+            extensions:
+            - pdf
+            - pptx
+            - docx
+      - name: tutorial
+        label: Tutorial
+        type: file
+        options:
+          media: course-files
+          path: courses/introduction-to-data-science/tutorials
+          extensions:
+          - pdf
+          - pptx
+          - docx
+      - name: workshop
+        label: Workshop
+        type: file
+        options:
+          media: course-files
+          path: courses/introduction-to-data-science/workshops
+          extensions:
+          - pdf
+          - pptx
+          - docx
+      - name: files
+        label: Lab and other files
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{label}'
+        fields:
+        - name: label
+          label: Link text
+          type: string
+          required: true
+          description: 'For example: Lab sheet, Lab notebook, Lab data'
+        - name: file
+          label: File
+          type: file
+          options:
+            media: course-files
+            path: courses/introduction-to-data-science/labs
+            extensions:
+            - pdf
+            - ipynb
+            - csv
+            - xlsx
+            - json
+            - txt
+            - py
+            - zip
+            - docx
+          required: true
+      - name: note
+        label: Note for students
+        type: string
+    - name: description
+      label: Course description
+      type: text
+    - name: prerequisites
+      label: Prerequisites
+      type: string
+      list: true
+    - name: textbooks
+      label: Textbooks and readings
+      type: string
+      list: true
+    - name: code
+      label: Course code
+      type: string
+    - name: title
+      label: Course title
+      type: string
+      required: true
+    - name: term
+      label: Programme and semester
+      type: string
+  - name: ai-programming
+    label: AI Programming
+    type: file
+    path: courses/ai-programming/course.json
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: weeks
+      label: Weeks
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: 'Week {index}: {topic}'
+      fields:
+      - name: topic
+        label: Topic
+        type: string
+        required: true
+      - name: items
+        label: Lectures
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{title}'
+        fields:
+        - name: title
+          label: Lecture title
+          type: string
+          required: true
+        - name: slides
+          label: Slides
+          type: file
+          options:
+            media: course-files
+            path: courses/ai-programming/slides
+            extensions:
+            - pdf
+            - pptx
+            - docx
+      - name: tutorial
+        label: Tutorial
+        type: file
+        options:
+          media: course-files
+          path: courses/ai-programming/tutorials
+          extensions:
+          - pdf
+          - pptx
+          - docx
+      - name: workshop
+        label: Workshop
+        type: file
+        options:
+          media: course-files
+          path: courses/ai-programming/workshops
+          extensions:
+          - pdf
+          - pptx
+          - docx
+      - name: files
+        label: Lab and other files
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{label}'
+        fields:
+        - name: label
+          label: Link text
+          type: string
+          required: true
+          description: 'For example: Lab sheet, Lab notebook, Lab data'
+        - name: file
+          label: File
+          type: file
+          options:
+            media: course-files
+            path: courses/ai-programming/labs
+            extensions:
+            - pdf
+            - ipynb
+            - csv
+            - xlsx
+            - json
+            - txt
+            - py
+            - zip
+            - docx
+          required: true
+      - name: note
+        label: Note for students
+        type: string
+    - name: description
+      label: Course description
+      type: text
+    - name: prerequisites
+      label: Prerequisites
+      type: string
+      list: true
+    - name: textbooks
+      label: Textbooks and readings
+      type: string
+      list: true
+    - name: code
+      label: Course code
+      type: string
+    - name: title
+      label: Course title
+      type: string
+      required: true
+    - name: term
+      label: Programme and semester
+      type: string
+  - name: machine-learning
+    label: Machine Learning
+    type: file
+    path: courses/machine-learning/course.json
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: weeks
+      label: Weeks
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: 'Week {index}: {topic}'
+      fields:
+      - name: topic
+        label: Topic
+        type: string
+        required: true
+      - name: items
+        label: Lectures
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{title}'
+        fields:
+        - name: title
+          label: Lecture title
+          type: string
+          required: true
+        - name: slides
+          label: Slides
+          type: file
+          options:
+            media: course-files
+            path: courses/machine-learning/slides
+            extensions:
+            - pdf
+            - pptx
+            - docx
+      - name: tutorial
+        label: Tutorial
+        type: file
+        options:
+          media: course-files
+          path: courses/machine-learning/tutorials
+          extensions:
+          - pdf
+          - pptx
+          - docx
+      - name: workshop
+        label: Workshop
+        type: file
+        options:
+          media: course-files
+          path: courses/machine-learning/workshops
+          extensions:
+          - pdf
+          - pptx
+          - docx
+      - name: files
+        label: Lab and other files
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{label}'
+        fields:
+        - name: label
+          label: Link text
+          type: string
+          required: true
+          description: 'For example: Lab sheet, Lab notebook, Lab data'
+        - name: file
+          label: File
+          type: file
+          options:
+            media: course-files
+            path: courses/machine-learning/labs
+            extensions:
+            - pdf
+            - ipynb
+            - csv
+            - xlsx
+            - json
+            - txt
+            - py
+            - zip
+            - docx
+          required: true
+      - name: note
+        label: Note for students
+        type: string
+    - name: description
+      label: Course description
+      type: text
+    - name: prerequisites
+      label: Prerequisites
+      type: string
+      list: true
+    - name: textbooks
+      label: Textbooks and readings
+      type: string
+      list: true
+    - name: code
+      label: Course code
+      type: string
+    - name: title
+      label: Course title
+      type: string
+      required: true
+    - name: term
+      label: Programme and semester
+      type: string
+  - name: natural-language-processing
+    label: Natural Language Processing
+    type: file
+    path: courses/natural-language-processing/course.json
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: weeks
+      label: Weeks
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: 'Week {index}: {topic}'
+      fields:
+      - name: topic
+        label: Topic
+        type: string
+        required: true
+      - name: items
+        label: Lectures
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{title}'
+        fields:
+        - name: title
+          label: Lecture title
+          type: string
+          required: true
+        - name: slides
+          label: Slides
+          type: file
+          options:
+            media: course-files
+            path: courses/natural-language-processing/slides
+            extensions:
+            - pdf
+            - pptx
+            - docx
+      - name: tutorial
+        label: Tutorial
+        type: file
+        options:
+          media: course-files
+          path: courses/natural-language-processing/tutorials
+          extensions:
+          - pdf
+          - pptx
+          - docx
+      - name: workshop
+        label: Workshop
+        type: file
+        options:
+          media: course-files
+          path: courses/natural-language-processing/workshops
+          extensions:
+          - pdf
+          - pptx
+          - docx
+      - name: files
+        label: Lab and other files
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{label}'
+        fields:
+        - name: label
+          label: Link text
+          type: string
+          required: true
+          description: 'For example: Lab sheet, Lab notebook, Lab data'
+        - name: file
+          label: File
+          type: file
+          options:
+            media: course-files
+            path: courses/natural-language-processing/labs
+            extensions:
+            - pdf
+            - ipynb
+            - csv
+            - xlsx
+            - json
+            - txt
+            - py
+            - zip
+            - docx
+          required: true
+      - name: note
+        label: Note for students
+        type: string
+    - name: description
+      label: Course description
+      type: text
+    - name: prerequisites
+      label: Prerequisites
+      type: string
+      list: true
+    - name: textbooks
+      label: Textbooks and readings
+      type: string
+      list: true
+    - name: code
+      label: Course code
+      type: string
+    - name: title
+      label: Course title
+      type: string
+      required: true
+    - name: term
+      label: Programme and semester
+      type: string
+  - name: optimisation
+    label: Optimisation
+    type: file
+    path: courses/optimisation/course.json
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: weeks
+      label: Weeks
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: 'Week {index}: {topic}'
+      fields:
+      - name: topic
+        label: Topic
+        type: string
+        required: true
+      - name: items
+        label: Lectures
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{title}'
+        fields:
+        - name: title
+          label: Lecture title
+          type: string
+          required: true
+        - name: slides
+          label: Slides
+          type: file
+          options:
+            media: course-files
+            path: courses/optimisation/slides
+            extensions:
+            - pdf
+            - pptx
+            - docx
+      - name: tutorial
+        label: Tutorial
+        type: file
+        options:
+          media: course-files
+          path: courses/optimisation/tutorials
+          extensions:
+          - pdf
+          - pptx
+          - docx
+      - name: workshop
+        label: Workshop
+        type: file
+        options:
+          media: course-files
+          path: courses/optimisation/workshops
+          extensions:
+          - pdf
+          - pptx
+          - docx
+      - name: files
+        label: Lab and other files
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{label}'
+        fields:
+        - name: label
+          label: Link text
+          type: string
+          required: true
+          description: 'For example: Lab sheet, Lab notebook, Lab data'
+        - name: file
+          label: File
+          type: file
+          options:
+            media: course-files
+            path: courses/optimisation/labs
+            extensions:
+            - pdf
+            - ipynb
+            - csv
+            - xlsx
+            - json
+            - txt
+            - py
+            - zip
+            - docx
+          required: true
+      - name: note
+        label: Note for students
+        type: string
+    - name: description
+      label: Course description
+      type: text
+    - name: prerequisites
+      label: Prerequisites
+      type: string
+      list: true
+    - name: textbooks
+      label: Textbooks and readings
+      type: string
+      list: true
+    - name: code
+      label: Course code
+      type: string
+    - name: title
+      label: Course title
+      type: string
+      required: true
+    - name: term
+      label: Programme and semester
+      type: string
+  - name: discrete-mathematics
+    label: Discrete Mathematics
+    type: file
+    path: courses/discrete-mathematics/course.json
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: weeks
+      label: Weeks
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: 'Week {index}: {topic}'
+      fields:
+      - name: topic
+        label: Topic
+        type: string
+        required: true
+      - name: items
+        label: Lectures
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{title}'
+        fields:
+        - name: title
+          label: Lecture title
+          type: string
+          required: true
+        - name: slides
+          label: Slides
+          type: file
+          options:
+            media: course-files
+            path: courses/discrete-mathematics/slides
+            extensions:
+            - pdf
+            - pptx
+            - docx
+      - name: tutorial
+        label: Tutorial
+        type: file
+        options:
+          media: course-files
+          path: courses/discrete-mathematics/tutorials
+          extensions:
+          - pdf
+          - pptx
+          - docx
+      - name: workshop
+        label: Workshop
+        type: file
+        options:
+          media: course-files
+          path: courses/discrete-mathematics/workshops
+          extensions:
+          - pdf
+          - pptx
+          - docx
+      - name: files
+        label: Lab and other files
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{label}'
+        fields:
+        - name: label
+          label: Link text
+          type: string
+          required: true
+          description: 'For example: Lab sheet, Lab notebook, Lab data'
+        - name: file
+          label: File
+          type: file
+          options:
+            media: course-files
+            path: courses/discrete-mathematics/labs
+            extensions:
+            - pdf
+            - ipynb
+            - csv
+            - xlsx
+            - json
+            - txt
+            - py
+            - zip
+            - docx
+          required: true
+      - name: note
+        label: Note for students
+        type: string
+    - name: description
+      label: Course description
+      type: text
+    - name: prerequisites
+      label: Prerequisites
+      type: string
+      list: true
+    - name: textbooks
+      label: Textbooks and readings
+      type: string
+      list: true
+    - name: code
+      label: Course code
+      type: string
+    - name: title
+      label: Course title
+      type: string
+      required: true
+    - name: term
+      label: Programme and semester
+      type: string
+  - name: software-engineering
+    label: Software Engineering
+    type: file
+    path: courses/software-engineering/course.json
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: weeks
+      label: Weeks
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: 'Week {index}: {topic}'
+      fields:
+      - name: topic
+        label: Topic
+        type: string
+        required: true
+      - name: items
+        label: Lectures
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{title}'
+        fields:
+        - name: title
+          label: Lecture title
+          type: string
+          required: true
+        - name: slides
+          label: Slides
+          type: file
+          options:
+            media: course-files
+            path: courses/software-engineering/slides
+            extensions:
+            - pdf
+            - pptx
+            - docx
+      - name: tutorial
+        label: Tutorial
+        type: file
+        options:
+          media: course-files
+          path: courses/software-engineering/tutorials
+          extensions:
+          - pdf
+          - pptx
+          - docx
+      - name: workshop
+        label: Workshop
+        type: file
+        options:
+          media: course-files
+          path: courses/software-engineering/workshops
+          extensions:
+          - pdf
+          - pptx
+          - docx
+      - name: files
+        label: Lab and other files
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{label}'
+        fields:
+        - name: label
+          label: Link text
+          type: string
+          required: true
+          description: 'For example: Lab sheet, Lab notebook, Lab data'
+        - name: file
+          label: File
+          type: file
+          options:
+            media: course-files
+            path: courses/software-engineering/labs
+            extensions:
+            - pdf
+            - ipynb
+            - csv
+            - xlsx
+            - json
+            - txt
+            - py
+            - zip
+            - docx
+          required: true
+      - name: note
+        label: Note for students
+        type: string
+    - name: description
+      label: Course description
+      type: text
+    - name: prerequisites
+      label: Prerequisites
+      type: string
+      list: true
+    - name: textbooks
+      label: Textbooks and readings
+      type: string
+      list: true
+    - name: code
+      label: Course code
+      type: string
+    - name: title
+      label: Course title
+      type: string
+      required: true
+    - name: term
+      label: Programme and semester
+      type: string
+- name: course-list
+  label: Course list
+  type: file
+  path: courses.json
+  list: true
+  operations:
+    create: false
+    delete: false
+  fields:
+  - name: title
+    label: Course title
+    type: string
+    required: true
+  - name: code
+    label: Course code
+    type: string
+  - name: term
+    label: Programme and semester
+    type: string
+  - name: status
+    label: Show under
+    type: select
+    required: true
+    options:
+      values:
+      - value: current
+        label: Current courses
+      - value: past
+        label: Courses taught
+      - value: hidden
+        label: Hidden
+  - name: slug
+    label: Folder name
+    type: string
+    readonly: true
+    description: Links the course to its page. Do not add a new course here without its folder.
+- name: papers
+  label: Papers
+  type: file
+  path: publications.json
+  list: true
+  operations:
+    create: false
+    delete: false
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: type
+    label: Type
+    type: select
+    required: true
+    options:
+      values:
+      - value: conference
+        label: Conference paper, peer-reviewed
+      - value: journal
+        label: Journal paper, peer-reviewed
+      - value: preprint
+        label: Preprint or technical note
+      - value: progress
+        label: In preparation
+  - name: label
+    label: Label
+    type: string
+    description: 'Optional. Replaces the usual label, for example: Technical note'
+  - name: authors
+    label: Authors
+    type: string
+    required: true
+    description: 'For example: Singh, B., Dhakal, S., and Mandal, N.'
+  - name: year
+    label: Year
+    type: number
+    required: true
+  - name: venue
+    label: Published in
+    type: string
+  - name: doi
+    label: DOI
+    type: string
+  - name: abstract
+    label: Summary
+    type: text
+  - name: takeaway
+    label: Short summary
+    type: text
+    description: Shown when there is no summary above.
+  - name: links
+    label: Links
+    type: object
+    list: true
+    fields:
+    - name: label
+      label: Link text
+      type: string
+      required: true
+      description: 'Shown as: Read the paper'
+    - name: href
+      label: Web address
+      type: string
+      required: true
+  - name: id
+    label: Citation key
+    type: string
+    required: true
+    description: 'One word with no spaces, for example: singh2026review'
+  - name: selected
+    label: Selected
+    type: boolean
+- name: cv
+  label: CV
+  type: file
+  path: cv.json
+  operations:
+    create: false
+    delete: false
+  fields:
+  - name: experience
+    label: Experience
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{what}'
+    fields:
+    - name: what
+      label: Role
+      type: string
+      required: true
+    - name: where
+      label: Place
+      type: string
+    - name: when
+      label: Dates
+      type: string
+    - name: points
+      label: Details
+      type: text
+      list: true
+  - name: education
+    label: Education
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{what}'
+    fields:
+    - name: what
+      label: Qualification
+      type: string
+      required: true
+    - name: where
+      label: Place
+      type: string
+    - name: when
+      label: Year
+      type: string
+  - name: awards
+    label: Awards
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{what}'
+    fields:
+    - name: what
+      label: Award
+      type: string
+      required: true
+    - name: where
+      label: Place
+      type: string
+    - name: when
+      label: Dates
+      type: string

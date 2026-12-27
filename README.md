@@ -21,6 +21,8 @@ It is a plain static site with no build step. Every page is drawn in the browser
 
 ## Common tasks
 
+**Use the content editor.** Sign in at <https://app.pagescms.org> to edit course pages, the course list, papers and the CV with forms, and to upload files. Each save goes straight to `main`. What can be edited is set in `.pages.yml`. When you add a field to a JSON list, add it there too, or a save will remove it.
+
 **Edit the headline, bio or research questions.** Edit `site.json`. `bio` text may contain simple HTML such as `<em>` or links. Each entry in `themes` has a question `q`, a `text` and a `link`. `nav` is the top menu and `more` holds the extra footer links.
 
 **Add a photo.** Put it at `assets/photo.jpg` (square works best) and set `"photo": "assets/photo.jpg"` in `site.json`. With no photo, it is left out.
@@ -33,7 +35,7 @@ It is a plain static site with no build step. Every page is drawn in the browser
 
 **Add a downloadable CV.** Upload the PDF (for example `cv.pdf`) and set `"pdf": "cv.pdf"` in `cv.json`.
 
-**Courses.** Add an entry to `courses.json` and create `courses/<slug>/course.json` with `slides`, `tutorials` and `workshops` folders. `status` is `current`, `past` or `hidden`. Set PDF paths in `course.json` relative to the course folder; an empty path shows nothing. A week can also have `files` (a list of `label` and `file`, for lab sheets, notebooks or data) and a short `note`.
+**Courses.** Add an entry to `courses.json` and create `courses/<slug>/course.json` with `slides`, `tutorials` and `workshops` folders. `status` is `current`, `past` or `hidden`. Set file paths in `course.json` relative to the course folder, or as full paths starting with `/courses/`; an empty path shows nothing. A week can also have `files` (a list of `label` and `file`, for lab sheets, notebooks or data) and a short `note`.
 
 ## Preview locally
 
