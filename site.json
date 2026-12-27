@@ -5,25 +5,10 @@
   "location": "Biratnagar, Nepal",
   "email": "mailbasantasingh@gmail.com",
   "bio": [
-    "Language models now answer questions about medicine, law and science in the same confident voice whether they are right or wrong. I want to find out <em>when an answer can actually be trusted</em>, and how to build models that know when to say “I don't know”.",
-    "My route here was not a straight line. I studied computer science at South Asian University in New Delhi, where my first research project hunted for rumours on Twitter. I then spent three years as an engineer on a hydropower project in the Himalayas, teaching models to predict when equipment would fail. Today I teach AI to undergraduate and master's students in eastern Nepal, and I spend the rest of my time on the research questions below."
-  ],
-  "seeking": "",
-  "roles": [
-    [
-      "Based in",
-      "Biratnagar, Nepal"
-    ],
-    [
-      "Toolkit",
-      "Python, PyTorch, Hugging Face, scikit-learn"
-    ]
+    "I studied computer science at South Asian University in New Delhi, where my first research project hunted for rumours on Twitter. I then spent three years as an engineer on a hydropower project in the Himalayas.",
+    "Today I teach AI to undergraduate and master’s students in eastern Nepal."
   ],
   "links": [
-    {
-      "label": "CV",
-      "href": "cv.html"
-    },
     {
       "label": "Google Scholar",
       "href": ""
@@ -47,24 +32,12 @@
       "href": "index.html#research"
     },
     {
-      "label": "Publications",
+      "label": "Papers",
       "href": "publications.html"
-    },
-    {
-      "label": "Projects",
-      "href": "projects.html"
     },
     {
       "label": "Teaching",
       "href": "teaching.html"
-    },
-    {
-      "label": "Animations",
-      "href": "animations.html"
-    },
-    {
-      "label": "Blog",
-      "href": "blog.html"
     },
     {
       "label": "CV",
@@ -72,42 +45,53 @@
     },
     {
       "label": "Contact",
-      "href": "index.html#contact"
+      "href": "#contact"
     }
   ],
   "themes": [
     {
       "q": "What should count as evidence that a medical AI is safe?",
-      "title": "Evaluation for high-stakes domains",
-      "text": "Passing a medical exam is not the same as being useful, or safe, at a bedside. I look at what today's medical LLM benchmarks actually measure, where they fall short, and what a risk-based evaluation should demand before anyone makes a clinical claim.",
-      "tags": [
-        "Medical LLMs",
-        "Benchmarks",
-        "Safety"
-      ]
+      "text": "Passing a medical exam is not the same as being safe at a bedside. My review maps 17 studies and resources, names three recurring gaps, and proposes a six-stage way to close them.",
+      "link": {
+        "label": "Read the review preprint",
+        "href": "https://doi.org/10.5281/zenodo.24435159"
+      }
     },
     {
       "q": "Does the model know when it is wrong?",
-      "title": "Trustworthy LLM evaluation",
-      "text": "Two models with the same benchmark score can be very different to rely on: one is confidently wrong, the other hesitates exactly when it should. I study calibration, uncertainty and abstention, and how checking claims against sources can catch errors that a single score hides.",
-      "tags": [
-        "Calibration",
-        "Abstention",
-        "Source-grounded verification"
-      ]
+      "text": "One small vision model declined 83 of 90 cloud-covered pictures. When I reworded the option to decline, it declined only 46. Caution depended on the wording, so it is not yet a stable skill.",
+      "link": {
+        "label": "Read the pilot",
+        "href": "post.html?p=when-ai-cannot-see-nepal"
+      }
     },
     {
-      "q": "Can a model learn more from less?",
-      "title": "Low-resource language modelling",
-      "text": "Nepali has a tiny fraction of the text that English models learn from. Rather than waiting for more data, I test whether changing the architecture itself, for example swapping in Kolmogorov–Arnold layers, lets a model get further on the data that exists.",
-      "tags": [
-        "Nepali NLP",
-        "Kolmogorov–Arnold networks",
-        "Data efficiency"
-      ]
+      "q": "Can a language model learn more from less Nepali?",
+      "text": "Nepali has a tiny fraction of the text that English models learn from. I have trained a first baseline on 200,000 news articles. Next is a controlled test of whether a different kind of layer helps.",
+      "link": {
+        "label": "Read the technical note",
+        "href": "https://doi.org/10.5281/zenodo.24434430"
+      }
     }
   ],
   "footer": "",
-  "teaching_blurb": "I teach the way I learned best: an idea on the board, then straight into Python to see it work, or break. My students build and test models every week, and the best of their questions turn into supervised research projects.",
-  "contact_blurb": "Email is the best way to reach me. I am happy to share my CV, transcripts or writing samples, and to talk about research ideas."
+  "teaching_blurb": "An idea on the board, then straight into Python to see it work, or break. I have taught six courses at PUSAT, from discrete mathematics to natural language processing.",
+  "role": "AI researcher and lecturer",
+  "affiliation": "PUSAT, Purbanchal University",
+  "headline": "When should an AI say “I don’t know”?",
+  "intro": "Language models answer in the same confident voice whether they are right or wrong. I study when an answer can be trusted, in medicine and in low-resource languages such as Nepali.",
+  "more": [
+    {
+      "label": "Projects",
+      "href": "projects.html"
+    },
+    {
+      "label": "Blog",
+      "href": "blog.html"
+    },
+    {
+      "label": "Animations",
+      "href": "animations.html"
+    }
+  ]
 }
