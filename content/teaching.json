@@ -1,0 +1,30 @@
+{
+  "title": "Teaching",
+  "label": "Teaching",
+  "heading": "Courses and materials.",
+  "intro": "Courses taught at Purbanchal University",
+  "current_heading": "Current courses",
+  "past_heading": "Courses taught",
+  "sections": [
+    {
+      "heading": "Animations",
+      "text": "Interactive lessons that students can step through at their own pace. [See the animations](animations.html)"
+    },
+    {
+      "heading": "Supervision",
+      "text": "I supervise undergraduate and postgraduate projects and theses, from research question to written results."
+    }
+  ],
+  "course": {
+    "back": "All courses",
+    "schedule": "Weekly schedule",
+    "week": "Week",
+    "slides": "Slides",
+    "tutorial": "Tutorial",
+    "workshop": "Workshop",
+    "prerequisites": "Prerequisites",
+    "textbooks": "Textbooks and readings",
+    "empty": "Slides will be posted here."
+  },
+  "description": "Basanta Singh: AI researcher and adjunct faculty at PUSAT, Purbanchal University, working on LLM evaluation, calibration and abstention, and low-resource NLP."
+}

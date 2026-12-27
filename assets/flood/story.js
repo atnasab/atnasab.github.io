@@ -104,10 +104,11 @@ const here = t < .5 ? a : b, flood = here.size > 2000;
 }
 
 const squares = (n, per, colour) => `<svg viewBox="0 0 ${per * 10 - 2} ${Math.ceil(n / per) * 10 - 2}" style="max-width:${per * 17}px" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<rect x="${i % per * 10}" y="${Math.floor(i / per) * 10}" width="8" height="8" rx="1" fill="${colour}"/>`).join('')}</svg>`;
-$('squares').innerHTML = [[347, 25, 'var(--land)', '347 hectares', 'Cropland on WorldCover 2021, the highest of five land cover maps. The lowest shows 212.'],
-  [29, 8, 'var(--field)', '29 hectares', 'Fields on the global field map for 2025. The 2024 edition shows 3.'], [4, 8, 'var(--field)', '4 hectares', 'The same field map for 2025, hiding scores below 0.5']]
-  .map(([n, per, c, big, text]) => `<div>${squares(n, per, c)}<b>${big}</b><span>${text}</span></div>`).join('');
-const COUNTS = [['Farmland affected, in the government\'s assessment', '1,806 ha', 1806, 1806, '#cfd6d0', 6], ['Land of all kinds damaged, in the National Planning Commission\'s report', '1,206 ha', 1206, 1206, '#cfd6d0', 7],
-  ['Green ground still bare a month later, seen by satellite', '959 ha', 959, 959, 'var(--lost)'], ['Cropland in the flood\'s path, on five land cover maps', '212 to 347 ha', 347, 212, 'var(--land)'], ['Fields in the flood\'s path, on the 2025 global field map', '29 ha', 29, 29, 'var(--field)']];
-$('counts').innerHTML = COUNTS.map(([name, text, high, low, c, ref]) => `<div><p><span>${name}${ref ? `<a class="ref" href="#s${ref}">${ref}</a>` : ''}</span><b>${text}</b></p><i style="--c:${c};--low:${100 * low / high}%;width:${100 * high / 1806}%"></i></div>`).join('');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const SQUARE_COLOURS = ['var(--land)', 'var(--field)', 'var(--field)'], COUNT_COLOURS = ['#cfd6d0', '#cfd6d0', 'var(--lost)', 'var(--land)', 'var(--field)'];
+getJSON('content/flood-story.json').then(({ squares: sq = [], counts = [] }) => {
+  $('squares').innerHTML = sq.map((q, i) => `<div>${squares(+q.number || 0, q.number > 100 ? 25 : 8, SQUARE_COLOURS[i] || 'var(--field)')}<b>${esc(q.label)}</b><span>${esc(q.text)}</span></div>`).join('');
+  const most = Math.max(...counts.map(c => +c.highest || 0));
+  $('counts').innerHTML = counts.map((c, i) => `<div><p><span>${esc(c.name)}${c.source ? `<a class="ref" href="#s${+c.source}">${+c.source}</a>` : ''}</span><b>${esc(c.label)}</b></p><i style="--c:${COUNT_COLOURS[i] || '#cfd6d0'};--low:${100 * (c.lowest || c.highest) / c.highest}%;width:${100 * c.highest / most}%"></i></div>`).join('');
+});
 startMap();

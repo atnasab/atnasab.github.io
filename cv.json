@@ -1,8 +1,16 @@
 {
   "pdf": "",
   "education": [
-    { "when": "2019", "what": "M.Sc. Computer Science", "where": "South Asian University, New Delhi, India" },
-    { "when": "2017", "what": "Bachelor of Computer Applications (BCA)", "where": "Davangere University, India (Bapuji Institute of Hi-Tech Education)" }
+    {
+      "when": "2019",
+      "what": "M.Sc. Computer Science",
+      "where": "South Asian University, New Delhi, India"
+    },
+    {
+      "when": "2017",
+      "what": "Bachelor of Computer Applications (BCA)",
+      "where": "Davangere University, India (Bapuji Institute of Hi-Tech Education)"
+    }
   ],
   "experience": [
     {
@@ -29,13 +37,17 @@
       "when": "Feb 2024 – Nov 2024",
       "what": "Module Lecturer, Computational Mathematics",
       "where": "Herald College Kathmandu, Nepal (partner: University of Wolverhampton)",
-      "points": ["Created and taught the module with Python-based practicals."]
+      "points": [
+        "Created and taught the module with Python-based practicals."
+      ]
     },
     {
       "when": "Jul 2020 – present",
       "what": "Freelance Data Scientist",
       "where": "Upwork, global clients",
-      "points": ["NLP and machine learning solutions for clients in healthcare, energy, finance and social media, in Python, PyTorch and TensorFlow; transformer models (BERT, RoBERTa) for sentiment analysis, topic modelling and rumour detection."]
+      "points": [
+        "NLP and machine learning solutions for clients in healthcare, energy, finance and social media, in Python, PyTorch and TensorFlow; transformer models (BERT, RoBERTa) for sentiment analysis, topic modelling and rumour detection."
+      ]
     },
     {
       "when": "Apr 2021 – Feb 2024",
@@ -51,17 +63,49 @@
       "when": "May 2018 – Jun 2019",
       "what": "Research Assistant, Data Science & Analytics Lab",
       "where": "South Asian University, New Delhi, India",
-      "points": ["Worked on rumour detection and sentiment analysis on large-scale Twitter data; co-authored a peer-reviewed paper (WI '19)."]
+      "points": [
+        "Worked on rumour detection and sentiment analysis on large-scale Twitter data; co-authored a peer-reviewed paper (WI '19)."
+      ]
     }
   ],
   "awards": [
-    { "when": "2017 – 2019", "what": "SAARC Silver Jubilee Scholarship" },
-    { "when": "2014 – 2017", "what": "General Cultural Scholarship Award" }
+    {
+      "when": "2017 – 2019",
+      "what": "SAARC Silver Jubilee Scholarship"
+    },
+    {
+      "when": "2014 – 2017",
+      "what": "General Cultural Scholarship Award"
+    }
   ],
   "skills": [
-    ["Research", "LLM evaluation, calibration and uncertainty, abstention, NLP, misinformation detection, research supervision"],
-    ["Programming", "Python, C/C++, SQL, JavaScript"],
-    ["ML libraries", "PyTorch, TensorFlow, Scikit-learn, Hugging Face Transformers, spaCy"],
-    ["Data and tools", "Pandas, NumPy, Matplotlib, Jupyter, Git, Docker, AWS, Google Cloud Platform"]
-  ]
+    {
+      "name": "Research",
+      "text": "LLM evaluation, calibration and uncertainty, abstention, NLP, misinformation detection, research supervision"
+    },
+    {
+      "name": "Programming",
+      "text": "Python, C/C++, SQL, JavaScript"
+    },
+    {
+      "name": "ML libraries",
+      "text": "PyTorch, TensorFlow, Scikit-learn, Hugging Face Transformers, spaCy"
+    },
+    {
+      "name": "Data and tools",
+      "text": "Pandas, NumPy, Matplotlib, Jupyter, Git, Docker, AWS, Google Cloud Platform"
+    }
+  ],
+  "title": "CV",
+  "description": "Basanta Singh: AI researcher and adjunct faculty at PUSAT, Purbanchal University, working on LLM evaluation, calibration and abstention, and low-resource NLP.",
+  "headings": {
+    "education": "Education",
+    "awards": "Awards",
+    "skills": "Skills",
+    "experience": "Experience",
+    "papers": "Papers",
+    "papers_link": "See details and citations",
+    "pdf": "Download PDF"
+  },
+  "sections": []
 }

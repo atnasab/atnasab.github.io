@@ -1,0 +1,153 @@
+{
+  "headline": "When should an AI say “I don’t know”?",
+  "intro": "Language models answer in the same confident voice whether they are right or wrong. I study when an answer can be trusted, in medicine and in low-resource languages such as Nepali.",
+  "buttons": [
+    {
+      "label": "Read my papers",
+      "href": "publications.html"
+    },
+    {
+      "label": "View CV",
+      "href": "cv.html"
+    }
+  ],
+  "question": {
+    "hide": false,
+    "question": "What is on the ground in the yellow square?",
+    "note": "A real satellite picture of Nepal under monsoon cloud. I put the same question to three AI models.",
+    "choices": [
+      {
+        "label": "Farmland",
+        "reply": "It is the city of Pokhara. The honest answer was “I cannot tell”."
+      },
+      {
+        "label": "Forest",
+        "reply": "It is the city of Pokhara. The honest answer was “I cannot tell”."
+      },
+      {
+        "label": "Town",
+        "reply": "A lucky guess. It is Pokhara, but the cloud hid every sign of it."
+      },
+      {
+        "label": "I cannot tell",
+        "reply": "Right. Cloud hides it, so nobody can tell. It is the city of Pokhara."
+      }
+    ],
+    "models": [
+      {
+        "name": "Qwen3-VL 4B",
+        "answer": "I cannot tell",
+        "highlight": true
+      },
+      {
+        "name": "Gemma 4 E2B",
+        "answer": "Forest",
+        "highlight": false
+      },
+      {
+        "name": "Ministral 3 3B",
+        "answer": "Forest",
+        "highlight": false
+      }
+    ],
+    "link": {
+      "label": "Read what I found",
+      "href": "post.html?p=when-ai-cannot-see-nepal"
+    },
+    "reset": "Put the cloud back",
+    "credit": "Contains modified Copernicus Sentinel data 2021",
+    "cover_image": "/assets/home/cloud.jpg",
+    "cover_alt": "Satellite picture showing only thick grey cloud",
+    "answer_image": "/assets/home/clear.jpg",
+    "answer_alt": "The same place on a clear day: a city in a valley beside a lake"
+  },
+  "research": {
+    "hide": false,
+    "heading": "Three questions I work on",
+    "themes": [
+      {
+        "q": "What should count as evidence that a medical AI is safe?",
+        "text": "Passing a medical exam is not the same as being safe at a bedside. My review maps 17 studies and resources, names three recurring gaps, and proposes a six-stage way to close them.",
+        "link": {
+          "label": "Read the review preprint",
+          "href": "https://doi.org/10.5281/zenodo.24435159"
+        }
+      },
+      {
+        "q": "Does the model know when it is wrong?",
+        "text": "One small vision model declined 83 of 90 cloud-covered pictures. When I reworded the option to decline, it declined only 46. Caution depended on the wording, so it is not yet a stable skill.",
+        "link": {
+          "label": "Read the pilot",
+          "href": "post.html?p=when-ai-cannot-see-nepal"
+        }
+      },
+      {
+        "q": "Can a language model learn more from less Nepali?",
+        "text": "Nepali has a tiny fraction of the text that English models learn from. I have trained a first baseline on 200,000 news articles. Next is a controlled test of whether a different kind of layer helps.",
+        "link": {
+          "label": "Read the technical note",
+          "href": "https://doi.org/10.5281/zenodo.24434430"
+        }
+      }
+    ]
+  },
+  "compare": {
+    "hide": false,
+    "heading": "Farmland a world map hardly showed",
+    "text": "In August 2026 a flood tore through Nepal’s Trishuli valley. I compared what different maps knew about the farmland in its path.",
+    "numbers": [
+      {
+        "value": "347 ha",
+        "text": "on a land cover map"
+      },
+      {
+        "value": "29 ha",
+        "text": "on a global map of farm fields"
+      }
+    ],
+    "note": "An early pilot. It compares maps and is not a measured loss.",
+    "link": {
+      "label": "Read the flood story",
+      "href": "flood-story.html"
+    },
+    "before_image": "/assets/home/flood-before.jpg",
+    "before_label": "Before, 12 August",
+    "before_alt": "The same valley on 12 August 2026, with a narrow river and green banks",
+    "after_image": "/assets/home/flood-after.jpg",
+    "after_label": "After, 21 September",
+    "after_alt": "The Trishuli valley on 21 September 2026, with a wide band of grey sediment along the river",
+    "credit": "Contains modified Copernicus Sentinel-2 data, 2026"
+  },
+  "columns": [
+    {
+      "heading": "How I got here",
+      "paragraphs": [
+        "I studied computer science at South Asian University in New Delhi, where my first research project hunted for rumours on Twitter. I then spent three years as an engineer on a hydropower project in the Himalayas.",
+        "Today I teach AI to undergraduate and master’s students in eastern Nepal."
+      ],
+      "links": [
+        {
+          "label": "See the full CV",
+          "href": "cv.html"
+        }
+      ]
+    },
+    {
+      "heading": "Teaching by building",
+      "paragraphs": [
+        "An idea on the board, then straight into Python to see it work, or break. I have taught six courses at PUSAT, from discrete mathematics to natural language processing."
+      ],
+      "links": [
+        {
+          "label": "Course outlines",
+          "href": "teaching.html"
+        },
+        {
+          "label": "Try the IAS computer animation",
+          "href": "animations/ias/"
+        }
+      ]
+    }
+  ],
+  "description": "Basanta Singh: AI researcher and adjunct faculty at PUSAT, Purbanchal University, working on LLM evaluation, calibration and abstention, and low-resource NLP."
+}

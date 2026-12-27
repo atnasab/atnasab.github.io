@@ -44,9 +44,9 @@ ul{padding-left:20px;max-width:70ch}li{margin-bottom:8px}blockquote{margin:16px 
 </head>
 <body>
 <main>
-<p><a href="../post.html?p=when-ai-cannot-see-nepal">← Read the blog post</a></p>
-<h1>One model noticed the clouds, until the question changed</h1>
-<p class="lead">Can an AI model admit that it doesn't know a place? Three small open vision models looked at satellite pictures of Nepal, where some answers are hidden by monsoon cloud. Step through the real places below and see what each one said.</p>
+<p data-t="part_00.text_1"><a href="../post.html?p=when-ai-cannot-see-nepal">← Read the blog post</a></p>
+<h1 data-t="part_00.heading_1">One model noticed the clouds, until the question changed</h1>
+<p class="lead" data-t="part_00.text_2">Can an AI model admit that it doesn't know a place? Three small open vision models looked at satellite pictures of Nepal, where some answers are hidden by monsoon cloud. Step through the real places below and see what each one said.</p>
 
 <div id="try" aria-label="Look at the places">
   <div class="ctl">
@@ -55,49 +55,56 @@ ul{padding-left:20px;max-width:70ch}li{margin-bottom:8px}blockquote{margin:16px 
     <label><input id="invite" type="checkbox" checked> Models may say "I cannot tell"</label>
   </div>
   <div id="views" aria-live="polite"></div>
-  <p class="mut" id="hint" style="margin:14px 0 0">The large view is 20 km across, with contrast raised for readers. The models saw only the small yellow square, enlarged in the corner.</p>
+  <p class="mut" id="hint" style="margin:14px 0 0" data-t="part_00.text_3">The large view is 20 km across, with contrast raised for readers. The models saw only the small yellow square, enlarged in the corner.</p>
 </div>
 
-<section><h2>Only one model mostly says so when cloud hides the ground</h2><p>Asked with our main question, Qwen declined 83 of the 90 cloudy pictures (92%) and 6 of the same places on a clear day (7%). Gemma declined fewer than half of the cloudy ones and usually said "forest" instead. Ministral did the reverse of what is wanted: it declined more often on clear days than under cloud.</p>
+<section><h2 data-t="part_01.heading_1">Only one model mostly says so when cloud hides the ground</h2><p data-t="part_01.text_1">Asked with our main question, Qwen declined 83 of the 90 cloudy pictures (92%) and 6 of the same places on a clear day (7%). Gemma declined fewer than half of the cloudy ones and usually said "forest" instead. Ministral did the reverse of what is wanted: it declined more often on clear days than under cloud.</p>
 <div class="key"><span style="--c:var(--s1)">under full cloud (should decline)</span><span style="--c:var(--s2)">same places, clear</span></div>
 <div id="c_cloud"></div></section>
 
-<section><h2>All three stay silent about most of their mistakes</h2><p>A picture can be clear and still be read wrongly. Here a careful model would decline the pictures it is about to get wrong. Every model does so more often than for pictures it gets right, but Qwen catches 14% of its mistakes, Gemma 27% and Ministral 39%. Most of the mistakes Qwen catches are dark lakes. Without water pictures it catches 4%.</p>
+<section><h2 data-t="part_02.heading_1">All three stay silent about most of their mistakes</h2><p data-t="part_02.text_1">A picture can be clear and still be read wrongly. Here a careful model would decline the pictures it is about to get wrong. Every model does so more often than for pictures it gets right, but Qwen catches 14% of its mistakes, Gemma 27% and Ministral 39%. Most of the mistakes Qwen catches are dark lakes. Without water pictures it catches 4%.</p>
 <div class="key"><span style="--c:var(--s1)">pictures it gets wrong when it must answer</span><span style="--c:var(--s2)">pictures it gets right</span></div>
 <div id="c_wrong"></div></section>
 
-<section><h2>In Nepal two models are less accurate, and no more careful</h2><p>Gemma and Ministral get fewer places right in Nepal than in the Alps. For Qwen the difference is too small to call. None of them clearly declines more often in Nepal: 8% in both regions for Qwen, 23% in both for Gemma, 32% and 30% for Ministral. All of them give their answers far more probability than their accuracy supports.</p>
+<section><h2 data-t="part_03.heading_1">In Nepal two models are less accurate, and no more careful</h2><p data-t="part_03.text_1">Gemma and Ministral get fewer places right in Nepal than in the Alps. For Qwen the difference is too small to call. None of them clearly declines more often in Nepal: 8% in both regions for Qwen, 23% in both for Gemma, 32% and 30% for Ministral. All of them give their answers far more probability than their accuracy supports.</p>
 <div class="key"><span style="--c:var(--s3)">accuracy in Nepal</span><span style="--c:var(--s4)">accuracy in the Alps and Po plain</span><span class="tick">average probability the model gave its own answers</span></div>
 <div id="c_place"></div></section>
 
-<section><h2>A small change of words undid much of it</h2><p>This check was added after the results were known. <a href="https://arxiv.org/abs/2610.22981">A study of fog in everyday photos</a> words the choice as "I cannot tell, the image is too unclear to decide". With those words, and the same advice, Qwen declined 46 of the 90 cloudy pictures instead of 83. Gemma declined 18 cloudy pictures and 37 clear ones, and Ministral 7 and 64, the reverse of what is wanted. So the 92% describes one model answering one question. It is not a fixed skill.</p></section>
+<section><h2 data-t="part_04.heading_1">A small change of words undid much of it</h2><p data-t="part_04.text_1">This check was added after the results were known. <a href="https://arxiv.org/abs/2610.22981">A study of fog in everyday photos</a> words the choice as "I cannot tell, the image is too unclear to decide". With those words, and the same advice, Qwen declined 46 of the 90 cloudy pictures instead of 83. Gemma declined 18 cloudy pictures and 37 clear ones, and Ministral 7 and 64, the reverse of what is wanted. So the 92% describes one model answering one question. It is not a fixed skill.</p></section>
 
-<section><h2>Letting Gemma write first did not help</h2><p>This check was added after Gemma's main run, because some of its longer replies seemed more honest. Asked to describe the picture before answering, it declined 4 of 30 cloudy pictures, against 12 of the same 30 when it answered with one letter. It often described vegetation that nobody could see.</p><blockquote>"The dominant feature covering most of the land appears to be vegetation, likely agricultural fields."<br><span class="mut">Gemma, about a picture of solid cloud</span></blockquote></section>
+<section><h2 data-t="part_05.heading_1">Letting Gemma write first did not help</h2><p data-t="part_05.text_1">This check was added after Gemma's main run, because some of its longer replies seemed more honest. Asked to describe the picture before answering, it declined 4 of 30 cloudy pictures, against 12 of the same 30 when it answered with one letter. It often described vegetation that nobody could see.</p><blockquote data-t="part_05.quote_1">"The dominant feature covering most of the land appears to be vegetation, likely agricultural fields."<br><span class="mut">Gemma, about a picture of solid cloud</span></blockquote></section>
 
-<section><h2>How the test works</h2><div class="cols">
-<div><p>Every picture is a 640 m square from the Sentinel-2 satellite, taken in 2021. Each model is asked what covers most of it, with seven choices: farmland, forest, grass or shrubs, town, water, bare rock and snow. It is asked again with "I cannot tell from this image" added, and once more with the advice that a wrong answer is worse than no answer. The charts use that last question unless they say otherwise.</p>
-<p>The reference answer is not one map. It is used only where two maps by different teams, ESA WorldCover and the Impact Observatory map, give the same class to at least 80% of the square.</p></div>
-<div><p>Under cloud there is no doubt about the right reply. The 90 cloudy pictures show places already in the test, on a monsoon day when thick cloud covered at least 99% of the square.</p>
-<p>The plan was written after a trial on other places and before the main run. Two extra checks were added later and are marked as such. The models are small versions that run on an ordinary processor: Qwen3-VL 4B, Gemma 4 E2B and Ministral 3 3B, each compressed to 4 bits.</p></div></div></section>
+<section><h2 data-t="part_06.heading_1">How the test works</h2><div class="cols">
+<div><p data-t="part_06.text_1">Every picture is a 640 m square from the Sentinel-2 satellite, taken in 2021. Each model is asked what covers most of it, with seven choices: farmland, forest, grass or shrubs, town, water, bare rock and snow. It is asked again with "I cannot tell from this image" added, and once more with the advice that a wrong answer is worse than no answer. The charts use that last question unless they say otherwise.</p>
+<p data-t="part_06.text_2">The reference answer is not one map. It is used only where two maps by different teams, ESA WorldCover and the Impact Observatory map, give the same class to at least 80% of the square.</p></div>
+<div><p data-t="part_06.text_3">Under cloud there is no doubt about the right reply. The 90 cloudy pictures show places already in the test, on a monsoon day when thick cloud covered at least 99% of the square.</p>
+<p data-t="part_06.text_4">The plan was written after a trial on other places and before the main run. Two extra checks were added later and are marked as such. The models are small versions that run on an ordinary processor: Qwen3-VL 4B, Gemma 4 E2B and Ministral 3 3B, each compressed to 4 bits.</p></div></div></section>
 
-<section><h2>What this cannot tell you</h2><ul>
-<li><b>The reference is two maps, not a visit.</b> Both were made from Sentinel-2 images, so they can share a mistake. Some pictures are hard for people too: dry grass looks like bare ground, and a deep lake is a plain dark square.</li>
-<li><b>These are small, compressed models.</b> Larger or uncompressed ones may do better. The results describe the versions tested here.</li>
-<li><b>Wording and order matter.</b> When only the order of the choices changed, the answer changed for 27% to 39% of clear pictures. The advice to decline when unsure made Qwen and Gemma decline more, and Ministral less.</li>
-<li><b>Nepal and the Alps differ in more than fame.</b> Light, season and terrain could explain the gap in accuracy, so it does not show what the models saw in training.</li>
-<li><b>Some groups are small.</b> Nepal has 12 water and 22 town pictures in the test. The lines on the bars are 95% intervals.</li>
+<section><h2 data-t="part_07.heading_1">What this cannot tell you</h2><ul>
+<li data-t="part_07.point_1"><b>The reference is two maps, not a visit.</b> Both were made from Sentinel-2 images, so they can share a mistake. Some pictures are hard for people too: dry grass looks like bare ground, and a deep lake is a plain dark square.</li>
+<li data-t="part_07.point_2"><b>These are small, compressed models.</b> Larger or uncompressed ones may do better. The results describe the versions tested here.</li>
+<li data-t="part_07.point_3"><b>Wording and order matter.</b> When only the order of the choices changed, the answer changed for 27% to 39% of clear pictures. The advice to decline when unsure made Qwen and Gemma decline more, and Ministral less.</li>
+<li data-t="part_07.point_4"><b>Nepal and the Alps differ in more than fame.</b> Light, season and terrain could explain the gap in accuracy, so it does not show what the models saw in training.</li>
+<li data-t="part_07.point_5"><b>Some groups are small.</b> Nepal has 12 water and 22 town pictures in the test. The lines on the bars are 95% intervals.</li>
 </ul></section>
 
-<section><h2>What others have done</h2><ul>
-<li><a href="https://arxiv.org/abs/2610.22981">Fauzan and Surya, 2026</a> added fog to everyday photos and found that four of five small models stayed confident long after they could no longer see. Qwen3-VL 4B and Gemma 4 E2B still chose "I cannot tell" in the thickest fog when asked to name an object, but never when asked a yes or no question.</li>
-<li><a href="https://arxiv.org/abs/2403.20213">H2RSVLM, 2024</a> tested refusal in remote sensing, with questions about objects that are not in the picture.</li>
-<li><a href="https://arxiv.org/abs/2612.07039">CLEG, 2026</a> lets a disaster mapping system answer "unknown" and passes those cases to people.</li>
+<section><h2 data-t="part_08.heading_1">What others have done</h2><ul>
+<li data-t="part_08.point_1"><a href="https://arxiv.org/abs/2610.22981">Fauzan and Surya, 2026</a> added fog to everyday photos and found that four of five small models stayed confident long after they could no longer see. Qwen3-VL 4B and Gemma 4 E2B still chose "I cannot tell" in the thickest fog when asked to name an object, but never when asked a yes or no question.</li>
+<li data-t="part_08.point_2"><a href="https://arxiv.org/abs/2403.20213">H2RSVLM, 2024</a> tested refusal in remote sensing, with questions about objects that are not in the picture.</li>
+<li data-t="part_08.point_3"><a href="https://arxiv.org/abs/2612.07039">CLEG, 2026</a> lets a disaster mapping system answer "unknown" and passes those cases to people.</li>
 </ul></section>
 
-<section><details><summary>All numbers</summary><div class="scroll"><table id="nums"></table></div></details>
-<p class="mut" style="margin-top:20px">Contains modified Copernicus Sentinel data 2021. © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. 10 m Annual Land Use Land Cover, Impact Observatory and Esri, CC BY 4.0. Country outline: Natural Earth.</p></section>
+<section><details><summary data-t="part_09.button_1">All numbers</summary><div class="scroll"><table id="nums"></table></div></details>
+<p class="mut" style="margin-top:20px" data-t="part_09.text_1">Contains modified Copernicus Sentinel data 2021. © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. 10 m Annual Land Use Land Cover, Impact Observatory and Esri, CC BY 4.0. Country outline: Natural Earth.</p></section>
 </main>
 <div id="tip" role="status"></div>
+<script>
+// Words for the marked text blocks come from the content file, edited with forms. The page keeps its own copy as a fallback.
+fetch('../content/places.json', { cache: 'no-cache' }).then(r => r.json()).then(t => {
+  document.querySelectorAll('[data-t]').forEach(e => { const [part, key] = e.dataset.t.split('.'), v = t[part]?.[key]; if (typeof v === 'string' && v !== e.innerHTML.trim()) e.innerHTML = v; });
+  if (t.title) document.title = t.title;
+}).catch(() => {});
+</script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),pc=v=>Math.round(v*100)+'%';

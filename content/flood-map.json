@@ -1,0 +1,94 @@
+{
+  "title": "Farmland in the flood path",
+  "description": "Pilot study: how much farmland did the August 2026 Trishuli flash flood take, and would a global field map have shown it?",
+  "top": {
+    "back": "All projects",
+    "label": "Research pilot · Nepal",
+    "heading": "Farmland in the flood path.",
+    "intro": "On 26 August 2026 a flash flood ran down the Bhote Koshi and Trishuli rivers and took many lives. Farmland went with it. This pilot asks how much, and whether a global map of farm fields would have shown it.",
+    "story_link": "Read this as a story",
+    "image_note": "Drag to compare. The river from near Betrawati to Devighat, 14 km across. Contains modified Copernicus Sentinel-2 data, 2026.",
+    "number_1": "of green ground between the China border and Mugling turned to bare sediment or water, and stayed that way for at least a month",
+    "number_2": "of the flood footprint was cropland, according to five land cover maps",
+    "number_3": "of farm fields are in the footprint on the global field map for 2025, and {fields_2024} on the one for 2024"
+  },
+  "map": {
+    "label": "Explore",
+    "heading": "See what each map saw.",
+    "note": "The field map gives every 500 m square a score. Its authors suggest hiding fields below 0.4 for general use, and below 0.5 when precision matters, such as when measuring areas."
+  },
+  "answers": {
+    "label": "Choose your own rules",
+    "heading": "Try other maps and other rules.",
+    "note": "Each dot is one map under one set of rules. The ringed dots use your rules. Select a row to choose that map."
+  },
+  "reasons": {
+    "label": "Other explanations",
+    "heading": "What else could cause the gap?",
+    "items": [
+      {
+        "question": "Is WorldCover just wrong?",
+        "verdict": "Partly, but not enough",
+        "text": "Five land cover maps from two separate teams put between {lowest} and {highest} of cropland in the footprint. They disagree with each other, yet all are far above the field map. Where WorldCover 2021 and Impact Observatory 2025 agree there is cropland in the footprint, the field map still covers only {mapped} of it."
+      },
+      {
+        "question": "Is it the steep terraces?",
+        "verdict": "Partly",
+        "text": "Coverage falls as the land gets steeper. But even on nearly flat ground in this area, the field map covers only {mapped} of the cropland that both land cover maps agree on. Slope makes it worse, and does not explain most of it."
+      },
+      {
+        "question": "Are the farmland patches too small?",
+        "verdict": "Partly",
+        "text": "Larger patches of cropland are mapped more often, but still only {mapped} in patches of more than 50 hectares. These are patches of connected cropland, not single fields."
+      },
+      {
+        "question": "Is it only these hills?",
+        "verdict": "No, but the hills are worse",
+        "text": "On the flat plains near Biratnagar, the same map covers {mapped} of the agreed cropland. Hiding scores below 0.5 cuts that to {mapped_strict}. Field outlines leave out field edges and paths, so even a very good map would not reach 100%."
+      },
+      {
+        "question": "Was 2025 a bad year for the map?",
+        "verdict": "No, 2024 was worse",
+        "text": "The field map for 2024 has {fields_2024} fields in the footprint, and the one for 2025 has {fields_2025}. The land did not change that much in a year. The newer second edition has one."
+      },
+      {
+        "question": "Was it harvest, not the flood?",
+        "verdict": "No",
+        "text": "On 27 August, one day after the flood, only {still_green} of this ground was still green, where the image is clear of cloud. Harvest does not strip a whole valley floor overnight, and farmland the flood missed stayed green."
+      }
+    ]
+  },
+  "green": {
+    "label": "Three months on",
+    "heading": "The flooded ground has not turned green again.",
+    "intro": "By 20 November, {green_again} of the ground that lost its green cover was green again.",
+    "note": "Clouds hide part of the valley on 27 August and 20 November, so those points use the clear parts only (at least {clear}). The other farmland fades in October and November, when rice ripens and is harvested."
+  },
+  "river": {
+    "label": "Along the river",
+    "heading": "Where the ground was lost.",
+    "note": "The narrow bars are not a subset of the pale ones: newly planted paddy looks bare from space, so some farmland was not green on 12 August."
+  },
+  "checks": {
+    "label": "How far to trust this",
+    "heading": "What is checked, and what is not yet.",
+    "points": [
+      "**Valleys without the flood.** The same rules on the same dates find {lost} ha of lost green ground per km² of valley floor on the Trishuli, against {other_valleys}.",
+      "**These are maps against maps.** The land cover maps are models too, with their own errors. Agreement between them is a hint, not proof.",
+      "**The score belongs to a 500 m square,** not to a single field, so it cannot say which field in the square is right.",
+      "**One valley, one flood.** This is not an official damage figure. Nepal's government counted [1,806 ha of farmland affected](https://english.nepalnews.com/s/long-reads/timeline-how-the-bhote-koshi-flood-unfolded-hour-by-hour-and-its-3-week-aftermath/). That is much more than here, where only ground still bare a month later is counted."
+    ],
+    "eye_heading": "Checking by eye",
+    "eye_text": "Not started. 160 random points will be judged by eye from images before and after the flood. That will give an estimate of the farmland lost, with its uncertainty, and show which map was closer."
+  },
+  "sources": {
+    "label": "Data and credits",
+    "heading": "Sources.",
+    "items": [
+      "Copernicus Sentinel-2 images from 12 August to 20 November 2026, and the Copernicus elevation model.",
+      "[Fields of The World global field boundaries](https://source.coop/ftw/global-field-boundaries), 2024 and 2025. Score cut-offs are from [Robinson et al., 2026](https://arxiv.org/abs/2605.11055).",
+      "[ESA WorldCover](https://esa-worldcover.org) 2020 and 2021, © ESA WorldCover project, contains modified Copernicus Sentinel data processed by the ESA WorldCover consortium.",
+      "[10 m Annual Land Use Land Cover](https://registry.opendata.aws/io-lulc/), 2023 to 2025, Impact Observatory and Esri."
+    ]
+  }
+}

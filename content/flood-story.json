@@ -1,0 +1,144 @@
+{
+  "title": "What the river took | Basanta Singh",
+  "part_01": {
+    "text_1": "त्रिशूली",
+    "heading_1": "What the river took",
+    "text_2": "In August 2026 a flood tore through Nepal's Trishuli valley. This is the story of its fields, told from 786 kilometres up, and of a world map that hardly showed them.",
+    "text_3": "Scroll to begin"
+  },
+  "part_02": {
+    "heading_1": "Two weeks before",
+    "text_1": "On 12 August the valley is green from the hilltops to the water. Down on the flat ground, farmland runs right up to the river. For a satellite, the Trishuli is one thin pale line."
+  },
+  "part_03": {
+    "text_1": "8:37",
+    "text_2": "On the morning of 26 August, instruments pick up a shaking near the border with China. It is not an earthquake. A mass of ice and rock has broken from a glacier near Langtang Lirung and fallen into the Lende Khola, a stream that feeds this river.<a class=\"ref\" href=\"#s1\">1</a>"
+  },
+  "part_04": {
+    "text_1": "8:45",
+    "text_2": "The wave reaches the border. Rain is not the main cause of this flood, the government's report says.<a class=\"ref\" href=\"#s2\">2</a>"
+  },
+  "part_05": {
+    "text_1": "9:20",
+    "text_2": "The river gauge at Betrawati sends its last reading, still below the warning level. Then it goes silent.<a class=\"ref\" href=\"#s2\">2</a>"
+  },
+  "part_06": {
+    "text_1": "11:50",
+    "text_2": "The flood is at Malekhu. A gauge nearby climbed to 10.48 metres before the water carried it away.<a class=\"ref\" href=\"#s2\">2</a>"
+  },
+  "part_07": {
+    "text_1": "13:00",
+    "text_2": "It passes Mugling. In a little over four hours the wave has run about 146 kilometres of river.<a class=\"ref\" href=\"#s2\">2</a>"
+  },
+  "part_08": {
+    "text_1": "4,568 people",
+    "text_2": "That is Nepal's official death toll, as reported on 24 December. Most of them were missing for months, and then declared dead.<a class=\"ref\" href=\"#s3\">3</a>",
+    "text_3": "What follows is about land. It matters because of who lived from it."
+  },
+  "part_09": {
+    "heading_1": "The day after",
+    "text_1": "On 27 August a satellite looks down through broken cloud. The thin line has become a wide grey scar. Where the sky is clear, only about 3% of the ground that would be lost is still green."
+  },
+  "part_10": {
+    "text_1": "959 hectares",
+    "text_2": "By 21 September the sky has cleared. Everything in orange was green on 12 August. Now it is sand, stone or water, and it will still be bare a month later. Along the whole river, from the border to Mugling, that comes to about 1,300 football pitches."
+  },
+  "part_11": {
+    "quote_1": "“Farmland that once provided families with food for an entire year has turned into barren riverbeds.”",
+    "text_1": "The Kathmandu Post wrote that from Betrawati and the villages around it. One man the paper met had farmed someone else's land beside his house. “All I had was that house,” he said. “And that is gone now.”<a class=\"ref\" href=\"#s4\">4</a>"
+  },
+  "part_12": {
+    "heading_1": "How much of it was farmland?",
+    "text_1": "Maps made before the flood can answer that, roughly. Here in gold is the cropland that one of them, WorldCover 2021, shows in the flood's path. Five such maps give between <b style=\"color:var(--land)\">212 and 347 hectares</b> along the river."
+  },
+  "part_13": {
+    "heading_1": "Then ask the map of fields",
+    "text_1": "There is also a map that tries to outline farm fields all over the world. It should be the best witness of all. In the flood's path, its 2025 edition shows <b style=\"color:var(--field)\">29 hectares</b>."
+  },
+  "part_14": {
+    "heading_1": "Turn up the caution, and they vanish",
+    "text_1": "The map also scores how sure it is. For measuring areas, its authors advise hiding anything below 0.5.<a class=\"ref\" href=\"#s5\">5</a> Follow that advice here and <b style=\"color:var(--field)\">4 hectares</b> are left."
+  },
+  "part_15": {
+    "heading_1": "Three months on",
+    "text_1": "It is 20 November. Farmland that the flood missed has turned pale, as rice ripens and is cut. The flooded ground is still grey. About 1% of it is green again."
+  },
+  "part_16": {
+    "heading_1": "One square, one hectare",
+    "text_1": "The same flood, the same ground, and three very different accounts of the farmland in its path.",
+    "text_2": "Steep slopes and small patches of farmland explain part of the gap. But nearby cropland on nearly flat ground is mostly missing too: the field map covers about 10% of what two land cover maps agree on. On the plains around Biratnagar it covers 27%."
+  },
+  "part_17": {
+    "heading_1": "Counting is hard for everyone",
+    "text_1": "People on the ground were counting too. Their figures and these measure different things, so they should not be expected to match.",
+    "text_2": "The satellite figures only catch ground that still looked bare a month later. A field under thin mud, or a crop knocked flat, would not be in them."
+  },
+  "part_18": {
+    "heading_1": "What a map leaves out",
+    "text_1": "After a flood, maps like these can help decide where to look first. A field that is not on the map is easy to pass over.",
+    "text_2": "None of these maps is the truth. The next step of this pilot is to judge 160 random points by eye, in images from before and after the flood, to see which map was closer. That work has not started yet.",
+    "text_3": "<a href=\"flood.html\">Explore the data yourself</a>"
+  },
+  "part_19": {
+    "heading_1": "Sources",
+    "point_1": "<a href=\"https://english.nepalnews.com/s/long-reads/timeline-how-the-bhote-koshi-flood-unfolded-hour-by-hour-and-its-3-week-aftermath/\" target=\"_blank\" rel=\"noopener\">Nepal News, hour-by-hour timeline of the flood</a>",
+    "point_2": "<a href=\"https://giwmscdnone.gov.np/media/pdf_upload/1_Situation_Report_Bhotekoshi%20Flood_2026_CHWRR_hnmns6o.pdf\" target=\"_blank\" rel=\"noopener\">Government of Nepal, Water and Energy Commission Secretariat, situation report on the flood</a>. The river distance is measured in this project.",
+    "point_3": "<a href=\"https://bdnews24.com/neighbours/wa5xvrjfmd\" target=\"_blank\" rel=\"noopener\">Reuters in bdnews24, 24 December 2026</a>, citing Nepal's disaster authority",
+    "point_4": "<a href=\"https://kathmandupost.com/national/2026/08/28/in-nuwakot-s-flooded-villages-grief-comes-before-rescue\" target=\"_blank\" rel=\"noopener\">Bimal Khatiwada and Arjun Poudel, The Kathmandu Post, 28 August 2026</a>",
+    "point_5": "<a href=\"https://arxiv.org/abs/2605.11055\" target=\"_blank\" rel=\"noopener\">Robinson et al., 2026</a>, on the <a href=\"https://source.coop/ftw/global-field-boundaries\" target=\"_blank\" rel=\"noopener\">Fields of The World field map</a>",
+    "point_6": "Farmland affected: <a href=\"https://english.nepalnews.com/s/long-reads/timeline-how-the-bhote-koshi-flood-unfolded-hour-by-hour-and-its-3-week-aftermath/\" target=\"_blank\" rel=\"noopener\">Nepal News</a>. The <a href=\"https://www.fao.org/asiapacific/news/news-detail/nepal-floods-damage-1-800-hectares-of-crops-and-kill-thousands-of-livestock/en\" target=\"_blank\" rel=\"noopener\">FAO</a> also gives around 1,800 hectares of crops, mostly paddy.",
+    "point_7": "<a href=\"https://english.ratopati.com/story/90713/bhotekoshi-flood-destroys-1205-hectares-of-land-washes-away-habitat-of-8-protected-wildlife-species\" target=\"_blank\" rel=\"noopener\">Ratopati, 13 December 2026</a>, on the National Planning Commission's assessment",
+    "text_1": "All other figures are from this project. They compare maps with maps and are not an official damage count. Land cover: © ESA WorldCover project 2020 and 2021, contains modified Copernicus Sentinel data processed by the ESA WorldCover consortium; Impact Observatory and Esri, 2023 to 2025."
+  },
+  "squares": [
+    {
+      "number": 347,
+      "label": "347 hectares",
+      "text": "Cropland on WorldCover 2021, the highest of five land cover maps. The lowest shows 212."
+    },
+    {
+      "number": 29,
+      "label": "29 hectares",
+      "text": "Fields on the global field map for 2025. The 2024 edition shows 3."
+    },
+    {
+      "number": 4,
+      "label": "4 hectares",
+      "text": "The same field map for 2025, hiding scores below 0.5"
+    }
+  ],
+  "counts": [
+    {
+      "name": "Farmland affected, in the government's assessment",
+      "label": "1,806 ha",
+      "highest": 1806,
+      "lowest": 1806,
+      "source": 6
+    },
+    {
+      "name": "Land of all kinds damaged, in the National Planning Commission's report",
+      "label": "1,206 ha",
+      "highest": 1206,
+      "lowest": 1206,
+      "source": 7
+    },
+    {
+      "name": "Green ground still bare a month later, seen by satellite",
+      "label": "959 ha",
+      "highest": 959,
+      "lowest": 959
+    },
+    {
+      "name": "Cropland in the flood's path, on five land cover maps",
+      "label": "212 to 347 ha",
+      "highest": 347,
+      "lowest": 212
+    },
+    {
+      "name": "Fields in the flood's path, on the 2025 global field map",
+      "label": "29 ha",
+      "highest": 29,
+      "lowest": 29
+    }
+  ]
+}

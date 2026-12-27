@@ -15,11 +15,12 @@
 <header id="head"><div class="wrap bar"><a class="brand" href="/">Basanta Singh</a></div></header>
 <main id="main">
 <section class="sec top"><div class="wrap narrow">
-<p class="label">404</p>
-<h1>Page not found.</h1>
-<p class="lead">The page you were looking for doesn't exist or has moved.</p>
-<p><a href="/">← Back to the home page</a></p>
+<p class="label" data-t="label">404</p>
+<h1 data-t="heading">Page not found.</h1>
+<p class="lead" data-t="text">The page you were looking for doesn't exist or has moved.</p>
+<p><a href="/">← <span data-t="link">Back to the home page</span></a></p>
 </div></section>
 </main>
+<script>fetch('/content/not-found.json').then(r => r.json()).then(t => document.querySelectorAll('[data-t]').forEach(e => { if (t[e.dataset.t]) e.textContent = t[e.dataset.t]; })).catch(() => {});</script>
 </body>
 </html>
