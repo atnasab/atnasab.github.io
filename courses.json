@@ -1,51 +1,56 @@
 [
   {
-    "slug": "introduction-to-data-science",
-    "code": "BCE8822",
     "title": "Introduction to Data Science",
+    "code": "BCE8822",
     "term": "B.E. Computer · Year IV, Semester VIII",
-    "status": "current"
+    "status": "current",
+    "slug": "introduction-to-data-science"
   },
   {
-    "slug": "ai-programming",
-    "code": "BT254CO",
     "title": "AI Programming",
+    "code": "BT254CO",
     "term": "BTech in AI · Year II, Semester II",
-    "status": "past"
+    "status": "past",
+    "slug": "ai-programming"
   },
   {
-    "slug": "machine-learning",
-    "code": "BT301CO",
     "title": "Machine Learning",
+    "code": "BT301CO",
     "term": "BTech in AI · Semester V",
-    "status": "past"
+    "status": "past",
+    "slug": "machine-learning"
   },
   {
-    "slug": "natural-language-processing",
-    "code": "BT354CO",
     "title": "Natural Language Processing",
+    "code": "BT354CO",
     "term": "BTech in AI · Semester VI",
-    "status": "past"
+    "status": "past",
+    "slug": "natural-language-processing"
   },
   {
-    "slug": "optimisation",
-    "code": "BT302CO",
     "title": "Optimisation",
+    "code": "BT302CO",
     "term": "BTech in AI · Semester V",
-    "status": "current"
+    "status": "current",
+    "slug": "optimisation"
   },
   {
-    "slug": "discrete-mathematics",
-    "code": "TBC",
     "title": "Discrete Mathematics",
+    "code": "TBC",
     "term": "Term TBC",
-    "status": "past"
+    "status": "past",
+    "slug": "discrete-mathematics"
   },
   {
-    "slug": "software-engineering",
-    "code": "BT351CO",
     "title": "Software Engineering",
+    "code": "BT351CO",
     "term": "BTech in AI · Semester VI",
-    "status": "past"
+    "status": "past",
+    "slug": "software-engineering"
+  },
+  {
+    "title": "Computer Architecture and Design",
+    "code": "BCE",
+    "status": "current"
   }
 ]
