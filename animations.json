@@ -5,7 +5,7 @@
       {
         "title": "IAS machine visualizer",
         "text": "A three-page lesson on von Neumann's IAS computer: the theory, then an animated CPU that runs a program one register transfer at a time, then a walkthrough, quizzes and programming challenges that the machine checks for you.",
-        "image": "animations/ias/preview.png",
+        "image": "/assets/animations/ias.png",
         "href": "animations/ias/",
         "course": "Computer Architecture and Design",
         "tags": [

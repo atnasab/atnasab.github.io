@@ -2,40 +2,33 @@
 
 Academic website of Basanta Singh, served by GitHub Pages at <https://atnasab.github.io/>. It presents research, publications, projects, teaching materials, a blog and a CV.
 
-It is a plain static site with no build step. Every page is drawn in the browser by `assets/site.js` from JSON files at the root, so most updates are edits to JSON (and Markdown for blog posts).
+It is a plain static site with no build step. Every page is drawn in the browser by `assets/site.js`. The words and pictures come from JSON files, which can be edited with forms.
 
-## Pages
+## Editing the site
 
-| Page | Content comes from |
+Sign in at <https://app.pagescms.org> and open this repository. Each save goes straight to `main` and is live in a few minutes. The forms are described in `.pages.yml`.
+
+| In the editor | File |
 | --- | --- |
-| `index.html` | Home: headline, opening question, research questions, flood comparison, short bio, teaching. Text from `site.json`; the opening question and the flood section are written in `renderHome` in `assets/site.js`, with pictures in `assets/home/` |
-| `publications.html` | `publications.json`, in file order, with work in progress at the end |
-| `projects.html` | `projects.json` |
-| `flood.html` | Flood pilot, interactive map and charts: `assets/flood/data.json` |
-| `flood-story.html` | Flood pilot as a scrolling story: text in the page, map from `assets/flood/story.json` |
-| `teaching.html`, `course.html?c=<slug>` | `courses.json` and `courses/<slug>/course.json` |
-| `blog.html`, `post.html?p=<slug>` | `posts.json` and `blog/<slug>.md` |
-| `animations.html` | `animations.json`; each animation is a self-contained page in `animations/<slug>/` |
-| `cv.html` | `cv.json`, plus `site.json` and `publications.json` |
-| `404.html` | Static page for missing URLs |
+| Home page | `content/home.json` |
+| Teaching > Courses and files | `courses.json` (courses, weekly schedule, links to uploaded files) |
+| Teaching > Teaching page text | `content/teaching.json` |
+| Papers | `publications.json`, `content/papers.json` |
+| CV | `cv.json` |
+| Blog | `posts.json` (each post holds its own text), `content/blog.json` |
+| Projects | `projects.json`, `content/projects.json`, `content/flood-map.json`, `content/flood-story.json`, `content/places.json` |
+| Animations | `animations.json`, `content/animations.json` |
+| Name, photo, menu and colours | `site.json` |
+| Page not found | `content/not-found.json` |
 
-## Common tasks
+Uploads go to `assets/` (pictures), `courses/` (course files) and `files/` (documents such as a CV).
 
-**Use the content editor.** Sign in at <https://app.pagescms.org> to edit course pages, the course list, papers and the CV with forms, and to upload files. Each save goes straight to `main`. What can be edited is set in `.pages.yml`. When you add a field to a JSON list, add it there too, or a save will remove it.
+- **Courses and posts** need no extra file. The page address comes from `slug`, or from the title when `slug` is empty.
+- **Formatting** in longer text boxes: `**bold**`, `*italic*`, `[link](address)`. The flood story and places explorer use simple HTML instead.
+- **Drafts:** a post marked as a draft is not listed. Preview it at `post.html?p=<slug>&preview`. The repository is public, so its text can still be found there.
+- **New fields:** when you add a field to a JSON list, describe it in `.pages.yml` too, or a save from the editor will remove it.
 
-**Edit the headline, bio or research questions.** Edit `site.json`. `bio` text may contain simple HTML such as `<em>` or links. Each entry in `themes` has a question `q`, a `text` and a `link`. `nav` is the top menu and `more` holds the extra footer links.
-
-**Add a photo.** Put it at `assets/photo.jpg` (square works best) and set `"photo": "assets/photo.jpg"` in `site.json`. With no photo, it is left out.
-
-**Add a link (Google Scholar, ORCID).** Fill in the empty `href` in `site.json` > `links`. Links with an empty `href` are hidden.
-
-**Add a paper.** Add an entry to `publications.json`. `type` is `conference`, `journal`, `preprint` or `progress`; Papers appear in file order. An optional `label` (for example `Technical note`) replaces the default tag. The home page links to papers from `themes` in `site.json`. BibTeX is generated automatically.
-
-**Write a blog post.** Add `blog/<slug>.md` and an entry in `posts.json` (`slug`, `title`, `date` as `YYYY-MM-DD`, `summary`, `tags`). Posts with `"draft": true` are not listed; preview one at `post.html?p=<slug>&preview`. Set `draft` to `false` to publish.
-
-**Add a downloadable CV.** Upload the PDF (for example `cv.pdf`) and set `"pdf": "cv.pdf"` in `cv.json`.
-
-**Courses.** Add an entry to `courses.json` and create `courses/<slug>/course.json` with `slides`, `tutorials` and `workshops` folders. `status` is `current`, `past` or `hidden`. Set file paths in `course.json` relative to the course folder, or as full paths starting with `/courses/`; an empty path shows nothing. A week can also have `files` (a list of `label` and `file`, for lab sheets, notebooks or data) and a short `note`.
+Not in the editor: layout and fonts (`assets/style.css`), map controls and chart labels, the results data, the lesson in `animations/ias/`, and the search and sharing previews written in the HTML pages.
 
 ## Preview locally
 

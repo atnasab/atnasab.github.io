@@ -1,13 +1,9 @@
 {
   "name": "Basanta Singh",
   "title": "Adjunct Faculty · Department of Computer Science & AI · PUSAT, Purbanchal University",
-  "photo": "assets/photo.jpg",
+  "photo": "/assets/photo.jpg",
   "location": "Biratnagar, Nepal",
   "email": "mailbasantasingh@gmail.com",
-  "bio": [
-    "I studied computer science at South Asian University in New Delhi, where my first research project hunted for rumours on Twitter. I then spent three years as an engineer on a hydropower project in the Himalayas.",
-    "Today I teach AI to undergraduate and master’s students in eastern Nepal."
-  ],
   "links": [
     {
       "label": "Google Scholar",
@@ -48,38 +44,8 @@
       "href": "#contact"
     }
   ],
-  "themes": [
-    {
-      "q": "What should count as evidence that a medical AI is safe?",
-      "text": "Passing a medical exam is not the same as being safe at a bedside. My review maps 17 studies and resources, names three recurring gaps, and proposes a six-stage way to close them.",
-      "link": {
-        "label": "Read the review preprint",
-        "href": "https://doi.org/10.5281/zenodo.24435159"
-      }
-    },
-    {
-      "q": "Does the model know when it is wrong?",
-      "text": "One small vision model declined 83 of 90 cloud-covered pictures. When I reworded the option to decline, it declined only 46. Caution depended on the wording, so it is not yet a stable skill.",
-      "link": {
-        "label": "Read the pilot",
-        "href": "post.html?p=when-ai-cannot-see-nepal"
-      }
-    },
-    {
-      "q": "Can a language model learn more from less Nepali?",
-      "text": "Nepali has a tiny fraction of the text that English models learn from. I have trained a first baseline on 200,000 news articles. Next is a controlled test of whether a different kind of layer helps.",
-      "link": {
-        "label": "Read the technical note",
-        "href": "https://doi.org/10.5281/zenodo.24434430"
-      }
-    }
-  ],
-  "footer": "",
-  "teaching_blurb": "An idea on the board, then straight into Python to see it work, or break. I have taught six courses at PUSAT, from discrete mathematics to natural language processing.",
   "role": "AI researcher and lecturer",
   "affiliation": "PUSAT, Purbanchal University",
-  "headline": "When should an AI say “I don’t know”?",
-  "intro": "Language models answer in the same confident voice whether they are right or wrong. I study when an answer can be trusted, in medicine and in low-resource languages such as Nepali.",
   "more": [
     {
       "label": "Projects",
@@ -93,5 +59,13 @@
       "label": "Animations",
       "href": "animations.html"
     }
-  ]
+  ],
+  "contact_heading": "Talk to me about research",
+  "colours": {
+    "background": "#f4f7f8",
+    "cards": "#ffffff",
+    "text": "#10211c",
+    "links": "#12503b",
+    "highlight": "#ffd400"
+  }
 }

@@ -1,941 +1,635 @@
 # Settings for the content editor at app.pagescms.org. Saves there go straight to the main branch.
 media:
+- name: pictures
+  label: Pictures
+  input: assets
+  output: /assets
+  rename: safe
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+  - svg
+  - gif
 - name: course-files
   label: Course files
   input: courses
   output: /courses
   rename: safe
+- name: documents
+  label: Documents
+  input: files
+  output: /files
+  rename: safe
 settings:
   content:
     merge: true
 content:
-- name: course-pages
-  label: Course pages
-  type: group
-  items:
-  - name: introduction-to-data-science
-    label: Introduction to Data Science
-    type: file
-    path: courses/introduction-to-data-science/course.json
-    operations:
-      create: false
-      delete: false
-    fields:
-    - name: weeks
-      label: Weeks
-      type: object
-      list:
-        collapsible:
-          collapsed: true
-          summary: 'Week {index}: {topic}'
-      fields:
-      - name: topic
-        label: Topic
-        type: string
-        required: true
-      - name: items
-        label: Lectures
-        type: object
-        list:
-          collapsible:
-            collapsed: false
-            summary: '{title}'
-        fields:
-        - name: title
-          label: Lecture title
-          type: string
-          required: true
-        - name: slides
-          label: Slides
-          type: file
-          options:
-            media: course-files
-            path: courses/introduction-to-data-science/slides
-            extensions:
-            - pdf
-            - pptx
-            - docx
-      - name: tutorial
-        label: Tutorial
-        type: file
-        options:
-          media: course-files
-          path: courses/introduction-to-data-science/tutorials
-          extensions:
-          - pdf
-          - pptx
-          - docx
-      - name: workshop
-        label: Workshop
-        type: file
-        options:
-          media: course-files
-          path: courses/introduction-to-data-science/workshops
-          extensions:
-          - pdf
-          - pptx
-          - docx
-      - name: files
-        label: Lab and other files
-        type: object
-        list:
-          collapsible:
-            collapsed: false
-            summary: '{label}'
-        fields:
-        - name: label
-          label: Link text
-          type: string
-          required: true
-          description: 'For example: Lab sheet, Lab notebook, Lab data'
-        - name: file
-          label: File
-          type: file
-          options:
-            media: course-files
-            path: courses/introduction-to-data-science/labs
-            extensions:
-            - pdf
-            - ipynb
-            - csv
-            - xlsx
-            - json
-            - txt
-            - py
-            - zip
-            - docx
-          required: true
-      - name: note
-        label: Note for students
-        type: string
-    - name: description
-      label: Course description
-      type: text
-    - name: prerequisites
-      label: Prerequisites
-      type: string
-      list: true
-    - name: textbooks
-      label: Textbooks and readings
-      type: string
-      list: true
-    - name: code
-      label: Course code
-      type: string
-    - name: title
-      label: Course title
-      type: string
-      required: true
-    - name: term
-      label: Programme and semester
-      type: string
-  - name: ai-programming
-    label: AI Programming
-    type: file
-    path: courses/ai-programming/course.json
-    operations:
-      create: false
-      delete: false
-    fields:
-    - name: weeks
-      label: Weeks
-      type: object
-      list:
-        collapsible:
-          collapsed: true
-          summary: 'Week {index}: {topic}'
-      fields:
-      - name: topic
-        label: Topic
-        type: string
-        required: true
-      - name: items
-        label: Lectures
-        type: object
-        list:
-          collapsible:
-            collapsed: false
-            summary: '{title}'
-        fields:
-        - name: title
-          label: Lecture title
-          type: string
-          required: true
-        - name: slides
-          label: Slides
-          type: file
-          options:
-            media: course-files
-            path: courses/ai-programming/slides
-            extensions:
-            - pdf
-            - pptx
-            - docx
-      - name: tutorial
-        label: Tutorial
-        type: file
-        options:
-          media: course-files
-          path: courses/ai-programming/tutorials
-          extensions:
-          - pdf
-          - pptx
-          - docx
-      - name: workshop
-        label: Workshop
-        type: file
-        options:
-          media: course-files
-          path: courses/ai-programming/workshops
-          extensions:
-          - pdf
-          - pptx
-          - docx
-      - name: files
-        label: Lab and other files
-        type: object
-        list:
-          collapsible:
-            collapsed: false
-            summary: '{label}'
-        fields:
-        - name: label
-          label: Link text
-          type: string
-          required: true
-          description: 'For example: Lab sheet, Lab notebook, Lab data'
-        - name: file
-          label: File
-          type: file
-          options:
-            media: course-files
-            path: courses/ai-programming/labs
-            extensions:
-            - pdf
-            - ipynb
-            - csv
-            - xlsx
-            - json
-            - txt
-            - py
-            - zip
-            - docx
-          required: true
-      - name: note
-        label: Note for students
-        type: string
-    - name: description
-      label: Course description
-      type: text
-    - name: prerequisites
-      label: Prerequisites
-      type: string
-      list: true
-    - name: textbooks
-      label: Textbooks and readings
-      type: string
-      list: true
-    - name: code
-      label: Course code
-      type: string
-    - name: title
-      label: Course title
-      type: string
-      required: true
-    - name: term
-      label: Programme and semester
-      type: string
-  - name: machine-learning
-    label: Machine Learning
-    type: file
-    path: courses/machine-learning/course.json
-    operations:
-      create: false
-      delete: false
-    fields:
-    - name: weeks
-      label: Weeks
-      type: object
-      list:
-        collapsible:
-          collapsed: true
-          summary: 'Week {index}: {topic}'
-      fields:
-      - name: topic
-        label: Topic
-        type: string
-        required: true
-      - name: items
-        label: Lectures
-        type: object
-        list:
-          collapsible:
-            collapsed: false
-            summary: '{title}'
-        fields:
-        - name: title
-          label: Lecture title
-          type: string
-          required: true
-        - name: slides
-          label: Slides
-          type: file
-          options:
-            media: course-files
-            path: courses/machine-learning/slides
-            extensions:
-            - pdf
-            - pptx
-            - docx
-      - name: tutorial
-        label: Tutorial
-        type: file
-        options:
-          media: course-files
-          path: courses/machine-learning/tutorials
-          extensions:
-          - pdf
-          - pptx
-          - docx
-      - name: workshop
-        label: Workshop
-        type: file
-        options:
-          media: course-files
-          path: courses/machine-learning/workshops
-          extensions:
-          - pdf
-          - pptx
-          - docx
-      - name: files
-        label: Lab and other files
-        type: object
-        list:
-          collapsible:
-            collapsed: false
-            summary: '{label}'
-        fields:
-        - name: label
-          label: Link text
-          type: string
-          required: true
-          description: 'For example: Lab sheet, Lab notebook, Lab data'
-        - name: file
-          label: File
-          type: file
-          options:
-            media: course-files
-            path: courses/machine-learning/labs
-            extensions:
-            - pdf
-            - ipynb
-            - csv
-            - xlsx
-            - json
-            - txt
-            - py
-            - zip
-            - docx
-          required: true
-      - name: note
-        label: Note for students
-        type: string
-    - name: description
-      label: Course description
-      type: text
-    - name: prerequisites
-      label: Prerequisites
-      type: string
-      list: true
-    - name: textbooks
-      label: Textbooks and readings
-      type: string
-      list: true
-    - name: code
-      label: Course code
-      type: string
-    - name: title
-      label: Course title
-      type: string
-      required: true
-    - name: term
-      label: Programme and semester
-      type: string
-  - name: natural-language-processing
-    label: Natural Language Processing
-    type: file
-    path: courses/natural-language-processing/course.json
-    operations:
-      create: false
-      delete: false
-    fields:
-    - name: weeks
-      label: Weeks
-      type: object
-      list:
-        collapsible:
-          collapsed: true
-          summary: 'Week {index}: {topic}'
-      fields:
-      - name: topic
-        label: Topic
-        type: string
-        required: true
-      - name: items
-        label: Lectures
-        type: object
-        list:
-          collapsible:
-            collapsed: false
-            summary: '{title}'
-        fields:
-        - name: title
-          label: Lecture title
-          type: string
-          required: true
-        - name: slides
-          label: Slides
-          type: file
-          options:
-            media: course-files
-            path: courses/natural-language-processing/slides
-            extensions:
-            - pdf
-            - pptx
-            - docx
-      - name: tutorial
-        label: Tutorial
-        type: file
-        options:
-          media: course-files
-          path: courses/natural-language-processing/tutorials
-          extensions:
-          - pdf
-          - pptx
-          - docx
-      - name: workshop
-        label: Workshop
-        type: file
-        options:
-          media: course-files
-          path: courses/natural-language-processing/workshops
-          extensions:
-          - pdf
-          - pptx
-          - docx
-      - name: files
-        label: Lab and other files
-        type: object
-        list:
-          collapsible:
-            collapsed: false
-            summary: '{label}'
-        fields:
-        - name: label
-          label: Link text
-          type: string
-          required: true
-          description: 'For example: Lab sheet, Lab notebook, Lab data'
-        - name: file
-          label: File
-          type: file
-          options:
-            media: course-files
-            path: courses/natural-language-processing/labs
-            extensions:
-            - pdf
-            - ipynb
-            - csv
-            - xlsx
-            - json
-            - txt
-            - py
-            - zip
-            - docx
-          required: true
-      - name: note
-        label: Note for students
-        type: string
-    - name: description
-      label: Course description
-      type: text
-    - name: prerequisites
-      label: Prerequisites
-      type: string
-      list: true
-    - name: textbooks
-      label: Textbooks and readings
-      type: string
-      list: true
-    - name: code
-      label: Course code
-      type: string
-    - name: title
-      label: Course title
-      type: string
-      required: true
-    - name: term
-      label: Programme and semester
-      type: string
-  - name: optimisation
-    label: Optimisation
-    type: file
-    path: courses/optimisation/course.json
-    operations:
-      create: false
-      delete: false
-    fields:
-    - name: weeks
-      label: Weeks
-      type: object
-      list:
-        collapsible:
-          collapsed: true
-          summary: 'Week {index}: {topic}'
-      fields:
-      - name: topic
-        label: Topic
-        type: string
-        required: true
-      - name: items
-        label: Lectures
-        type: object
-        list:
-          collapsible:
-            collapsed: false
-            summary: '{title}'
-        fields:
-        - name: title
-          label: Lecture title
-          type: string
-          required: true
-        - name: slides
-          label: Slides
-          type: file
-          options:
-            media: course-files
-            path: courses/optimisation/slides
-            extensions:
-            - pdf
-            - pptx
-            - docx
-      - name: tutorial
-        label: Tutorial
-        type: file
-        options:
-          media: course-files
-          path: courses/optimisation/tutorials
-          extensions:
-          - pdf
-          - pptx
-          - docx
-      - name: workshop
-        label: Workshop
-        type: file
-        options:
-          media: course-files
-          path: courses/optimisation/workshops
-          extensions:
-          - pdf
-          - pptx
-          - docx
-      - name: files
-        label: Lab and other files
-        type: object
-        list:
-          collapsible:
-            collapsed: false
-            summary: '{label}'
-        fields:
-        - name: label
-          label: Link text
-          type: string
-          required: true
-          description: 'For example: Lab sheet, Lab notebook, Lab data'
-        - name: file
-          label: File
-          type: file
-          options:
-            media: course-files
-            path: courses/optimisation/labs
-            extensions:
-            - pdf
-            - ipynb
-            - csv
-            - xlsx
-            - json
-            - txt
-            - py
-            - zip
-            - docx
-          required: true
-      - name: note
-        label: Note for students
-        type: string
-    - name: description
-      label: Course description
-      type: text
-    - name: prerequisites
-      label: Prerequisites
-      type: string
-      list: true
-    - name: textbooks
-      label: Textbooks and readings
-      type: string
-      list: true
-    - name: code
-      label: Course code
-      type: string
-    - name: title
-      label: Course title
-      type: string
-      required: true
-    - name: term
-      label: Programme and semester
-      type: string
-  - name: discrete-mathematics
-    label: Discrete Mathematics
-    type: file
-    path: courses/discrete-mathematics/course.json
-    operations:
-      create: false
-      delete: false
-    fields:
-    - name: weeks
-      label: Weeks
-      type: object
-      list:
-        collapsible:
-          collapsed: true
-          summary: 'Week {index}: {topic}'
-      fields:
-      - name: topic
-        label: Topic
-        type: string
-        required: true
-      - name: items
-        label: Lectures
-        type: object
-        list:
-          collapsible:
-            collapsed: false
-            summary: '{title}'
-        fields:
-        - name: title
-          label: Lecture title
-          type: string
-          required: true
-        - name: slides
-          label: Slides
-          type: file
-          options:
-            media: course-files
-            path: courses/discrete-mathematics/slides
-            extensions:
-            - pdf
-            - pptx
-            - docx
-      - name: tutorial
-        label: Tutorial
-        type: file
-        options:
-          media: course-files
-          path: courses/discrete-mathematics/tutorials
-          extensions:
-          - pdf
-          - pptx
-          - docx
-      - name: workshop
-        label: Workshop
-        type: file
-        options:
-          media: course-files
-          path: courses/discrete-mathematics/workshops
-          extensions:
-          - pdf
-          - pptx
-          - docx
-      - name: files
-        label: Lab and other files
-        type: object
-        list:
-          collapsible:
-            collapsed: false
-            summary: '{label}'
-        fields:
-        - name: label
-          label: Link text
-          type: string
-          required: true
-          description: 'For example: Lab sheet, Lab notebook, Lab data'
-        - name: file
-          label: File
-          type: file
-          options:
-            media: course-files
-            path: courses/discrete-mathematics/labs
-            extensions:
-            - pdf
-            - ipynb
-            - csv
-            - xlsx
-            - json
-            - txt
-            - py
-            - zip
-            - docx
-          required: true
-      - name: note
-        label: Note for students
-        type: string
-    - name: description
-      label: Course description
-      type: text
-    - name: prerequisites
-      label: Prerequisites
-      type: string
-      list: true
-    - name: textbooks
-      label: Textbooks and readings
-      type: string
-      list: true
-    - name: code
-      label: Course code
-      type: string
-    - name: title
-      label: Course title
-      type: string
-      required: true
-    - name: term
-      label: Programme and semester
-      type: string
-  - name: software-engineering
-    label: Software Engineering
-    type: file
-    path: courses/software-engineering/course.json
-    operations:
-      create: false
-      delete: false
-    fields:
-    - name: weeks
-      label: Weeks
-      type: object
-      list:
-        collapsible:
-          collapsed: true
-          summary: 'Week {index}: {topic}'
-      fields:
-      - name: topic
-        label: Topic
-        type: string
-        required: true
-      - name: items
-        label: Lectures
-        type: object
-        list:
-          collapsible:
-            collapsed: false
-            summary: '{title}'
-        fields:
-        - name: title
-          label: Lecture title
-          type: string
-          required: true
-        - name: slides
-          label: Slides
-          type: file
-          options:
-            media: course-files
-            path: courses/software-engineering/slides
-            extensions:
-            - pdf
-            - pptx
-            - docx
-      - name: tutorial
-        label: Tutorial
-        type: file
-        options:
-          media: course-files
-          path: courses/software-engineering/tutorials
-          extensions:
-          - pdf
-          - pptx
-          - docx
-      - name: workshop
-        label: Workshop
-        type: file
-        options:
-          media: course-files
-          path: courses/software-engineering/workshops
-          extensions:
-          - pdf
-          - pptx
-          - docx
-      - name: files
-        label: Lab and other files
-        type: object
-        list:
-          collapsible:
-            collapsed: false
-            summary: '{label}'
-        fields:
-        - name: label
-          label: Link text
-          type: string
-          required: true
-          description: 'For example: Lab sheet, Lab notebook, Lab data'
-        - name: file
-          label: File
-          type: file
-          options:
-            media: course-files
-            path: courses/software-engineering/labs
-            extensions:
-            - pdf
-            - ipynb
-            - csv
-            - xlsx
-            - json
-            - txt
-            - py
-            - zip
-            - docx
-          required: true
-      - name: note
-        label: Note for students
-        type: string
-    - name: description
-      label: Course description
-      type: text
-    - name: prerequisites
-      label: Prerequisites
-      type: string
-      list: true
-    - name: textbooks
-      label: Textbooks and readings
-      type: string
-      list: true
-    - name: code
-      label: Course code
-      type: string
-    - name: title
-      label: Course title
-      type: string
-      required: true
-    - name: term
-      label: Programme and semester
-      type: string
-- name: course-list
-  label: Course list
+- name: home
+  label: Home page
   type: file
-  path: courses.json
-  list: true
+  path: content/home.json
   operations:
     create: false
     delete: false
   fields:
-  - name: title
-    label: Course title
+  - name: headline
+    label: Main heading
     type: string
     required: true
-  - name: code
-    label: Course code
-    type: string
-  - name: term
-    label: Programme and semester
-    type: string
-  - name: status
-    label: Show under
-    type: select
-    required: true
-    options:
-      values:
-      - value: current
-        label: Current courses
-      - value: past
-        label: Courses taught
-      - value: hidden
-        label: Hidden
-  - name: slug
-    label: Folder name
-    type: string
-    readonly: true
-    description: Links the course to its page. Do not add a new course here without its folder.
-- name: papers
-  label: Papers
-  type: file
-  path: publications.json
-  list: true
-  operations:
-    create: false
-    delete: false
-  fields:
-  - name: title
-    label: Title
-    type: string
-    required: true
-  - name: type
-    label: Type
-    type: select
-    required: true
-    options:
-      values:
-      - value: conference
-        label: Conference paper, peer-reviewed
-      - value: journal
-        label: Journal paper, peer-reviewed
-      - value: preprint
-        label: Preprint or technical note
-      - value: progress
-        label: In preparation
-  - name: label
-    label: Label
-    type: string
-    description: 'Optional. Replaces the usual label, for example: Technical note'
-  - name: authors
-    label: Authors
-    type: string
-    required: true
-    description: 'For example: Singh, B., Dhakal, S., and Mandal, N.'
-  - name: year
-    label: Year
-    type: number
-    required: true
-  - name: venue
-    label: Published in
-    type: string
-  - name: doi
-    label: DOI
-    type: string
-  - name: abstract
-    label: Summary
+  - name: intro
+    label: Introduction
     type: text
-  - name: takeaway
-    label: Short summary
-    type: text
-    description: Shown when there is no summary above.
-  - name: links
-    label: Links
+    description: You can use **bold**, *italic* and [a link](address).
+  - name: buttons
+    label: Buttons
     type: object
-    list: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{label}'
     fields:
     - name: label
-      label: Link text
+      label: Text
       type: string
-      required: true
-      description: 'Shown as: Read the paper'
     - name: href
-      label: Web address
+      label: Address
+      type: string
+      description: A page such as `cv.html`, or a full web address.
+  - name: question
+    label: Opening question
+    type: object
+    collapsible:
+      collapsed: true
+    fields:
+    - name: hide
+      label: Hide this section
+      type: boolean
+    - name: question
+      label: Question
+      type: string
+    - name: note
+      label: Note under the choices
+      type: text
+    - name: choices
+      label: Choices
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{label}'
+      fields:
+      - name: label
+        label: Choice
+        type: string
+        required: true
+      - name: reply
+        label: Reply when chosen
+        type: text
+        required: true
+    - name: models
+      label: What each model said
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{name}: {answer}'
+      fields:
+      - name: name
+        label: Model
+        type: string
+        required: true
+      - name: answer
+        label: Answer
+        type: string
+        required: true
+      - name: highlight
+        label: Highlight in yellow
+        type: boolean
+    - name: link
+      label: Link
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: label
+        label: Text
+        type: string
+      - name: href
+        label: Address
+        type: string
+        description: A page such as `cv.html`, or a full web address.
+    - name: reset
+      label: Button to start again
+      type: string
+    - name: cover_image
+      label: First picture
+      type: image
+      options:
+        media: pictures
+        path: assets/home
+    - name: cover_alt
+      label: First picture, described in words
+      type: string
+    - name: answer_image
+      label: Picture after answering
+      type: image
+      options:
+        media: pictures
+        path: assets/home
+    - name: answer_alt
+      label: Picture after answering, described in words
+      type: string
+    - name: credit
+      label: Picture credit
+      type: string
+  - name: research
+    label: Research questions
+    type: object
+    collapsible:
+      collapsed: true
+    fields:
+    - name: hide
+      label: Hide this section
+      type: boolean
+    - name: heading
+      label: Heading
+      type: string
+    - name: themes
+      label: Questions
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{q}'
+      fields:
+      - name: q
+        label: Question
+        type: string
+        required: true
+      - name: text
+        label: Text
+        type: text
+        description: You can use **bold**, *italic* and [a link](address).
+      - name: link
+        label: Link
+        type: object
+        collapsible:
+          collapsed: true
+        fields:
+        - name: label
+          label: Text
+          type: string
+        - name: href
+          label: Address
+          type: string
+          description: A page such as `cv.html`, or a full web address.
+  - name: compare
+    label: Before and after pictures
+    type: object
+    collapsible:
+      collapsed: true
+    fields:
+    - name: hide
+      label: Hide this section
+      type: boolean
+    - name: heading
+      label: Heading
+      type: string
+    - name: text
+      label: Text
+      type: text
+      description: You can use **bold**, *italic* and [a link](address).
+    - name: numbers
+      label: Large numbers
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{value}'
+      fields:
+      - name: value
+        label: Number
+        type: string
+        required: true
+      - name: text
+        label: Text
+        type: string
+    - name: note
+      label: Note
+      type: text
+    - name: link
+      label: Link
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: label
+        label: Text
+        type: string
+      - name: href
+        label: Address
+        type: string
+        description: A page such as `cv.html`, or a full web address.
+    - name: before_image
+      label: Before picture
+      type: image
+      options:
+        media: pictures
+        path: assets/home
+    - name: before_label
+      label: Before label
+      type: string
+    - name: before_alt
+      label: Before picture, described in words
+      type: string
+    - name: after_image
+      label: After picture
+      type: image
+      options:
+        media: pictures
+        path: assets/home
+    - name: after_label
+      label: After label
+      type: string
+    - name: after_alt
+      label: After picture, described in words
+      type: string
+    - name: credit
+      label: Picture credit
+      type: string
+  - name: columns
+    label: Text blocks at the bottom
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{heading}'
+    fields:
+    - name: heading
+      label: Heading
       type: string
       required: true
-  - name: id
-    label: Citation key
-    type: string
-    required: true
-    description: 'One word with no spaces, for example: singh2026review'
-  - name: selected
-    label: Selected
-    type: boolean
+    - name: paragraphs
+      label: Paragraphs
+      type: text
+      description: You can use **bold**, *italic* and [a link](address).
+      list: true
+    - name: links
+      label: Links
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{label}'
+      fields:
+      - name: label
+        label: Text
+        type: string
+      - name: href
+        label: Address
+        type: string
+        description: A page such as `cv.html`, or a full web address.
+  - name: description
+    label: Description for search engines
+    type: text
+- name: teaching
+  label: Teaching
+  type: group
+  items:
+  - name: courses
+    label: Courses and files
+    type: file
+    path: courses.json
+    list: true
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: title
+      label: Course title
+      type: string
+      required: true
+    - name: code
+      label: Course code
+      type: string
+    - name: term
+      label: Programme and semester
+      type: string
+    - name: status
+      label: Show under
+      type: select
+      required: true
+      options:
+        values:
+        - value: current
+          label: Current courses
+        - value: past
+          label: Courses taught
+        - value: hidden
+          label: Hidden
+    - name: description
+      label: Course description
+      type: text
+      description: You can use **bold**, *italic* and [a link](address).
+    - name: weeks
+      label: Weeks
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: 'Week {index}: {topic}'
+      fields:
+      - name: topic
+        label: Topic
+        type: string
+        required: true
+      - name: items
+        label: Lectures
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{title}'
+        fields:
+        - name: title
+          label: Lecture title
+          type: string
+          required: true
+        - name: slides
+          label: Slides
+          type: file
+          options:
+            media: course-files
+            extensions:
+            - pdf
+            - pptx
+            - docx
+      - name: tutorial
+        label: Tutorial
+        type: file
+        options:
+          media: course-files
+          extensions:
+          - pdf
+          - pptx
+          - docx
+      - name: workshop
+        label: Workshop
+        type: file
+        options:
+          media: course-files
+          extensions:
+          - pdf
+          - pptx
+          - docx
+      - name: files
+        label: Lab and other files
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{label}'
+        fields:
+        - name: label
+          label: Link text
+          type: string
+          description: 'For example: Lab sheet, Lab notebook, Lab data'
+          required: true
+        - name: file
+          label: File
+          type: file
+          options:
+            media: course-files
+            extensions:
+            - pdf
+            - ipynb
+            - csv
+            - xlsx
+            - json
+            - txt
+            - py
+            - zip
+            - docx
+            - pptx
+          required: true
+      - name: note
+        label: Note for students
+        type: text
+        description: You can use **bold**, *italic* and [a link](address).
+    - name: prerequisites
+      label: Prerequisites
+      type: string
+      list: true
+    - name: textbooks
+      label: Textbooks and readings
+      type: string
+      list: true
+    - name: slug
+      label: Page address
+      type: string
+      description: The last part of the page address. You can leave it empty for a new course.
+      pattern:
+        regex: ^[a-z0-9-]*$
+        message: Use small letters, numbers and dashes only.
+  - name: teaching-page
+    label: Teaching page text
+    type: file
+    path: content/teaching.json
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: label
+      label: Small line above the heading
+      type: string
+    - name: heading
+      label: Heading
+      type: string
+    - name: intro
+      label: Introduction
+      type: text
+      description: You can use **bold**, *italic* and [a link](address).
+    - name: current_heading
+      label: Heading for current courses
+      type: string
+    - name: past_heading
+      label: Heading for past courses
+      type: string
+    - name: sections
+      label: Sections below the courses
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{heading}'
+      fields:
+      - name: heading
+        label: Heading
+        type: string
+        required: true
+      - name: text
+        label: Text
+        type: text
+        description: You can use **bold**, *italic* and [a link](address).
+    - name: course
+      label: Words used on course pages
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: back
+        label: Link back
+        type: string
+      - name: schedule
+        label: Schedule heading
+        type: string
+      - name: week
+        label: Week
+        type: string
+      - name: slides
+        label: Slides link
+        type: string
+      - name: tutorial
+        label: Tutorial link
+        type: string
+      - name: workshop
+        label: Workshop link
+        type: string
+      - name: prerequisites
+        label: Prerequisites heading
+        type: string
+      - name: textbooks
+        label: Textbooks heading
+        type: string
+      - name: empty
+        label: Text when there are no weeks yet
+        type: string
+    - name: title
+      label: Browser tab title
+      type: string
+    - name: description
+      label: Description for search engines
+      type: text
+- name: papers
+  label: Papers
+  type: group
+  items:
+  - name: paper-list
+    label: List of papers
+    type: file
+    path: publications.json
+    list: true
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: title
+      label: Title
+      type: string
+      required: true
+    - name: type
+      label: Type
+      type: select
+      required: true
+      options:
+        values:
+        - value: conference
+          label: Conference paper, peer-reviewed
+        - value: journal
+          label: Journal paper, peer-reviewed
+        - value: preprint
+          label: Preprint or technical note
+        - value: progress
+          label: In preparation
+    - name: label
+      label: Label
+      type: string
+      description: 'Optional. Replaces the usual label, for example: Technical note'
+    - name: authors
+      label: Authors
+      type: string
+      description: 'For example: Singh, B., Dhakal, S., and Mandal, N.'
+      required: true
+    - name: year
+      label: Year
+      type: number
+      required: true
+    - name: venue
+      label: Published in
+      type: string
+    - name: doi
+      label: DOI
+      type: string
+    - name: abstract
+      label: Summary
+      type: text
+      description: You can use **bold**, *italic* and [a link](address).
+    - name: takeaway
+      label: Short summary
+      type: text
+      description: Shown when there is no summary above.
+    - name: links
+      label: Links
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{label}'
+      fields:
+      - name: label
+        label: Text
+        type: string
+      - name: href
+        label: Address
+        type: string
+        description: A page such as `cv.html`, or a full web address.
+    - name: id
+      label: Citation key
+      type: string
+      description: 'One word with no spaces, for example: singh2026review'
+      required: true
+    - name: selected
+      label: Selected
+      type: boolean
+  - name: papers-page
+    label: Papers page text
+    type: file
+    path: content/papers.json
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: heading
+      label: Heading
+      type: string
+    - name: intro
+      label: Introduction
+      type: text
+      description: You can use **bold**, *italic* and [a link](address).
+    - name: prep_heading
+      label: Heading for papers in preparation
+      type: string
+    - name: cite
+      label: Citation button
+      type: string
+    - name: reviewed_label
+      label: Label for peer-reviewed papers
+      type: string
+    - name: preprint_label
+      label: Label for preprints
+      type: string
+    - name: my_name
+      label: Your name in author lists
+      type: string
+      description: Shown in bold.
+    - name: title
+      label: Browser tab title
+      type: string
+    - name: description
+      label: Description for search engines
+      type: text
 - name: cv
   label: CV
   type: file
@@ -965,6 +659,7 @@ content:
     - name: points
       label: Details
       type: text
+      description: You can use **bold**, *italic* and [a link](address).
       list: true
   - name: education
     label: Education
@@ -982,7 +677,7 @@ content:
       label: Place
       type: string
     - name: when
-      label: Year
+      label: Dates
       type: string
   - name: awards
     label: Awards
@@ -1002,3 +697,1141 @@ content:
     - name: when
       label: Dates
       type: string
+  - name: skills
+    label: Skills
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name}'
+    fields:
+    - name: name
+      label: Group
+      type: string
+      required: true
+    - name: text
+      label: Skills
+      type: text
+  - name: sections
+    label: Extra sections
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{heading}'
+    fields:
+    - name: heading
+      label: Heading
+      type: string
+      required: true
+    - name: items
+      label: Entries
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{what}'
+      fields:
+      - name: what
+        label: Title
+        type: string
+        required: true
+      - name: where
+        label: Place
+        type: string
+      - name: when
+        label: Dates
+        type: string
+      - name: text
+        label: Text
+        type: text
+        description: You can use **bold**, *italic* and [a link](address).
+    description: 'For example: Talks, Training or Service.'
+  - name: pdf
+    label: CV as a PDF
+    type: file
+    options:
+      media: documents
+      extensions:
+      - pdf
+    description: Adds a download button.
+  - name: headings
+    label: Headings on this page
+    type: object
+    collapsible:
+      collapsed: true
+    fields:
+    - name: experience
+      label: Experience
+      type: string
+    - name: education
+      label: Education
+      type: string
+    - name: awards
+      label: Awards
+      type: string
+    - name: skills
+      label: Skills
+      type: string
+    - name: papers
+      label: Papers
+      type: string
+    - name: papers_link
+      label: Link to the papers page
+      type: string
+    - name: pdf
+      label: PDF button
+      type: string
+  - name: title
+    label: Browser tab title
+    type: string
+  - name: description
+    label: Description for search engines
+    type: text
+- name: blog
+  label: Blog
+  type: group
+  items:
+  - name: posts
+    label: Posts
+    type: file
+    path: posts.json
+    list: true
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: title
+      label: Title
+      type: string
+      required: true
+    - name: date
+      label: Date
+      type: date
+      required: true
+    - name: summary
+      label: Summary
+      type: text
+    - name: body
+      label: Text
+      type: text
+      description: 'Leave an empty line between paragraphs. Start a line with ## for a heading or - for a list. You can use **bold**, *italic* and [a link](address). For a picture: ![description](/assets/picture.jpg)'
+      required: true
+    - name: tags
+      label: Tags
+      type: string
+      list: true
+    - name: draft
+      label: Draft, not shown on the site
+      type: boolean
+    - name: slug
+      label: Page address
+      type: string
+      description: The last part of the page address. You can leave it empty for a new post.
+      pattern:
+        regex: ^[a-z0-9-]*$
+        message: Use small letters, numbers and dashes only.
+  - name: blog-page
+    label: Blog page text
+    type: file
+    path: content/blog.json
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: label
+      label: Small line above the heading
+      type: string
+    - name: heading
+      label: Heading
+      type: string
+    - name: intro
+      label: Introduction
+      type: text
+      description: You can use **bold**, *italic* and [a link](address).
+    - name: empty
+      label: Text when there are no posts
+      type: string
+    - name: back
+      label: Link back to all posts
+      type: string
+    - name: title
+      label: Browser tab title
+      type: string
+    - name: description
+      label: Description for search engines
+      type: text
+- name: projects
+  label: Projects
+  type: group
+  items:
+  - name: project-list
+    label: List of projects
+    type: file
+    path: projects.json
+    list: true
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: group
+      label: Group heading
+      type: string
+      required: true
+    - name: items
+      label: Projects
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{title}'
+      fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: text
+        label: Text
+        type: text
+        description: You can use **bold**, *italic* and [a link](address).
+      - name: image
+        label: Picture
+        type: image
+        options:
+          media: pictures
+          path: assets
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: links
+        label: Links
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{label}'
+        fields:
+        - name: label
+          label: Text
+          type: string
+        - name: href
+          label: Address
+          type: string
+          description: A page such as `cv.html`, or a full web address.
+  - name: projects-page
+    label: Projects page text
+    type: file
+    path: content/projects.json
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: label
+      label: Small line above the heading
+      type: string
+    - name: heading
+      label: Heading
+      type: string
+    - name: intro
+      label: Introduction
+      type: text
+      description: You can use **bold**, *italic* and [a link](address).
+    - name: title
+      label: Browser tab title
+      type: string
+    - name: description
+      label: Description for search engines
+      type: text
+  - name: flood-map
+    label: Flood map page
+    type: file
+    path: content/flood-map.json
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: title
+      label: Browser tab title
+      type: string
+    - name: description
+      label: Description for search engines
+      type: text
+    - name: top
+      label: Top of the page
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: back
+        label: Link back
+        type: string
+      - name: label
+        label: Small line above the heading
+        type: string
+      - name: heading
+        label: Heading
+        type: string
+      - name: intro
+        label: Introduction
+        type: text
+        description: You can use **bold**, *italic* and [a link](address).
+      - name: story_link
+        label: Link to the story
+        type: string
+      - name: image_note
+        label: Note under the pictures
+        type: text
+        description: You can use **bold**, *italic* and [a link](address).
+      - name: number_1
+        label: Text beside the first number
+        type: text
+      - name: number_2
+        label: Text beside the second number
+        type: text
+      - name: number_3
+        label: Text beside the third number
+        type: text
+        description: Leave names in curly brackets, such as `{mapped}`, as they are. The page fills them in from the data.
+    - name: map
+      label: Map
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: label
+        label: Small line above the heading
+        type: string
+      - name: heading
+        label: Heading
+        type: string
+      - name: note
+        label: Note
+        type: text
+        description: You can use **bold**, *italic* and [a link](address). Leave names in curly brackets, such as `{mapped}`, as they are. The page fills them in from the data.
+    - name: answers
+      label: Rules
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: label
+        label: Small line above the heading
+        type: string
+      - name: heading
+        label: Heading
+        type: string
+      - name: note
+        label: Note
+        type: text
+        description: You can use **bold**, *italic* and [a link](address). Leave names in curly brackets, such as `{mapped}`, as they are. The page fills them in from the data.
+    - name: reasons
+      label: Other explanations
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: label
+        label: Small line above the heading
+        type: string
+      - name: heading
+        label: Heading
+        type: string
+      - name: items
+        label: Explanations
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{question}'
+        fields:
+        - name: question
+          label: Question
+          type: string
+        - name: verdict
+          label: Short answer
+          type: string
+        - name: text
+          label: Text
+          type: text
+          description: You can use **bold**, *italic* and [a link](address). Leave names in curly brackets, such as `{mapped}`, as they are. The page fills them in from the data.
+        description: Keep all six in this order, because each one has its own chart.
+    - name: green
+      label: Three months on
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: label
+        label: Small line above the heading
+        type: string
+      - name: heading
+        label: Heading
+        type: string
+      - name: intro
+        label: Introduction
+        type: text
+        description: Leave names in curly brackets, such as `{mapped}`, as they are. The page fills them in from the data.
+      - name: note
+        label: Note
+        type: text
+        description: You can use **bold**, *italic* and [a link](address). Leave names in curly brackets, such as `{mapped}`, as they are. The page fills them in from the data.
+    - name: river
+      label: Along the river
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: label
+        label: Small line above the heading
+        type: string
+      - name: heading
+        label: Heading
+        type: string
+      - name: note
+        label: Note
+        type: text
+        description: You can use **bold**, *italic* and [a link](address). Leave names in curly brackets, such as `{mapped}`, as they are. The page fills them in from the data.
+    - name: checks
+      label: How far to trust this
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: label
+        label: Small line above the heading
+        type: string
+      - name: heading
+        label: Heading
+        type: string
+      - name: points
+        label: Points
+        type: text
+        description: You can use **bold**, *italic* and [a link](address). Leave names in curly brackets, such as `{mapped}`, as they are. The page fills them in from the data.
+        list: true
+      - name: eye_heading
+        label: Heading for checking by eye
+        type: string
+      - name: eye_text
+        label: Text for checking by eye
+        type: text
+    - name: sources
+      label: Sources
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: label
+        label: Small line above the heading
+        type: string
+      - name: heading
+        label: Heading
+        type: string
+      - name: items
+        label: Sources
+        type: text
+        description: You can use **bold**, *italic* and [a link](address).
+        list: true
+  - name: flood-story
+    label: Flood story page
+    type: file
+    path: content/flood-story.json
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: title
+      label: Browser tab title
+      type: string
+    - name: part_01
+      label: 'Part 1: What the river took'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: text_1
+        label: Text 1
+        type: text
+      - name: heading_1
+        label: Heading
+        type: string
+      - name: text_2
+        label: Text 2
+        type: text
+      - name: text_3
+        label: Text 3
+        type: text
+    - name: part_02
+      label: 'Part 2: Two weeks before'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: heading_1
+        label: Heading
+        type: string
+      - name: text_1
+        label: Text
+        type: text
+    - name: part_03
+      label: 'Part 3: 8:37'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: text_1
+        label: Text 1
+        type: text
+      - name: text_2
+        label: Text 2
+        type: text
+    - name: part_04
+      label: 'Part 4: 8:45'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: text_1
+        label: Text 1
+        type: text
+      - name: text_2
+        label: Text 2
+        type: text
+    - name: part_05
+      label: 'Part 5: 9:20'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: text_1
+        label: Text 1
+        type: text
+      - name: text_2
+        label: Text 2
+        type: text
+    - name: part_06
+      label: 'Part 6: 11:50'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: text_1
+        label: Text 1
+        type: text
+      - name: text_2
+        label: Text 2
+        type: text
+    - name: part_07
+      label: 'Part 7: 13:00'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: text_1
+        label: Text 1
+        type: text
+      - name: text_2
+        label: Text 2
+        type: text
+    - name: part_08
+      label: 'Part 8: 4,568 people'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: text_1
+        label: Text 1
+        type: text
+      - name: text_2
+        label: Text 2
+        type: text
+      - name: text_3
+        label: Text 3
+        type: text
+    - name: part_09
+      label: 'Part 9: The day after'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: heading_1
+        label: Heading
+        type: string
+      - name: text_1
+        label: Text
+        type: text
+    - name: part_10
+      label: 'Part 10: 959 hectares'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: text_1
+        label: Text 1
+        type: text
+      - name: text_2
+        label: Text 2
+        type: text
+    - name: part_11
+      label: 'Part 11: “Farmland that once provided families with food '
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: quote_1
+        label: Quote
+        type: text
+      - name: text_1
+        label: Text
+        type: text
+    - name: part_12
+      label: 'Part 12: How much of it was farmland?'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: heading_1
+        label: Heading
+        type: string
+      - name: text_1
+        label: Text
+        type: text
+    - name: part_13
+      label: 'Part 13: Then ask the map of fields'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: heading_1
+        label: Heading
+        type: string
+      - name: text_1
+        label: Text
+        type: text
+    - name: part_14
+      label: 'Part 14: Turn up the caution, and they vanish'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: heading_1
+        label: Heading
+        type: string
+      - name: text_1
+        label: Text
+        type: text
+    - name: part_15
+      label: 'Part 15: Three months on'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: heading_1
+        label: Heading
+        type: string
+      - name: text_1
+        label: Text
+        type: text
+    - name: part_16
+      label: 'Part 16: One square, one hectare'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: heading_1
+        label: Heading
+        type: string
+      - name: text_1
+        label: Text 1
+        type: text
+      - name: text_2
+        label: Text 2
+        type: text
+    - name: part_17
+      label: 'Part 17: Counting is hard for everyone'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: heading_1
+        label: Heading
+        type: string
+      - name: text_1
+        label: Text 1
+        type: text
+      - name: text_2
+        label: Text 2
+        type: text
+    - name: part_18
+      label: 'Part 18: What a map leaves out'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: heading_1
+        label: Heading
+        type: string
+      - name: text_1
+        label: Text 1
+        type: text
+      - name: text_2
+        label: Text 2
+        type: text
+      - name: text_3
+        label: Text 3
+        type: text
+    - name: part_19
+      label: 'Part 19: Sources'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: heading_1
+        label: Heading
+        type: string
+      - name: point_1
+        label: Point 1
+        type: text
+      - name: point_2
+        label: Point 2
+        type: text
+      - name: point_3
+        label: Point 3
+        type: text
+      - name: point_4
+        label: Point 4
+        type: text
+      - name: point_5
+        label: Point 5
+        type: text
+      - name: point_6
+        label: Point 6
+        type: text
+      - name: point_7
+        label: Point 7
+        type: text
+      - name: text_1
+        label: Text
+        type: text
+    - name: squares
+      label: Hectare squares
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{label}'
+      fields:
+      - name: number
+        label: Number of squares
+        type: number
+        required: true
+      - name: label
+        label: Label
+        type: string
+      - name: text
+        label: Text
+        type: text
+    - name: counts
+      label: Comparison bars
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{name}'
+      fields:
+      - name: name
+        label: Name
+        type: text
+        required: true
+      - name: label
+        label: Label
+        type: string
+      - name: highest
+        label: Bar length in hectares
+        type: number
+        required: true
+      - name: lowest
+        label: Lowest value, for a range
+        type: number
+      - name: source
+        label: Source number
+        type: number
+  - name: places
+    label: Places explorer page
+    type: file
+    path: content/places.json
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: title
+      label: Browser tab title
+      type: string
+    - name: part_00
+      label: 'Part 1: One model noticed the clouds, until the question'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: text_1
+        label: Text 1
+        type: text
+      - name: heading_1
+        label: Heading
+        type: string
+      - name: text_2
+        label: Text 2
+        type: text
+      - name: text_3
+        label: Text 3
+        type: text
+    - name: part_01
+      label: 'Part 2: Only one model mostly says so when cloud hides t'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: heading_1
+        label: Heading
+        type: string
+      - name: text_1
+        label: Text
+        type: text
+    - name: part_02
+      label: 'Part 3: All three stay silent about most of their mistak'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: heading_1
+        label: Heading
+        type: string
+      - name: text_1
+        label: Text
+        type: text
+    - name: part_03
+      label: 'Part 4: In Nepal two models are less accurate, and no mo'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: heading_1
+        label: Heading
+        type: string
+      - name: text_1
+        label: Text
+        type: text
+    - name: part_04
+      label: 'Part 5: A small change of words undid much of it'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: heading_1
+        label: Heading
+        type: string
+      - name: text_1
+        label: Text
+        type: text
+    - name: part_05
+      label: 'Part 6: Letting Gemma write first did not help'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: heading_1
+        label: Heading
+        type: string
+      - name: text_1
+        label: Text
+        type: text
+      - name: quote_1
+        label: Quote
+        type: text
+    - name: part_06
+      label: 'Part 7: How the test works'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: heading_1
+        label: Heading
+        type: string
+      - name: text_1
+        label: Text 1
+        type: text
+      - name: text_2
+        label: Text 2
+        type: text
+      - name: text_3
+        label: Text 3
+        type: text
+      - name: text_4
+        label: Text 4
+        type: text
+    - name: part_07
+      label: 'Part 8: What this cannot tell you'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: heading_1
+        label: Heading
+        type: string
+      - name: point_1
+        label: Point 1
+        type: text
+      - name: point_2
+        label: Point 2
+        type: text
+      - name: point_3
+        label: Point 3
+        type: text
+      - name: point_4
+        label: Point 4
+        type: text
+      - name: point_5
+        label: Point 5
+        type: text
+    - name: part_08
+      label: 'Part 9: What others have done'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: heading_1
+        label: Heading
+        type: string
+      - name: point_1
+        label: Point 1
+        type: text
+      - name: point_2
+        label: Point 2
+        type: text
+      - name: point_3
+        label: Point 3
+        type: text
+    - name: part_09
+      label: 'Part 10: All numbers'
+      type: object
+      collapsible:
+        collapsed: true
+      fields:
+      - name: button_1
+        label: Button text
+        type: string
+      - name: text_1
+        label: Text
+        type: text
+- name: animations
+  label: Animations
+  type: group
+  items:
+  - name: animation-list
+    label: List of animations
+    type: file
+    path: animations.json
+    list: true
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: group
+      label: Group heading
+      type: string
+      required: true
+    - name: items
+      label: Animations
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{title}'
+      fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: text
+        label: Text
+        type: text
+      - name: course
+        label: Course
+        type: string
+      - name: image
+        label: Picture
+        type: image
+        options:
+          media: pictures
+          path: assets/animations
+      - name: href
+        label: Address
+        type: string
+        description: A page such as `cv.html`, or a full web address.
+        required: true
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+  - name: animations-page
+    label: Animations page text
+    type: file
+    path: content/animations.json
+    operations:
+      create: false
+      delete: false
+    fields:
+    - name: label
+      label: Small line above the heading
+      type: string
+    - name: heading
+      label: Heading
+      type: string
+    - name: intro
+      label: Introduction
+      type: text
+      description: You can use **bold**, *italic* and [a link](address).
+    - name: open
+      label: Link text on each card
+      type: string
+    - name: title
+      label: Browser tab title
+      type: string
+    - name: description
+      label: Description for search engines
+      type: text
+- name: site
+  label: Name, photo, menu and colours
+  type: file
+  path: site.json
+  operations:
+    create: false
+    delete: false
+  fields:
+  - name: name
+    label: Name
+    type: string
+    required: true
+  - name: photo
+    label: Photo
+    type: image
+    options:
+      media: pictures
+      path: assets
+  - name: role
+    label: Role, on the home page
+    type: string
+  - name: affiliation
+    label: Affiliation, on the home page
+    type: string
+  - name: location
+    label: Location
+    type: string
+  - name: title
+    label: Full title, on the CV
+    type: string
+  - name: email
+    label: Email
+    type: string
+    required: true
+  - name: nav
+    label: Top menu
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{label}'
+    fields:
+    - name: label
+      label: Text
+      type: string
+    - name: href
+      label: Address
+      type: string
+      description: A page such as `cv.html`, or a full web address.
+  - name: links
+    label: Profile links in the footer
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{label}'
+    fields:
+    - name: label
+      label: Text
+      type: string
+    - name: href
+      label: Address
+      type: string
+      description: A page such as `cv.html`, or a full web address.
+    description: A link with an empty address is hidden.
+  - name: more
+    label: Page links in the footer
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{label}'
+    fields:
+    - name: label
+      label: Text
+      type: string
+    - name: href
+      label: Address
+      type: string
+      description: A page such as `cv.html`, or a full web address.
+  - name: contact_heading
+    label: Footer heading on the home page
+    type: string
+  - name: colours
+    label: Colours
+    type: object
+    collapsible:
+      collapsed: true
+    fields:
+    - name: background
+      label: Page background
+      type: color
+      options:
+        format: hex
+    - name: cards
+      label: Cards and light bands
+      type: color
+      options:
+        format: hex
+    - name: text
+      label: Text and dark sections
+      type: color
+      options:
+        format: hex
+    - name: links
+      label: Links
+      type: color
+      options:
+        format: hex
+    - name: highlight
+      label: Highlight
+      type: color
+      options:
+        format: hex
+    description: Keep text and links dark, and the background and cards light, so the pages stay readable.
+- name: not-found
+  label: Page not found
+  type: file
+  path: content/not-found.json
+  operations:
+    create: false
+    delete: false
+  fields:
+  - name: label
+    label: Small line
+    type: string
+  - name: heading
+    label: Heading
+    type: string
+  - name: text
+    label: Text
+    type: text
+  - name: link
+    label: Link back
+    type: string

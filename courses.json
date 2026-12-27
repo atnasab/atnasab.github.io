@@ -4,6 +4,41 @@
     "code": "BCE8822",
     "term": "B.E. Computer · Year IV, Semester VIII",
     "status": "current",
+    "description": "The principles and practice of turning data into decisions. Students learn to frame a problem, collect and prepare data, explore it, and apply statistics and machine learning, including classification, regression, clustering and pattern mining. The course also covers evaluation, deployment and ethics, with weekly Python labs and case studies drawn from Nepal.",
+    "weeks": [
+      {
+        "topic": "Introduction to Data Science",
+        "items": [
+          {
+            "title": "Chapter 1: problem formulation, process models, the data matrix, and evaluation",
+            "slides": "/courses/introduction-to-data-science/slides/Chapter01_handout.pdf"
+          }
+        ],
+        "tutorial": "/courses/introduction-to-data-science/tutorials/Tutorial01.pdf",
+        "workshop": "",
+        "files": [
+          {
+            "label": "Lab sheet",
+            "file": "/courses/introduction-to-data-science/labs/Lab01.pdf"
+          },
+          {
+            "label": "Lab notebook",
+            "file": "/courses/introduction-to-data-science/labs/lab01_starter.ipynb"
+          },
+          {
+            "label": "Lab data",
+            "file": "/courses/introduction-to-data-science/labs/data/students_lastyear.csv"
+          }
+        ],
+        "note": "To run the notebook, put the data file in a folder named data beside it."
+      }
+    ],
+    "prerequisites": [
+      "Python Programming",
+      "Linear Algebra",
+      "Probability and Statistics"
+    ],
+    "textbooks": [],
     "slug": "introduction-to-data-science"
   },
   {
@@ -11,6 +46,249 @@
     "code": "BT254CO",
     "term": "BTech in AI · Year II, Semester II",
     "status": "past",
+    "description": "The fundamental concepts and practical skills for building AI applications. Students work with the main programming languages, libraries and tools for AI and gain hands-on practice in data collection and preprocessing, machine learning, deep learning, natural language processing, computer vision and reinforcement learning, with weekly lab sessions that apply each technique to real-world problems.",
+    "weeks": [
+      {
+        "topic": "Introduction to Programming for AI",
+        "items": [
+          {
+            "title": "Course overview",
+            "slides": ""
+          },
+          {
+            "title": "Overview of AI and its applications",
+            "slides": ""
+          },
+          {
+            "title": "Programming languages for AI (Python, R)",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Development environment and data collection",
+        "items": [
+          {
+            "title": "Setting up the development environment",
+            "slides": ""
+          },
+          {
+            "title": "Data collection methods",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Data preprocessing",
+        "items": [
+          {
+            "title": "Data cleaning and preprocessing techniques",
+            "slides": ""
+          },
+          {
+            "title": "Handling missing data",
+            "slides": ""
+          },
+          {
+            "title": "Feature scaling and normalization",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Machine learning with scikit-learn",
+        "items": [
+          {
+            "title": "Introduction to machine learning",
+            "slides": ""
+          },
+          {
+            "title": "Supervised learning: regression",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Supervised learning",
+        "items": [
+          {
+            "title": "Supervised learning: classification",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Unsupervised learning and evaluation",
+        "items": [
+          {
+            "title": "Clustering and dimensionality reduction",
+            "slides": ""
+          },
+          {
+            "title": "Model evaluation and validation",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Deep learning with TensorFlow and Keras",
+        "items": [
+          {
+            "title": "Introduction to deep learning",
+            "slides": ""
+          },
+          {
+            "title": "Building neural networks with TensorFlow and Keras",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "CNNs and RNNs",
+        "items": [
+          {
+            "title": "Convolutional Neural Networks (CNNs)",
+            "slides": ""
+          },
+          {
+            "title": "Recurrent Neural Networks (RNNs)",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Training and deploying models",
+        "items": [
+          {
+            "title": "Model training, evaluation and deployment",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "NLP with NLTK and spaCy",
+        "items": [
+          {
+            "title": "Introduction to natural language processing",
+            "slides": ""
+          },
+          {
+            "title": "Text preprocessing techniques",
+            "slides": ""
+          },
+          {
+            "title": "Named Entity Recognition (NER)",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "NLP applications",
+        "items": [
+          {
+            "title": "Sentiment analysis",
+            "slides": ""
+          },
+          {
+            "title": "Text classification",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Computer vision with OpenCV and TensorFlow",
+        "items": [
+          {
+            "title": "Introduction to computer vision",
+            "slides": ""
+          },
+          {
+            "title": "Image processing techniques",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Object detection and image classification",
+        "items": [
+          {
+            "title": "Object detection and recognition",
+            "slides": ""
+          },
+          {
+            "title": "Image classification with deep learning",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Reinforcement learning",
+        "items": [
+          {
+            "title": "Introduction to reinforcement learning",
+            "slides": ""
+          },
+          {
+            "title": "Key concepts: agents, environments, rewards, policies",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Deep reinforcement learning",
+        "items": [
+          {
+            "title": "Q-learning and Deep Q-Networks (DQN)",
+            "slides": ""
+          },
+          {
+            "title": "Applications of reinforcement learning",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      }
+    ],
+    "prerequisites": [
+      "Introduction to Programming",
+      "Object Oriented Programming",
+      "Linear Algebra",
+      "Probability and Statistics"
+    ],
+    "textbooks": [
+      "Jake VanderPlas, Python Data Science Handbook, 2nd ed., O'Reilly, 2022",
+      "Wes McKinney, Python for Data Analysis, 3rd ed., O'Reilly, 2022",
+      "Sebastian Raschka et al., Machine Learning with PyTorch and Scikit-Learn, Packt, 2022"
+    ],
     "slug": "ai-programming"
   },
   {
@@ -18,6 +296,178 @@
     "code": "BT301CO",
     "term": "BTech in AI · Semester V",
     "status": "past",
+    "description": "An introduction to the principles and practice of machine learning: supervised and unsupervised learning, model selection and generalisation, and the probabilistic view of learning, with implementations from scratch and with standard libraries.",
+    "weeks": [
+      {
+        "topic": "Introduction",
+        "items": [
+          {
+            "title": "Course overview",
+            "slides": ""
+          },
+          {
+            "title": "What is learning? Types of ML",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Linear regression",
+        "items": [
+          {
+            "title": "Least squares and gradient descent",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Regularisation and generalisation",
+        "items": [
+          {
+            "title": "Overfitting, bias–variance, ridge and lasso",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Classification",
+        "items": [
+          {
+            "title": "Logistic regression",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Probabilistic models",
+        "items": [
+          {
+            "title": "Maximum likelihood, MAP and naive Bayes",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Instance-based learning",
+        "items": [
+          {
+            "title": "k-nearest neighbours",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Decision trees and ensembles",
+        "items": [
+          {
+            "title": "Trees, bagging, random forests and boosting",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Support vector machines",
+        "items": [
+          {
+            "title": "Margins, kernels and the kernel trick",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Neural networks",
+        "items": [
+          {
+            "title": "Perceptron, MLPs and backpropagation",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Model selection",
+        "items": [
+          {
+            "title": "Cross-validation, metrics and hyperparameter search",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Clustering",
+        "items": [
+          {
+            "title": "k-means and Gaussian mixture models",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Dimensionality reduction",
+        "items": [
+          {
+            "title": "PCA",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "ML in practice",
+        "items": [
+          {
+            "title": "Feature engineering, imbalance and fairness",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Review",
+        "items": [
+          {
+            "title": "Revision and project presentations",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      }
+    ],
+    "prerequisites": [
+      "Linear Algebra",
+      "Probability and Statistics",
+      "Calculus",
+      "Programming for AI"
+    ],
+    "textbooks": [
+      "Christopher M. Bishop, Pattern Recognition and Machine Learning, Springer, 2006",
+      "Kevin P. Murphy, Probabilistic Machine Learning: An Introduction, MIT Press, 2022",
+      "Gareth James et al., An Introduction to Statistical Learning (Python ed.), Springer, 2023"
+    ],
     "slug": "machine-learning"
   },
   {
@@ -25,6 +475,177 @@
     "code": "BT354CO",
     "term": "BTech in AI · Semester VI",
     "status": "past",
+    "description": "How computers process human language, from text preprocessing and statistical language models to word embeddings, sequence models and transformers, with applications such as classification, tagging, translation and speech, including work on Nepali text.",
+    "weeks": [
+      {
+        "topic": "Introduction",
+        "items": [
+          {
+            "title": "Course overview",
+            "slides": ""
+          },
+          {
+            "title": "Language, ambiguity and NLP tasks",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Text processing",
+        "items": [
+          {
+            "title": "Tokenisation, normalisation and regular expressions",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "N-gram language models",
+        "items": [
+          {
+            "title": "Smoothing and perplexity",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Text classification",
+        "items": [
+          {
+            "title": "Naive Bayes and logistic regression",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Word embeddings",
+        "items": [
+          {
+            "title": "Vector semantics, word2vec and GloVe",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Sequence labelling",
+        "items": [
+          {
+            "title": "POS tagging, NER, HMMs and CRFs",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Parsing",
+        "items": [
+          {
+            "title": "Constituency and dependency parsing",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Neural sequence models",
+        "items": [
+          {
+            "title": "RNNs and LSTMs",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Attention and transformers",
+        "items": [
+          {
+            "title": "Self-attention and the transformer",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Pretrained language models",
+        "items": [
+          {
+            "title": "BERT, GPT and fine-tuning",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Machine translation",
+        "items": [
+          {
+            "title": "Encoder–decoder models and evaluation",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Speech",
+        "items": [
+          {
+            "title": "Speech recognition and synthesis basics",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "NLP for Nepali and low-resource languages",
+        "items": [
+          {
+            "title": "Data, tokenisation and evaluation",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Ethics and review",
+        "items": [
+          {
+            "title": "Bias, safety and project presentations",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      }
+    ],
+    "prerequisites": [
+      "Machine Learning",
+      "Probability and Statistics",
+      "Programming for AI"
+    ],
+    "textbooks": [
+      "Daniel Jurafsky and James H. Martin, Speech and Language Processing, 3rd ed. draft, 2025",
+      "Jacob Eisenstein, Introduction to Natural Language Processing, MIT Press, 2019",
+      "Lewis Tunstall et al., Natural Language Processing with Transformers, O'Reilly, 2022"
+    ],
     "slug": "natural-language-processing"
   },
   {
@@ -32,6 +653,177 @@
     "code": "BT302CO",
     "term": "BTech in AI · Semester V",
     "status": "current",
+    "description": "The mathematics and algorithms of optimisation used across engineering and AI: linear and integer programming, unconstrained and constrained nonlinear optimisation, convexity, and the gradient-based and heuristic methods that train modern models.",
+    "weeks": [
+      {
+        "topic": "Introduction",
+        "items": [
+          {
+            "title": "Course overview",
+            "slides": ""
+          },
+          {
+            "title": "Formulating optimisation problems",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Linear programming",
+        "items": [
+          {
+            "title": "Graphical method and standard form",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "The simplex method",
+        "items": [
+          {
+            "title": "Simplex and two-phase method",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Duality and sensitivity",
+        "items": [
+          {
+            "title": "LP duality and sensitivity analysis",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Transportation and assignment problems",
+        "items": [
+          {
+            "title": "Special LP structures",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Integer programming",
+        "items": [
+          {
+            "title": "Branch and bound",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Unconstrained optimisation",
+        "items": [
+          {
+            "title": "Optimality conditions",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Gradient methods",
+        "items": [
+          {
+            "title": "Gradient descent and line search",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Newton and quasi-Newton methods",
+        "items": [
+          {
+            "title": "Newton's method and BFGS",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Constrained optimisation",
+        "items": [
+          {
+            "title": "Lagrange multipliers and KKT conditions",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Convex optimisation",
+        "items": [
+          {
+            "title": "Convex sets, functions and problems",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Optimisation for machine learning",
+        "items": [
+          {
+            "title": "Stochastic gradient descent, momentum and Adam",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Heuristic and evolutionary methods",
+        "items": [
+          {
+            "title": "Simulated annealing and genetic algorithms",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Review",
+        "items": [
+          {
+            "title": "Revision",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      }
+    ],
+    "prerequisites": [
+      "Calculus",
+      "Linear Algebra",
+      "Numerical Methods"
+    ],
+    "textbooks": [
+      "Stephen Boyd and Lieven Vandenberghe, Convex Optimization, Cambridge University Press, 2004",
+      "Jorge Nocedal and Stephen J. Wright, Numerical Optimization, 2nd ed., Springer, 2006",
+      "Hamdy A. Taha, Operations Research: An Introduction, 10th ed., Pearson, 2017"
+    ],
     "slug": "optimisation"
   },
   {
@@ -39,6 +831,175 @@
     "code": "TBC",
     "term": "Term TBC",
     "status": "past",
+    "description": "The mathematical foundations of computer science: logic and proof, sets, functions and relations, counting, recurrences, graphs and trees, and an introduction to algebraic structures and formal languages.",
+    "weeks": [
+      {
+        "topic": "Introduction and propositional logic",
+        "items": [
+          {
+            "title": "Course overview",
+            "slides": ""
+          },
+          {
+            "title": "Propositions, connectives and truth tables",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Predicate logic",
+        "items": [
+          {
+            "title": "Quantifiers and rules of inference",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Proof techniques",
+        "items": [
+          {
+            "title": "Direct proof, contradiction and contrapositive",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Sets and functions",
+        "items": [
+          {
+            "title": "Set operations, functions and cardinality",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Induction and recursion",
+        "items": [
+          {
+            "title": "Mathematical and strong induction",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Number theory",
+        "items": [
+          {
+            "title": "Divisibility, modular arithmetic and primes",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Counting",
+        "items": [
+          {
+            "title": "Permutations, combinations and pigeonhole principle",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Advanced counting",
+        "items": [
+          {
+            "title": "Inclusion–exclusion and recurrence relations",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Relations",
+        "items": [
+          {
+            "title": "Equivalence relations and partial orders",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Graphs",
+        "items": [
+          {
+            "title": "Graph types, representations and connectivity",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Graph algorithms",
+        "items": [
+          {
+            "title": "Euler and Hamilton paths, shortest paths",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Trees",
+        "items": [
+          {
+            "title": "Spanning trees and tree traversal",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Boolean algebra and automata",
+        "items": [
+          {
+            "title": "Boolean functions, finite automata and languages",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Review",
+        "items": [
+          {
+            "title": "Revision",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      }
+    ],
+    "prerequisites": [
+      "High-school mathematics"
+    ],
+    "textbooks": [
+      "Kenneth H. Rosen, Discrete Mathematics and Its Applications, 8th ed., McGraw-Hill, 2019",
+      "Ralph P. Grimaldi, Discrete and Combinatorial Mathematics, 5th ed., Pearson, 2004",
+      "Eric Lehman, F. Thomson Leighton and Albert R. Meyer, Mathematics for Computer Science, MIT, 2017"
+    ],
     "slug": "discrete-mathematics"
   },
   {
@@ -46,11 +1007,198 @@
     "code": "BT351CO",
     "term": "BTech in AI · Semester VI",
     "status": "past",
+    "description": "How software is planned, designed, built and maintained in teams. The course covers process models, requirements, object-oriented analysis and design with UML, testing, quality and project management, with a team project that runs through the term.",
+    "weeks": [
+      {
+        "topic": "Introduction",
+        "items": [
+          {
+            "title": "Course overview",
+            "slides": ""
+          },
+          {
+            "title": "Software and software engineering",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Process models",
+        "items": [
+          {
+            "title": "Waterfall, incremental and spiral",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Agile development",
+        "items": [
+          {
+            "title": "Scrum, Kanban and XP",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Requirements engineering",
+        "items": [
+          {
+            "title": "Elicitation, specification and validation",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "System modelling",
+        "items": [
+          {
+            "title": "Use cases and UML diagrams",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Object-oriented analysis",
+        "items": [
+          {
+            "title": "Domain and class models",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Architectural design",
+        "items": [
+          {
+            "title": "Architectural styles and patterns",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Object-oriented design",
+        "items": [
+          {
+            "title": "Design principles and design patterns",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Implementation",
+        "items": [
+          {
+            "title": "Version control, code review and CI",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Software testing",
+        "items": [
+          {
+            "title": "Unit, integration and system testing",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Quality and metrics",
+        "items": [
+          {
+            "title": "Software quality and measurement",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Project management",
+        "items": [
+          {
+            "title": "Estimation, scheduling and risk",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Maintenance and evolution",
+        "items": [
+          {
+            "title": "Refactoring and configuration management",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Software engineering for AI systems",
+        "items": [
+          {
+            "title": "Data, models and MLOps",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      },
+      {
+        "topic": "Project presentations",
+        "items": [
+          {
+            "title": "Team project demos",
+            "slides": ""
+          }
+        ],
+        "tutorial": "",
+        "workshop": ""
+      }
+    ],
+    "prerequisites": [
+      "Object Oriented Programming",
+      "Database Management System"
+    ],
+    "textbooks": [
+      "Ian Sommerville, Software Engineering, 10th ed., Pearson, 2015",
+      "Roger S. Pressman and Bruce R. Maxim, Software Engineering: A Practitioner's Approach, 9th ed., McGraw-Hill, 2019",
+      "Bernd Bruegge and Allen H. Dutoit, Object-Oriented Software Engineering Using UML, Patterns, and Java, 3rd ed., Pearson, 2010"
+    ],
     "slug": "software-engineering"
   },
   {
     "title": "Computer Architecture and Design",
     "code": "BCE",
-    "status": "current"
+    "term": "",
+    "status": "current",
+    "description": "",
+    "weeks": [],
+    "prerequisites": [],
+    "textbooks": [],
+    "slug": ""
   }
 ]

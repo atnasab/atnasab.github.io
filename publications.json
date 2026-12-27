@@ -11,7 +11,7 @@
     "abstract": "A structured narrative review of 17 medical LLM evaluation studies and resources covering knowledge, communication and safety benchmarks. It identifies three recurring evaluation gaps and proposes a six-stage, risk-gated protocol with operational metrics and a reporting checklist for use-case-specific clinical utility claims.",
     "links": [
       {
-        "label": "paper",
+        "label": "Read the paper",
         "href": "https://doi.org/10.5281/zenodo.24435159"
       }
     ],
@@ -30,7 +30,7 @@
     "abstract": "A preliminary report on whether Kolmogorov–Arnold (KAN) feed-forward blocks could improve a small decoder-only language model for Nepali. It analyses a first training run on 200,000 Nepali news articles and sets out a paired comparison with standard MLP blocks as the next step. The run is a baseline: it is not yet confirmed that the KAN layers were active, so it does not show whether they help.",
     "links": [
       {
-        "label": "paper",
+        "label": "Read the paper",
         "href": "https://doi.org/10.5281/zenodo.24434430"
       }
     ],
@@ -48,7 +48,7 @@
     "abstract": "",
     "links": [
       {
-        "label": "paper",
+        "label": "Read the paper",
         "href": "https://doi.org/10.1145/3350546.3352569"
       }
     ],
