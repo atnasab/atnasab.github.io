@@ -1,7 +1,9 @@
 // Renders every page from the JSON files at the site root. Each page calls one render function.
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
-const getText = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.text(); });
+// no-cache: the browser asks whether its saved copy is still current, so new courses and posts show at once.
+const fresh = u => fetch(u, { cache: 'no-cache' });
+const getJSON = u => fresh(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+const getText = u => fresh(u).then(r => { if (!r.ok) throw new Error(u); return r.text(); });
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, '0');
 const statusOf = c => c.status || 'current';            // current | past | hidden
