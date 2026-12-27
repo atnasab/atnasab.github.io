@@ -1,5 +1,12 @@
 [
   {
+    "slug": "introduction-to-data-science",
+    "code": "BCE8822",
+    "title": "Introduction to Data Science",
+    "term": "B.E. Computer · Year IV, Semester VIII",
+    "status": "current"
+  },
+  {
     "slug": "ai-programming",
     "code": "BT254CO",
     "title": "AI Programming",

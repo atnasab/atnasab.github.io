@@ -60,7 +60,7 @@ async function renderHome() {
         <div class="acts"><a class="btn fill" href="publications.html">Read my papers</a><a class="btn" href="cv.html">View CV</a></div>
       </div>
       <div class="ask" id="ask">
-        <div class="sat"><img src="assets/home/clear.jpg" alt=""><img class="cloud" src="assets/home/cloud.jpg" alt="Satellite picture showing only thick grey cloud"><i aria-hidden="true"></i></div>
+        <div class="sat"><img alt=""><img class="cloud" src="assets/home/cloud.jpg" alt="Satellite picture showing only thick grey cloud"><i aria-hidden="true"></i></div>
         <div class="panel" id="q"><h2 tabindex="-1">What is on the ground in the yellow square?</h2>
           <div class="picks">${['Farmland', 'Forest', 'Town', 'I cannot tell'].map(x => `<button type="button">${x}</button>`).join('')}</div>
           <p>A real satellite picture of Nepal under monsoon cloud. I put the same question to three AI models.</p></div>
@@ -91,7 +91,11 @@ async function renderHome() {
       <div><h2>Teaching by building</h2><p>${esc(site.teaching_blurb)}</p><a class="go" href="teaching.html">Course outlines</a><a class="go" href="animations/ias/">Try the IAS computer animation</a></div>
     </div></section>`;
   const ask = $('ask'), [clear, cloud] = ask.querySelectorAll('img');
+  // Load the clear picture only once the cloud covers it, so the answer never shows early.
+  const loadClear = () => { if (!clear.src) clear.src = 'assets/home/clear.jpg'; };
+  if (cloud.complete) loadClear(); else { cloud.addEventListener('load', loadClear); cloud.addEventListener('error', loadClear); }
   const show = verdict => {
+    loadClear();
     const done = verdict !== null;
     ask.classList.toggle('done', done);
     $('q').hidden = done; $('a').hidden = !done;
@@ -187,7 +191,7 @@ async function renderTeaching() {
       <h2 class="gh">Animations</h2>
       <p>Interactive lessons that students can step through at their own pace. <a href="animations.html">See the animations</a></p>
       <h2 class="gh">Supervision</h2>
-      <p>I supervise undergraduate and postgraduate projects and theses, from research question to written results, and previously supervised final-year projects in applied machine learning on the BSc (Hons) Computer Science programme at Biratnagar International College.</p>
+      <p>I supervise undergraduate and postgraduate projects and theses, from research question to written results.</p>
     </div></section>`;
 }
 
@@ -200,19 +204,21 @@ async function renderCourse() {
   const c = await getJSON(base + 'course.json');
   document.title = `${c.title} | ${site.name}`;
   const file = (f, label, what) => f
-    ? `<a class="f" href="${base}${esc(f)}" target="_blank" rel="noopener" aria-label="${esc(label)}: ${esc(what)} (PDF, opens in a new tab)">${label}</a>`
+    ? /\.pdf$/i.test(f)
+      ? `<a class="f" href="${base}${esc(f)}" target="_blank" rel="noopener" aria-label="${esc(label)}: ${esc(what)} (PDF, opens in a new tab)">${esc(label)}</a>`
+      : `<a class="f" href="${base}${esc(f)}" download aria-label="${esc(label)}: ${esc(what)} (${esc(f.split('.').pop())}, download)">${esc(label)} (.${esc(f.split('.').pop())})</a>`
     : '';
   const list = (h, arr) => arr && arr.length ? `<h3>${h}</h3><ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
   const week = (w, n) => `<li class="wk"><div class="wn">Week ${pad(n + 1)}</div>
-      <div><h3>${esc(w.topic)}</h3><ul class="items">${w.items.map(i => `<li><span>${esc(i.title)}</span>${file(i.slides, 'Slides', i.title)}</li>`).join('')}</ul></div>
-      <div class="ex">${file(w.tutorial, 'Tutorial', w.topic)}${file(w.workshop, 'Workshop', w.topic)}</div></li>`;
+      <div><h3>${esc(w.topic)}</h3><ul class="items">${w.items.map(i => `<li><span>${esc(i.title)}</span>${file(i.slides, 'Slides', i.title)}</li>`).join('')}</ul>${w.note ? `<p class="wnote">${esc(w.note)}</p>` : ''}</div>
+      <div class="ex">${file(w.tutorial, 'Tutorial', w.topic)}${file(w.workshop, 'Workshop', w.topic)}${(w.files || []).map(x => file(x.file, x.label, w.topic)).join('')}</div></li>`;
   $('main').innerHTML = `<section class="sec top"><div class="wrap">
       <p><a class="back" href="teaching.html">← All courses</a></p>
-      <p class="label">${esc(c.code)} · ${esc(c.term)}</p><h1>${esc(c.title)}</h1>
-      <div class="csplit"><div>${c.description ? `<p class="lead">${esc(c.description)}</p>` : ''}</div>
-        <aside class="box">${list('Prerequisites', c.prerequisites)}${list('Textbooks and readings', c.textbooks)}</aside></div>
+      <p class="label">${[c.code, c.term].filter(Boolean).map(esc).join(' · ')}</p><h1>${esc(c.title)}</h1>
+      ${c.weeks.length ? `<div class="csplit"><div>${c.description ? `<p class="lead">${esc(c.description)}</p>` : ''}</div>
+        ${c.prerequisites?.length || c.textbooks?.length ? `<aside class="box">${list('Prerequisites', c.prerequisites)}${list('Textbooks and readings', c.textbooks)}</aside>` : ''}</div>
       <h2 class="gh" id="schedule">Weekly schedule</h2>
-      <ol class="weeks">${c.weeks.map(week).join('')}</ol>
+      <ol class="weeks">${c.weeks.map(week).join('')}</ol>` : '<p class="lead">Slides will be posted here.</p>'}
     </div></section>`;
 }
 

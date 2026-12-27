@@ -1,0 +1,36 @@
+{
+  "code": "BCE8822",
+  "title": "Introduction to Data Science",
+  "term": "B.E. Computer · Year IV, Semester VIII",
+  "description": "",
+  "prerequisites": [],
+  "textbooks": [],
+  "weeks": [
+    {
+      "topic": "Introduction to Data Science",
+      "items": [
+        {
+          "title": "Chapter 1: problem formulation, process models, the data matrix, and evaluation",
+          "slides": "slides/Chapter01_handout.pdf"
+        }
+      ],
+      "tutorial": "tutorials/Tutorial01.pdf",
+      "workshop": "workshops/Workshop01.pdf",
+      "files": [
+        {
+          "label": "Lab sheet",
+          "file": "labs/Lab01.pdf"
+        },
+        {
+          "label": "Lab notebook",
+          "file": "labs/lab01_starter.ipynb"
+        },
+        {
+          "label": "Lab data",
+          "file": "labs/data/students_lastyear.csv"
+        }
+      ],
+      "note": "To run the notebook, put the data file in a folder named data beside it."
+    }
+  ]
+}
