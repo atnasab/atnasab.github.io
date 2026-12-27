@@ -1,7 +1,9 @@
 // Renders every page from the JSON files at the site root. Each page calls one render function.
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
-const getText = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.text(); });
+// no-cache: the browser asks whether its saved copy is still current, so new courses and posts show at once.
+const fresh = u => fetch(u, { cache: 'no-cache' });
+const getJSON = u => fresh(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
+const getText = u => fresh(u).then(r => { if (!r.ok) throw new Error(u); return r.text(); });
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, '0');
 const statusOf = c => c.status || 'current';            // current | past | hidden
@@ -186,7 +188,7 @@ async function renderTeaching() {
     return g.length ? `<h2 class="gh">${h}</h2><ul class="courses">${g.map(courseItem).join('')}</ul>` : ''; };
   $('main').innerHTML = `<section class="sec top"><div class="wrap">
       <p class="label">Teaching</p><h1>Courses and materials.</h1>
-      <p class="lead">I teach at PUSAT, Purbanchal University, and have taught University of Wolverhampton partner programmes in Nepal. Each course page follows its official syllabus.</p>
+      <p class="lead">Courses taught at Purbanchal University</p>
       ${group('current', 'Current courses')}${group('past', 'Courses taught')}
       <h2 class="gh">Animations</h2>
       <p>Interactive lessons that students can step through at their own pace. <a href="animations.html">See the animations</a></p>
