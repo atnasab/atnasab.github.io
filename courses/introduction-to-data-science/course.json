@@ -11,23 +11,23 @@
       "items": [
         {
           "title": "Chapter 1: problem formulation, process models, the data matrix, and evaluation",
-          "slides": "slides/Chapter01_handout.pdf"
+          "slides": "/courses/introduction-to-data-science/slides/Chapter01_handout.pdf"
         }
       ],
-      "tutorial": "tutorials/Tutorial01.pdf",
+      "tutorial": "/courses/introduction-to-data-science/tutorials/Tutorial01.pdf",
       "workshop": "",
       "files": [
         {
           "label": "Lab sheet",
-          "file": "labs/Lab01.pdf"
+          "file": "/courses/introduction-to-data-science/labs/Lab01.pdf"
         },
         {
           "label": "Lab notebook",
-          "file": "labs/lab01_starter.ipynb"
+          "file": "/courses/introduction-to-data-science/labs/lab01_starter.ipynb"
         },
         {
           "label": "Lab data",
-          "file": "labs/data/students_lastyear.csv"
+          "file": "/courses/introduction-to-data-science/labs/data/students_lastyear.csv"
         }
       ],
       "note": "To run the notebook, put the data file in a folder named data beside it."
