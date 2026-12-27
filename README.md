@@ -33,7 +33,7 @@ It is a plain static site with no build step. Every page is drawn in the browser
 
 **Add a downloadable CV.** Upload the PDF (for example `cv.pdf`) and set `"pdf": "cv.pdf"` in `cv.json`.
 
-**Courses.** Add an entry to `courses.json` and create `courses/<slug>/course.json` with `slides`, `tutorials` and `workshops` folders. `status` is `current`, `past` or `hidden`. Set PDF paths in `course.json` relative to the course folder; an empty path shows "soon".
+**Courses.** Add an entry to `courses.json` and create `courses/<slug>/course.json` with `slides`, `tutorials` and `workshops` folders. `status` is `current`, `past` or `hidden`. Set PDF paths in `course.json` relative to the course folder; an empty path shows nothing.
 
 ## Preview locally
 
