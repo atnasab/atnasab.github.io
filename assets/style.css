@@ -113,9 +113,11 @@ h3 { font-size: 19px; font-weight: 600; }
 #head nav a { color: var(--ink); font-size: 16px; font-weight: 500; text-decoration: none; padding: 10px 0 7px; border-bottom: 3px solid transparent; }
 #head nav a:hover { border-color: var(--line); }
 #head nav a[aria-current="page"] { border-color: var(--hi); }
-#foot { background: var(--hi); padding: 40px 0; font-size: 16px; }
-#foot h2 { margin: 24px 0 8px; }
-#foot a { color: var(--ink); font-weight: 500; padding: 10px 0; display: inline-block; }
+#foot { background: var(--ink); color: #d5dfdb; padding: 40px 0; font-size: 16px; }
+#foot h2 { margin: 24px 0 8px; color: #fff; }
+#foot :focus-visible { outline-color: var(--hi); box-shadow: none; }
+#foot a { color: #fff; font-weight: 500; padding: 10px 0; display: inline-block; }
+#foot a:hover { color: var(--hi); }
 #foot .mail { font-size: clamp(19px, 2.2vw, 26px); font-weight: 600; overflow-wrap: anywhere; }
 .frow { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 40px; margin-top: 12px; }
 .links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; column-gap: 24px; }
