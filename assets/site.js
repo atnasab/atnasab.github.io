@@ -60,7 +60,7 @@ async function renderHome() {
         <div class="acts"><a class="btn fill" href="publications.html">Read my papers</a><a class="btn" href="cv.html">View CV</a></div>
       </div>
       <div class="ask" id="ask">
-        <div class="sat"><img src="assets/home/clear.jpg" alt=""><img class="cloud" src="assets/home/cloud.jpg" alt="Satellite picture showing only thick grey cloud"><i aria-hidden="true"></i></div>
+        <div class="sat"><img alt=""><img class="cloud" src="assets/home/cloud.jpg" alt="Satellite picture showing only thick grey cloud"><i aria-hidden="true"></i></div>
         <div class="panel" id="q"><h2 tabindex="-1">What is on the ground in the yellow square?</h2>
           <div class="picks">${['Farmland', 'Forest', 'Town', 'I cannot tell'].map(x => `<button type="button">${x}</button>`).join('')}</div>
           <p>A real satellite picture of Nepal under monsoon cloud. I put the same question to three AI models.</p></div>
@@ -91,7 +91,11 @@ async function renderHome() {
       <div><h2>Teaching by building</h2><p>${esc(site.teaching_blurb)}</p><a class="go" href="teaching.html">Course outlines</a><a class="go" href="animations/ias/">Try the IAS computer animation</a></div>
     </div></section>`;
   const ask = $('ask'), [clear, cloud] = ask.querySelectorAll('img');
+  // Load the clear picture only once the cloud covers it, so the answer never shows early.
+  const loadClear = () => { if (!clear.src) clear.src = 'assets/home/clear.jpg'; };
+  if (cloud.complete) loadClear(); else { cloud.addEventListener('load', loadClear); cloud.addEventListener('error', loadClear); }
   const show = verdict => {
+    loadClear();
     const done = verdict !== null;
     ask.classList.toggle('done', done);
     $('q').hidden = done; $('a').hidden = !done;
