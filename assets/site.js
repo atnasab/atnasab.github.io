@@ -168,7 +168,7 @@ async function renderCourse() {
   document.title = `${c.title} | ${site.name}`;
   const file = (f, label, what) => f
     ? `<a class="f" href="${base}${esc(f)}" target="_blank" rel="noopener" aria-label="${esc(label)}: ${esc(what)} (PDF, opens in a new tab)">${label}</a>`
-    : `<span class="f off" title="Not posted yet">${label} · soon</span>`;
+    : '';
   const list = (h, arr) => arr && arr.length ? `<h3>${h}</h3><ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
   const week = (w, n) => `<li class="wk"><div class="wn">Week ${pad(n + 1)}</div>
       <div><h3>${esc(w.topic)}</h3><ul class="items">${w.items.map(i => `<li><span>${esc(i.title)}</span>${file(i.slides, 'Slides', i.title)}</li>`).join('')}</ul></div>

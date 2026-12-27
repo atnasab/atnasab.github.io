@@ -1,7 +1,7 @@
 {
   "name": "Basanta Singh",
   "title": "Adjunct Faculty · Department of Computer Science & AI · PUSAT, Purbanchal University",
-  "photo": "",
+  "photo": "assets/photo.jpg",
   "location": "Biratnagar, Nepal",
   "email": "mailbasantasingh@gmail.com",
   "bio": [
@@ -77,6 +77,16 @@
   ],
   "themes": [
     {
+      "q": "What should count as evidence that a medical AI is safe?",
+      "title": "Evaluation for high-stakes domains",
+      "text": "Passing a medical exam is not the same as being useful, or safe, at a bedside. I look at what today's medical LLM benchmarks actually measure, where they fall short, and what a risk-based evaluation should demand before anyone makes a clinical claim.",
+      "tags": [
+        "Medical LLMs",
+        "Benchmarks",
+        "Safety"
+      ]
+    },
+    {
       "q": "Does the model know when it is wrong?",
       "title": "Trustworthy LLM evaluation",
       "text": "Two models with the same benchmark score can be very different to rely on: one is confidently wrong, the other hesitates exactly when it should. I study calibration, uncertainty and abstention, and how checking claims against sources can catch errors that a single score hides.",
@@ -94,16 +104,6 @@
         "Nepali NLP",
         "Kolmogorov–Arnold networks",
         "Data efficiency"
-      ]
-    },
-    {
-      "q": "What should count as evidence that a medical AI is safe?",
-      "title": "Evaluation for high-stakes domains",
-      "text": "Passing a medical exam is not the same as being useful, or safe, at a bedside. I look at what today's medical LLM benchmarks actually measure, where they fall short, and what a risk-based evaluation should demand before anyone makes a clinical claim.",
-      "tags": [
-        "Medical LLMs",
-        "Benchmarks",
-        "Safety"
       ]
     }
   ],
