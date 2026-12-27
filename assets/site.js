@@ -188,7 +188,7 @@ async function renderTeaching() {
     return g.length ? `<h2 class="gh">${h}</h2><ul class="courses">${g.map(courseItem).join('')}</ul>` : ''; };
   $('main').innerHTML = `<section class="sec top"><div class="wrap">
       <p class="label">Teaching</p><h1>Courses and materials.</h1>
-      <p class="lead">I teach at PUSAT, Purbanchal University, and have taught University of Wolverhampton partner programmes in Nepal. Each course page follows its official syllabus.</p>
+      <p class="lead">Courses taught at Purbanchal University</p>
       ${group('current', 'Current courses')}${group('past', 'Courses taught')}
       <h2 class="gh">Animations</h2>
       <p>Interactive lessons that students can step through at their own pace. <a href="animations.html">See the animations</a></p>
