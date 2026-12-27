@@ -105,6 +105,8 @@ h3 { font-size: 19px; font-weight: 600; }
 .f { font-size: 15px; white-space: nowrap; }
 .f.off { color: var(--mut); opacity: .75; }
 
+.wnote { margin: 10px 0 0; font-size: 16px; color: var(--mut); }
+
 /* header and footer */
 #main { flex: 1 0 auto; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 32px; padding-top: 16px; padding-bottom: 16px; }
@@ -233,7 +235,8 @@ h3 { font-size: 19px; font-weight: 600; }
 @media (max-width: 860px) {
   .csplit { grid-template-columns: 1fr; gap: 32px; }
   .wk { grid-template-columns: 1fr; gap: 6px; }
-  .ex { flex-direction: row; gap: 16px; }
+  .ex { flex-flow: row wrap; gap: 8px 16px; }
+  .f { padding: 6px 0; }
 }
 @media (max-width: 560px) {
   .courses a { grid-template-columns: 1fr; gap: 2px; }

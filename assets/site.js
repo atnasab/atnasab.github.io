@@ -204,17 +204,19 @@ async function renderCourse() {
   const c = await getJSON(base + 'course.json');
   document.title = `${c.title} | ${site.name}`;
   const file = (f, label, what) => f
-    ? `<a class="f" href="${base}${esc(f)}" target="_blank" rel="noopener" aria-label="${esc(label)}: ${esc(what)} (PDF, opens in a new tab)">${label}</a>`
+    ? /\.pdf$/i.test(f)
+      ? `<a class="f" href="${base}${esc(f)}" target="_blank" rel="noopener" aria-label="${esc(label)}: ${esc(what)} (PDF, opens in a new tab)">${esc(label)}</a>`
+      : `<a class="f" href="${base}${esc(f)}" download aria-label="${esc(label)}: ${esc(what)} (${esc(f.split('.').pop())}, download)">${esc(label)} (.${esc(f.split('.').pop())})</a>`
     : '';
   const list = (h, arr) => arr && arr.length ? `<h3>${h}</h3><ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
   const week = (w, n) => `<li class="wk"><div class="wn">Week ${pad(n + 1)}</div>
-      <div><h3>${esc(w.topic)}</h3><ul class="items">${w.items.map(i => `<li><span>${esc(i.title)}</span>${file(i.slides, 'Slides', i.title)}</li>`).join('')}</ul></div>
-      <div class="ex">${file(w.tutorial, 'Tutorial', w.topic)}${file(w.workshop, 'Workshop', w.topic)}</div></li>`;
+      <div><h3>${esc(w.topic)}</h3><ul class="items">${w.items.map(i => `<li><span>${esc(i.title)}</span>${file(i.slides, 'Slides', i.title)}</li>`).join('')}</ul>${w.note ? `<p class="wnote">${esc(w.note)}</p>` : ''}</div>
+      <div class="ex">${file(w.tutorial, 'Tutorial', w.topic)}${file(w.workshop, 'Workshop', w.topic)}${(w.files || []).map(x => file(x.file, x.label, w.topic)).join('')}</div></li>`;
   $('main').innerHTML = `<section class="sec top"><div class="wrap">
       <p><a class="back" href="teaching.html">← All courses</a></p>
       <p class="label">${[c.code, c.term].filter(Boolean).map(esc).join(' · ')}</p><h1>${esc(c.title)}</h1>
       ${c.weeks.length ? `<div class="csplit"><div>${c.description ? `<p class="lead">${esc(c.description)}</p>` : ''}</div>
-        <aside class="box">${list('Prerequisites', c.prerequisites)}${list('Textbooks and readings', c.textbooks)}</aside></div>
+        ${c.prerequisites?.length || c.textbooks?.length ? `<aside class="box">${list('Prerequisites', c.prerequisites)}${list('Textbooks and readings', c.textbooks)}</aside>` : ''}</div>
       <h2 class="gh" id="schedule">Weekly schedule</h2>
       <ol class="weeks">${c.weeks.map(week).join('')}</ol>` : '<p class="lead">Slides will be posted here.</p>'}
     </div></section>`;
